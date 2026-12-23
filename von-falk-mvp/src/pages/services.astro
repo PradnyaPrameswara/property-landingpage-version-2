@@ -14,7 +14,6 @@ import { services } from "@/data/services";
             <Image src={service.image} alt={service.imageAlt} widths={imageWidths(service.image)} sizes="(min-width: 901px) 66vw, 100vw" loading={index === 0 ? "eager" : "lazy"} fetchpriority={index === 0 ? "high" : "auto"} />
           </div>
           <div class="vf-editorial-text">
-            <span class="vf-kicker mb-4">{String(index + 1).padStart(2, "0")}</span>
             <h2 id={"service-" + index}>{service.name}.</h2>
             <p>{service.description}</p>
           </div>

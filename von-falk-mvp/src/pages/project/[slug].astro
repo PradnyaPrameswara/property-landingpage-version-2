@@ -50,7 +50,7 @@ const photos = await Promise.all(
         </details>
       </aside>
     </section>
-    <section class="vf-project-gallery" aria-label={"Photographs of " + project.title}>
+    <section class="vf-project-gallery max-md:mt-42" aria-label={"Photographs of " + project.title}>
       <GalleryLightbox photos={photos} title={project.title} client:visible />
     </section>
     <a href="/projects" class="vf-link mt-12">Back to projects</a>

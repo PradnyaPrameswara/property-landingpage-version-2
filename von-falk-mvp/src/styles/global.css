@@ -3,6 +3,7 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
+@import "./von-falk.css" layer(components);
 
 @custom-variant dark (&:is(.dark *));
 
@@ -84,6 +85,33 @@
 
 @theme {
   --font-serif: 'Noto Serif', Georgia, serif;
+  --color-ink: #151515;
+  --color-olive: #899563;
+  --color-rule: #d7d7d2;
+}
+
+@utility focus-mark {
+  &:focus-visible {
+    outline: 3px solid #2d62ff;
+    outline-offset: 4px;
+    border-radius: 3px;
+  }
+}
+
+/* Numbers form rows "01." and up. Needs counter-reset on the form. */
+@utility numbered-row {
+  counter-increment: form-row;
+  &::before {
+    /* Set through the variable, because every before:* utility resets content to it. */
+    --tw-content: counter(form-row, decimal-leading-zero) ".";
+    content: var(--tw-content);
+  }
+}
+
+/* The gallery is the only dialog. Its backdrop is rendered by ui/dialog.tsx, which the shadcn CLI owns. */
+[data-slot="dialog-backdrop"]:has(+ .vf-lightbox-popup) {
+  background: rgb(0 0 0 / 90%);
+  backdrop-filter: none;
 }
 
 @layer base {
