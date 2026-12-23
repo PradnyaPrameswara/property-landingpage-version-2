@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import { Image } from "astro:assets";
+import { imageWidths } from "@/lib/images";
 import { team } from "@/data/team";
 ---
 <BaseLayout title="Team" description="Meet the people behind Von Falk interior design studio.">
@@ -9,7 +11,7 @@ import { team } from "@/data/team";
       <div class="vf-team-grid">
         {team.map((member, index) => (
           <article class="vf-team-card" data-index={index}>
-            <img src={member.image} alt={member.imageAlt} loading="eager" decoding="sync" width="900" height="900" />
+            <Image src={member.image} alt={member.imageAlt} widths={imageWidths(member.image)} sizes="(min-width: 768px) 33vw, 100vw" loading="eager" />
             <h2>{member.name}</h2>
             <p>{member.role}.</p>
           </article>

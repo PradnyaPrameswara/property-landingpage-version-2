@@ -76,6 +76,8 @@ try {
     return answer.result?.value;
   };
   await command("Page.enable");
+  // settle() injects a <style> that the site's own CSP would otherwise block.
+  await command("Page.setBypassCSP",{enabled:true});
   await command("Runtime.enable");
   const captures=[];
   for(const spec of specs){

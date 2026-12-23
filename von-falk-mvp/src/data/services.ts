@@ -1,14 +1,15 @@
-import s1 from "../assets/65e5becd0bc94a2385b5f6ef_services-image-1.webp?url";
-import s2 from "../assets/65e5becd3c69897885b67bc2_services-image-2-v2.webp?url";
-import s3 from "../assets/65b0f4adb16f3335ac8706f6_services-image-3.webp?url";
-import s4 from "../assets/65e5becda2c4d171b7ba627d_services-image-4.webp?url";
-import s5 from "../assets/65b0f4ade3e8909ec34bac58_services-image-5.webp?url";
-import s6 from "../assets/65b0f4ad206196c4fe490811_services-image-6.webp?url";
-import s7 from "../assets/65e5becd102e2387a32aebff_services-image-7.webp?url";
+import type { ImageMetadata } from "astro";
+import s1 from "../assets/65e5becd0bc94a2385b5f6ef_services-image-1.webp";
+import s2 from "../assets/65e5becd3c69897885b67bc2_services-image-2-v2.webp";
+import s3 from "../assets/65b0f4adb16f3335ac8706f6_services-image-3.webp";
+import s4 from "../assets/65e5becda2c4d171b7ba627d_services-image-4.webp";
+import s5 from "../assets/65b0f4ade3e8909ec34bac58_services-image-5.webp";
+import s6 from "../assets/65b0f4ad206196c4fe490811_services-image-6.webp";
+import s7 from "../assets/65e5becd102e2387a32aebff_services-image-7.webp";
 
 export interface Service {
   name: string;
-  image: string;
+  image: ImageMetadata;
   imageAlt: string;
 }
 

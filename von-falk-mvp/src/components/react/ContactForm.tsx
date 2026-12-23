@@ -1,52 +1,56 @@
 import { useState } from "react";
-import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
+import { PUBLIC_CONTACT_ENDPOINT as CONTACT_ENDPOINT } from "astro:env/client";
+import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 
 type Status = "idle" | "sending" | "success" | "error" | "draft";
 type FieldKey = "name" | "email" | "phone" | "subject" | "about";
-type Fields = Record<FieldKey, string>;
+type FieldErrors = Partial<Record<FieldKey, string>>;
 
-const CONTACT_ENDPOINT = import.meta.env.PUBLIC_CONTACT_ENDPOINT as string | undefined;
 const EMAIL = "info@vonfalk.nl";
-const initial: Fields = { name: "", email: "", phone: "", subject: "", about: "" };
+const ENTRIES: { key: FieldKey; label: string; type?: string; autoComplete: string; placeholder: string }[] = [
+  { key: "name", label: "01. Name.", autoComplete: "name", placeholder: "Name." },
+  { key: "email", label: "02. E-mail.", type: "email", autoComplete: "email", placeholder: "E-mail." },
+  { key: "phone", label: "03. Phone.", type: "tel", autoComplete: "tel", placeholder: "Phone." },
+  { key: "subject", label: "04. Subject.", autoComplete: "off", placeholder: "Subject." },
+];
 
-function emailDraft(fields: Fields): string {
-  const subject = "Project enquiry: " + fields.subject;
+function emailDraft(data: FormData): string {
+  const value = (key: FieldKey) => String(data.get(key) ?? "");
+  const subject = "Project enquiry: " + value("subject");
   const body = [
-    "Name: " + fields.name,
-    "Email: " + fields.email,
-    "Phone: " + fields.phone,
+    "Name: " + value("name"),
+    "Email: " + value("email"),
+    "Phone: " + value("phone"),
     "",
     "About the project:",
-    fields.about,
+    value("about"),
   ].join("\n");
   return "mailto:" + EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
 }
 
 export default function ContactForm() {
-  const [fields, setFields] = useState<Fields>(initial);
-  const [errors, setErrors] = useState<Partial<Record<FieldKey, string>>>({});
+  const [errors, setErrors] = useState<FieldErrors>({});
   const [status, setStatus] = useState<Status>("idle");
   const [draft, setDraft] = useState("");
 
-  function update(key: FieldKey) {
-    return (event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-      const value = event.currentTarget.value;
-      setFields((old) => ({ ...old, [key]: value }));
-      setStatus((old) => old === "error" || old === "draft" ? "idle" : old);
-      setErrors((old) => ({ ...old, [key]: undefined }));
-    };
+  // Fields stay uncontrolled so text typed before hydration is never reset.
+  function handleChange(event: React.ChangeEvent<HTMLFormElement>) {
+    const { name } = event.target;
+    setStatus((old) => old === "error" || old === "draft" ? "idle" : old);
+    setErrors((old) => ({ ...old, [name]: undefined }));
   }
 
-  async function submit(event: React.FormEvent<HTMLFormElement>) {
+  async function submit(event: React.SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
     if (status === "sending") return;
 
+    const formData = new FormData(event.currentTarget);
     setErrors({});
     if (!CONTACT_ENDPOINT) {
-      const href = emailDraft(fields);
+      const href = emailDraft(formData);
       setDraft(href);
       setStatus("draft");
       // A static site has no submission backend. Let the visitor send the enquiry
@@ -57,10 +61,9 @@ export default function ContactForm() {
 
     setStatus("sending");
     try {
-      const formData = new FormData(event.currentTarget);
       const response = await fetch(CONTACT_ENDPOINT, { method: "POST", body: formData });
       if (!response.ok) throw new Error("Contact submission failed");
-      const data: { ok?: boolean; errors?: Partial<Record<FieldKey, string>> } =
+      const data: { ok?: boolean; errors?: FieldErrors } =
         await response.json().catch(() => ({}));
       if (data.ok === false) {
         setErrors(data.errors ?? {});
@@ -78,17 +81,12 @@ export default function ContactForm() {
   }
 
   const disabled = status === "sending";
-  const entries: { key: FieldKey; label: string; type?: string; placeholder: string }[] = [
-    { key: "name", label: "01. Name.", placeholder: "Name." },
-    { key: "email", label: "02. E-mail.", type: "email", placeholder: "E-mail." },
-    { key: "phone", label: "03. Phone.", type: "tel", placeholder: "Phone." },
-    { key: "subject", label: "04. Subject.", placeholder: "Subject." },
-  ];
 
   return (
-    <form className="vf-form" onSubmit={submit} aria-label="Project enquiry" noValidate={false}>
+    // method="post" keeps personal data out of the URL if a visitor submits before hydration.
+    <form className="vf-form" method="post" action={CONTACT_ENDPOINT} onSubmit={submit} onChange={handleChange} aria-label="Project enquiry">
       <FieldGroup>
-        {entries.map(({ key, label, type, placeholder }) => (
+        {ENTRIES.map(({ key, label, type, autoComplete, placeholder }) => (
           <Field key={key} className="vf-form-field" data-invalid={Boolean(errors[key]) || undefined}>
             <FieldLabel htmlFor={"contact-" + key}>{label}</FieldLabel>
             <Input
@@ -96,15 +94,13 @@ export default function ContactForm() {
               name={key}
               type={type ?? "text"}
               placeholder={placeholder}
-              autoComplete={key === "name" ? "name" : key === "email" ? "email" : key === "phone" ? "tel" : "off"}
+              autoComplete={autoComplete}
               required
               maxLength={256}
-              value={fields[key]}
-              onChange={update(key)}
               aria-invalid={Boolean(errors[key])}
               aria-describedby={errors[key] ? "error-" + key : undefined}
             />
-            {errors[key] && <p id={"error-" + key} role="alert">{errors[key]}</p>}
+            <FieldError id={"error-" + key}>{errors[key]}</FieldError>
           </Field>
         ))}
         <Field className="vf-form-field" data-invalid={Boolean(errors.about) || undefined}>
@@ -115,18 +111,16 @@ export default function ContactForm() {
             placeholder="About the project."
             required
             maxLength={5000}
-            value={fields.about}
-            onChange={update("about")}
             aria-invalid={Boolean(errors.about)}
             aria-describedby={errors.about ? "error-about" : undefined}
           />
-          {errors.about && <p id="error-about" role="alert">{errors.about}</p>}
+          <FieldError id="error-about">{errors.about}</FieldError>
         </Field>
         {status === "error" && <p className="vf-form-message" role="alert">We could not send your enquiry. Please try again.</p>}
         {status === "draft" && (
           <p className="vf-form-message" role="status">
             Your email application should open with the enquiry filled in. Please send it from there.
-            {" "}<a href={draft} style={{ textDecoration: "underline" }}>Open email draft again</a>.
+            {" "}<a href={draft} className="underline">Open email draft again</a>.
           </p>
         )}
         {!CONTACT_ENDPOINT && <p id="contact-email-note" className="sr-only">Preparing an email opens your email application. No enquiry is sent until you send it yourself.</p>}

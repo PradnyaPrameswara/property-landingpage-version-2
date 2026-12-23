@@ -3,7 +3,14 @@ import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 
-type GalleryPhoto = { src: string; alt: string };
+type GalleryPhoto = {
+  alt: string;
+  src: string;
+  width: number;
+  height: number;
+  thumbnail: string;
+  thumbnailSrcSet: string;
+};
 
 export default function GalleryLightbox({ photos, title }: { photos: GalleryPhoto[]; title: string }) {
   const [active, setActive] = useState<number | null>(null);
@@ -32,12 +39,14 @@ export default function GalleryLightbox({ photos, title }: { photos: GalleryPhot
             onClick={(event) => { openingThumbnail.current = event.currentTarget; setActive(index); }}
           >
             <img
-              src={photo.src}
+              src={photo.thumbnail}
+              srcSet={photo.thumbnailSrcSet}
+              sizes="(min-width: 768px) 33vw, 100vw"
               alt={photo.alt}
-              loading={index < 3 ? "eager" : "lazy"}
-              decoding={index < 3 ? "sync" : "async"}
-              width="900"
-              height="700"
+              loading="lazy"
+              decoding="async"
+              width={photo.width}
+              height={photo.height}
             />
           </button>
         </figure>
@@ -63,7 +72,7 @@ export default function GalleryLightbox({ photos, title }: { photos: GalleryPhot
           >
             <X aria-hidden="true" />
           </Button>
-          <img className="vf-lightbox-image" src={selected.src} alt={selected.alt} />
+          <img className="vf-lightbox-image" src={selected.src} alt={selected.alt} width={selected.width} height={selected.height} />
           <div className="vf-lightbox-toolbar">
             <Button type="button" variant="ghost" size="icon-lg" aria-label="Previous photo" onClick={() => navigate(-1)}>
               <ChevronLeft aria-hidden="true" />

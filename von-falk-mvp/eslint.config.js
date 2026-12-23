@@ -17,6 +17,10 @@ export default defineConfig([
     ],
     languageOptions: { globals: globals.browser },
     rules: {
+      "no-restricted-syntax": ["error", {
+        selector: "Identifier[name=/^use(Layout|Insertion)?Effect$/]",
+        message: "Use event handlers, derived state or Astro rendering instead of effects.",
+      }],
       "no-restricted-imports": ["error", {
         paths: [{ name: "cmdk", message: "Use Base UI combobox instead." }],
         patterns: [

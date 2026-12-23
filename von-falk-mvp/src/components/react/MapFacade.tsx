@@ -6,7 +6,7 @@ export default function MapFacade() {
   if (!loaded) {
     return (
       <div className="vf-map-facade" role="region" aria-label="Location map">
-        <div style={{ textAlign: "center" }}>
+        <div className="text-center">
           <p>Kanaalstraat 116, 1054XM Amsterdam.</p>
           <button type="button" onClick={() => setLoaded(true)}>Load map</button>
           <a href="https://www.google.com/maps/search/?api=1&query=Kanaalstraat%20116%2C%201054XM%20Amsterdam" target="_blank" rel="noopener noreferrer">Open directions in Google Maps</a>
@@ -17,6 +17,8 @@ export default function MapFacade() {
 
   return (
     <iframe
+      // The button that had focus is gone, so hand focus to the map it loaded.
+      ref={(frame) => frame?.focus()}
       title="Map to Kanaalstraat 116, Amsterdam"
       src="https://www.google.com/maps?q=Kanaalstraat+116+1054XM+Amsterdam&output=embed"
       loading="lazy"

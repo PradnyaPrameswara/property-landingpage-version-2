@@ -1,11 +1,25 @@
 ---
-import type { Project } from "../../data/projects";
-interface Props { project: Project }
-const { project } = Astro.props;
+import { Image } from "astro:assets";
+import type { Project } from "@/data/projects";
+import { imageWidths } from "@/lib/images";
+
+interface Props {
+  project: Project;
+  /** Set when the card is above the fold. */
+  priority?: boolean;
+}
+const { project, priority = false } = Astro.props;
 ---
 <a class="vf-project-card" href={"/project/" + project.slug} aria-label={"View " + project.title + " project"}>
   <div class="vf-project-card-media">
-    <img src={project.cover} alt={project.coverAlt} loading="eager" decoding="sync" fetchpriority="high" width="900" height="1125" />
+    <Image
+      src={project.cover}
+      alt={project.coverAlt}
+      widths={imageWidths(project.cover)}
+      sizes="(min-width: 901px) 33vw, (min-width: 768px) 50vw, 100vw"
+      loading={priority ? "eager" : "lazy"}
+      fetchpriority={priority ? "high" : "auto"}
+    />
   </div>
   <div class="vf-project-card-caption">
     <span>{project.title}.</span>

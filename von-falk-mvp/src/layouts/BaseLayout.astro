@@ -4,14 +4,15 @@ import "@/styles/von-falk.css";
 import Navbar from "@/components/astro/Navbar.astro";
 import Footer from "@/components/astro/Footer.astro";
 import faviconUrl from "../assets/65e216f69648d4dbccf8e3a5_vonfalk-favicon.png?url";
-import previewUrl from "../assets/65e2155454822657e3d8af3f_open-graph.webp?url";
+import webclipUrl from "../assets/65e216fb9648d4dbccf8e4d2_vonfalk-webclip.png?url";
+import preview from "../assets/65e2155454822657e3d8af3f_open-graph.webp";
 
 interface Props {
   title: string;
   description?: string;
   image?: string;
 }
-const { title, description = "Von Falk is an interior design studio creating essential, personal spaces.", image = previewUrl } = Astro.props;
+const { title, description = "Von Falk is an interior design studio creating essential, personal spaces.", image = preview.src } = Astro.props;
 ---
 <!doctype html>
 <html lang="en">
@@ -20,6 +21,7 @@ const { title, description = "Von Falk is an interior design studio creating ess
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#ffffff" />
     <link rel="icon" href={faviconUrl} type="image/png" />
+    <link rel="apple-touch-icon" href={webclipUrl} />
     <title>{title} | Von Falk</title>
     <meta name="description" content={description} />
     <meta property="og:title" content={title} />

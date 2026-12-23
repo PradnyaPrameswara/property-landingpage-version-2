@@ -1,7 +1,9 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import { Image } from "astro:assets";
+import { imageWidths } from "@/lib/images";
 import { services } from "@/data/services";
-const descriptions = Array.from({ length: 7 }, () => "Rorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc vulputate libero et velit interdum, ac aliquet odio mattis. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Curabitur tempus urna at turpis condimentum lobortis. Ut commodo efficitur neque.");
+const description = "Rorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc vulputate libero et velit interdum, ac aliquet odio mattis. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Curabitur tempus urna at turpis condimentum lobortis. Ut commodo efficitur neque.";
 ---
 <BaseLayout title="Services" description="Interior design, spatial planning, furniture, art, lighting, project management and installation services.">
   <div class="vf-container vf-services-page">
@@ -10,12 +12,12 @@ const descriptions = Array.from({ length: 7 }, () => "Rorem ipsum dolor sit amet
       {services.map((service, index) => (
         <section class="vf-editorial-row reveal" aria-labelledby={"service-" + index}>
           <div class="vf-editorial-media">
-            <img src={service.image} alt={service.imageAlt} loading={index === 0 ? "eager" : "lazy"} decoding={index === 0 ? "sync" : "async"} fetchpriority={index === 0 ? "high" : "auto"} width="900" height="1125" />
+            <Image src={service.image} alt={service.imageAlt} widths={imageWidths(service.image)} sizes="(min-width: 901px) 66vw, 100vw" loading={index === 0 ? "eager" : "lazy"} fetchpriority={index === 0 ? "high" : "auto"} />
           </div>
           <div class="vf-editorial-text">
-            <span class="vf-kicker" style="margin-bottom:1rem">{String(index + 1).padStart(2, "0")}</span>
+            <span class="vf-kicker mb-4">{String(index + 1).padStart(2, "0")}</span>
             <h2 id={"service-" + index}>{service.name}.</h2>
-            <p>{descriptions[index]}</p>
+            <p>{description}</p>
           </div>
         </section>
       ))}
