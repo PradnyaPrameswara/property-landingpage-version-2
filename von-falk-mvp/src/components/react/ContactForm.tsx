@@ -5,12 +5,15 @@ import { cn } from "cn";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
+import { studio } from "@/data/studio";
 
-type Status = "idle" | "sending" | "success" | "error" | "draft";
+type Status = "idle" | "sending" | "error" | "draft";
 type FieldKey = "name" | "email" | "phone" | "subject" | "about";
 type FieldErrors = Partial<Record<FieldKey, string>>;
 
-const EMAIL = "info@vonfalk.nl";
+const CONFIRMATION = "/contact/thank-you";
+// A native post to another origin would take the visitor off this site, so that case waits for hydration too.
+const NATIVE_POST = CONTACT_ENDPOINT?.startsWith("/") ? CONTACT_ENDPOINT : undefined;
 // An ancestor with data-compact tightens the rows on small screens.
 const ROW = "numbered-row relative flex min-h-[38px] flex-row flex-wrap items-center gap-x-4 gap-y-0 border-b border-[#222] before:min-w-[clamp(3rem,10vw,10rem)] before:text-sm/[1.4] focus-within:border-b-olive data-invalid:border-b-destructive max-sm:before:min-w-[1.2rem] max-sm:in-data-compact:min-h-[33px]";
 const CONTROL = "flex-1 rounded-none border-0 px-0 text-sm leading-[1.4] text-ink placeholder:text-ink focus-visible:ring-0 aria-invalid:ring-0";
@@ -35,7 +38,7 @@ function emailDraft(data: FormData): string {
     "About the project:",
     value("about"),
   ].join("\n");
-  return "mailto:" + EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+  return "mailto:" + studio.email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
 }
 
 const subscribeToNothing = () => () => {};
@@ -57,7 +60,8 @@ export default function ContactForm() {
     event.preventDefault();
     if (status === "sending") return;
 
-    const formData = new FormData(event.currentTarget);
+    const form = event.currentTarget;
+    const formData = new FormData(form);
     setErrors({});
     if (!CONTACT_ENDPOINT) {
       const href = emailDraft(formData);
@@ -85,29 +89,23 @@ export default function ContactForm() {
         setStatus("error");
         return;
       }
-      setStatus("success");
+      // Reset first: the browser can restore this page as it was when the visitor goes back.
+      form.reset();
+      setStatus("idle");
+      window.location.assign(CONFIRMATION);
     } catch {
       setStatus("error");
     }
   }
 
-  if (status === "success") {
-    // The form that held focus is gone, so move focus to the confirmation.
-    return (
-      <p ref={(message) => message?.focus()} tabIndex={-1} role="status" className={MESSAGE}>
-        Thank you. Your enquiry has been received and we will reply by e-mail.
-      </p>
-    );
-  }
-
   const sending = status === "sending";
 
   return (
-    // With an endpoint, the native post also works before hydration and keeps personal data out of the URL.
+    // The native post works before hydration, and keeps personal data out of the URL.
     <form
       className="vf-form [counter-reset:form-row]"
       method="post"
-      action={CONTACT_ENDPOINT}
+      action={NATIVE_POST}
       onSubmit={submit}
       onChange={handleChange}
       aria-label="Project enquiry"
@@ -150,7 +148,7 @@ export default function ContactForm() {
         {status === "error" && (
           <p className={MESSAGE} role="alert">
             We could not send your enquiry. Your text is still here, so please try again or write to{" "}
-            <a href={"mailto:" + EMAIL} className="underline">{EMAIL}</a>.
+            <a href={"mailto:" + studio.email} className="underline">{studio.email}</a>.
           </p>
         )}
         <p id="contact-note" className={MESSAGE}>
@@ -163,13 +161,14 @@ export default function ContactForm() {
           {status === "draft" && (
             <p className={MESSAGE}>
               Your e-mail app should now show the draft. If it did not open,{" "}
-              <a href={draft} className="underline">open the draft again</a> or write to {EMAIL}.
+              <a href={draft} className="underline">open the draft again</a> or write to {studio.email}.{" "}
+              <a href={CONFIRMATION} className="underline">What happens next?</a>
             </p>
           )}
         </div>
-        {/* An e-mail draft needs JavaScript. Until then a native submit would reload the page and lose the text. */}
+        {/* Without a native post, submitting before hydration would reload the page and lose the text. */}
         {/* aria-disabled keeps focus on the button while the request is in flight. */}
-        <Button variant="ghost" className="vf-submit focus-mark mt-5 ml-auto h-auto min-h-[42px] gap-3 self-end rounded-none border-0 px-0 py-1 leading-[1.4] text-ink after:text-[.9rem] after:text-olive after:content-['●'] hover:bg-transparent hover:text-ink aria-disabled:cursor-wait aria-disabled:opacity-50 max-sm:min-h-10 max-sm:in-data-compact:mt-3 max-sm:in-data-compact:min-h-[34px]" type="submit" disabled={!CONTACT_ENDPOINT && !hydrated} aria-disabled={sending} aria-describedby="contact-note">
+        <Button variant="ghost" className="vf-submit focus-mark mt-5 ml-auto h-auto min-h-[42px] gap-3 self-end rounded-none border-0 px-0 py-1 leading-[1.4] text-ink after:text-[.9rem] after:text-olive after:content-['●'] hover:bg-transparent hover:text-ink aria-disabled:cursor-wait aria-disabled:opacity-50 max-sm:min-h-10 max-sm:in-data-compact:mt-3 max-sm:in-data-compact:min-h-[34px]" type="submit" disabled={!NATIVE_POST && !hydrated} aria-disabled={sending} aria-describedby="contact-note">
           {sending ? "Sending…" : CONTACT_ENDPOINT ? "Submit" : "Prepare email"}
         </Button>
       </FieldGroup>

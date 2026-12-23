@@ -16,7 +16,15 @@ npm run build
 npm run preview
 ```
 
-The static build creates the 14 routes from local assets and typed project, blog, team and service data.
+The static build creates every page from local assets and typed data in `src/data`. Studio contact details live in `src/data/studio.ts`.
+
+## Links and routes
+
+Visitors stay on this site. Every link, form and redirect must lead to a page that this project builds; only `mailto:` and `tel:` are exempt. After a build, `node scripts/site-qa.mjs dist` crawls the output and fails on off-site, dead, placeholder or outdated links, on pages that nothing links to, and on missing or repeated titles and descriptions. CI runs it with and without `SITE_URL`.
+
+- **Links are site-relative** (`/projects`), so they work on any domain.
+- **Renamed pages** get an entry in `redirects` in `astro.config.mjs`. The build writes a forwarding page for the old path. Hosts that support 301 redirects can use the same list.
+- **Google Maps** is the only outside service. It loads in a sandboxed frame after a visitor presses "Load map", and links inside the frame cannot open.
 
 ## Deployment
 
@@ -24,7 +32,7 @@ Build with Node.js 22.12+ using `npm ci && npm run build`, and publish `dist/` a
 
 | Build variable | Needed for | If unset |
 |---|---|---|
-| `SITE_URL` | Canonical link, `og:url` and `og:image` | Those tags are left out |
+| `SITE_URL` | Canonical link, `og:url`, `og:image`, the sitemap and its line in `robots.txt` | Those tags are left out |
 | `PUBLIC_CONTACT_ENDPOINT` | Sending the contact form | The form opens an e-mail draft |
 
 Both are checked during the build, and an invalid value stops it. They are public, so never put a secret in them. See `.env.example`. No domain, host or endpoint has been chosen yet.
@@ -50,9 +58,9 @@ Without an endpoint, the form opens the visitor's e-mail app with a prepared mes
 
 With `PUBLIC_CONTACT_ENDPOINT` set, the form posts `multipart/form-data` with `name`, `email`, `phone`, `subject` and `about`. The endpoint must:
 
-- Return a 2xx status only after it has accepted the message.
+- Return a 2xx status only after it has accepted the message. The form then opens `/contact/thank-you`.
 - Report invalid fields as `{ "ok": false, "errors": { "phone": "Use digits only." } }` with a 2xx status. Any other status shows a general error, and the visitor's text is kept.
-- Answer with a page or a redirect when the `Accept` header is not `application/json`. That is a visitor who submitted before the JavaScript loaded.
+- Redirect to `/contact/thank-you` with status 303 when the `Accept` header is not `application/json`. That is a visitor who submitted before the JavaScript loaded. This only happens with a same-origin endpoint; with any other, the button waits for the JavaScript, so the visitor never leaves the site.
 - Send CORS headers for the site if it is on another origin. The build adds that origin to the Content Security Policy.
 - Validate the input again, limit the request rate and filter spam.
 
@@ -87,6 +95,6 @@ A migrated element keeps its `vf-*` class only if `scripts/interaction-smoke.mjs
 
 ## Review checklist
 
-Before merging the visual migration, compare the frozen Webflow HTML reference with all 14 Astro routes at 320, 390, 768, 1024 and 1440 pixels. Check navigation by keyboard, all gallery images and the contact flow. Check the headers as described under Deployment.
+Before merging the visual migration, compare the frozen Webflow HTML reference with the Astro routes at 320, 390, 768, 1024 and 1440 pixels. Check navigation by keyboard, all gallery images and the contact flow. Check the headers as described under Deployment.
 
 Run the project's commands before claiming production readiness. Source checks alone do not establish visual parity.

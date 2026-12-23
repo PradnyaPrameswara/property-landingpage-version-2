@@ -134,6 +134,9 @@ try {
   await eventually(menuOpen, (x) => x === false, "desktop navigation closed");
   await visit("/about-us/");
   assert.equal(await evaluate('document.querySelector("#vf-nav [aria-current=page]")?.getAttribute("href")'), "/about-us", "Navigation marks the current page");
+  await visit("/project/niewuwndijk");
+  await eventually('location.pathname', (path) => path.replace(/\/$/, "") === "/project/nieuwendijk", "old project path forwards to the new one");
+  assert.equal(await evaluate('document.querySelector("#vf-nav a[aria-current=true]")?.getAttribute("href")'), "/projects", "Navigation marks the section of a detail page");
   await viewport(390);
   console.log("PASS navigation layout: full-screen panel and source font sizes at 390/1440px");
 
@@ -162,7 +165,7 @@ try {
   await eventually('!!document.querySelector("iframe[title*=Map]")', Boolean, "map iframe");
   console.log("PASS map: opt-in embed");
 
-  await visit("/project/niewuwndijk");
+  await visit("/project/nieuwendijk");
   await evaluate('document.querySelector(".vf-gallery-trigger")?.scrollIntoView()');
   await eventually('document.querySelector(".vf-gallery-trigger")?.closest("astro-island")?.hasAttribute("ssr") === false',
     Boolean, "project gallery hydration");
@@ -204,7 +207,7 @@ try {
 
   for (const [width, columns] of [[390, 1], [700, 1], [767, 1], [768, 3], [1440, 3]]) {
     await viewport(width);
-    await visit("/project/niewuwndijk");
+    await visit("/project/nieuwendijk");
     await evaluate('document.querySelector(".vf-gallery-grid")?.scrollIntoView({block:"center"})');
     await eventually('document.querySelector(".vf-gallery-trigger")?.closest("astro-island")?.hasAttribute("ssr") === false',
       Boolean, "project gallery hydrated at " + width);
@@ -228,7 +231,7 @@ try {
       "Mobile project cover should retain its original aspect ratio: "+JSON.stringify(cover));
   }
   await viewport(767);
-  await visit("/project/niewuwndijk");
+  await visit("/project/nieuwendijk");
   const detail = await evaluate('(() => { const title=document.querySelector(".vf-project-title").getBoundingClientRect(),photo=document.querySelector(".vf-project-gallery").getBoundingClientRect();return {left:title.left,imageLeft:photo.left,gap:photo.top-document.querySelector(".vf-project-mobile-details").getBoundingClientRect().bottom};})()');
   assert.ok(detail.left>=35 && detail.imageLeft>=35,"Project detail needs source 40px side gutters: "+JSON.stringify(detail));
   assert.ok(detail.gap>130,"Project gallery should retain reference spacing below details: "+JSON.stringify(detail));
@@ -276,11 +279,11 @@ try {
   }
   console.log("PASS responsive: no horizontal overflow on four core pages at seven widths");
   const routeSet = ["/","/about-us","/services","/projects","/team","/blog","/contact",
-    "/project/niewuwndijk","/project/amethiststraat","/project/keizergracht",
+    "/project/nieuwendijk","/project/amethiststraat","/project/eerste-jan-steenstraat",
     "/blog/dry-floral-compositions-guide-to-match-the-interior",
     "/blog/concrete-coating-in-interior",
     "/blog/meet-theresa-the-new-team-member",
-    "/template-8igy9jfp/licenses"];
+    "/image-credits","/visit","/contact/thank-you","/404.html"];
   for (const width of [390,1440]) {
     await viewport(width);
     for (const path of routeSet) {
@@ -292,7 +295,7 @@ try {
       assert.equal(qa.missingAlt,0,"Missing image alt on "+path);
     }
   }
-  console.log("PASS all 14 routes at 390 and 1440px: landmarks, image alt, and horizontal overflow");
+  console.log("PASS all " + routeSet.length + " routes at 390 and 1440px: landmarks, image alt, and horizontal overflow");
 
 } finally {
   for (const entry of pending.values()) entry.reject(new Error("Browser closed"));

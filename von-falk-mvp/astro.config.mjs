@@ -3,6 +3,7 @@
 import tailwindcss from "@tailwindcss/vite"
 import { defineConfig, envField } from "astro/config"
 import react from "@astrojs/react"
+import sitemap from "@astrojs/sitemap"
 import { loadEnv } from "vite"
 
 // astro:env is not available here, so read .env and the build variables directly.
@@ -30,16 +31,24 @@ function contactSource() {
   return `'self' ${url.origin}`
 }
 
+const site = siteOrigin()
 const contact = contactSource()
 
 // https://astro.build/config
 export default defineConfig({
   output: "static",
-  site: siteOrigin(),
+  site,
+  // Old paths of renamed pages. The build writes a small forwarding page for each, which works on any host.
+  redirects: {
+    "/project/niewuwndijk": "/project/nieuwendijk",
+    "/project/keizergracht": "/project/eerste-jan-steenstraat",
+    "/template-8igy9jfp/licenses": "/image-credits",
+  },
   vite: {
     plugins: [tailwindcss()],
   },
-  integrations: [react()],
+  // A sitemap needs absolute URLs, so it is only built when SITE_URL is set.
+  integrations: [react(), ...(site ? [sitemap({ filter: (page) => !page.includes("/thank-you") })] : [])],
   env: {
     schema: {
       PUBLIC_CONTACT_ENDPOINT: envField.string({
@@ -62,7 +71,7 @@ export default defineConfig({
         `connect-src ${contact}`,
         "object-src 'none'",
         "base-uri 'self'",
-        `form-action ${contact}`,
+        "form-action 'self'",
       ],
     },
   },
