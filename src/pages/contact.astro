@@ -39,10 +39,13 @@ const copy = "max-w-[43ch] text-[clamp(.875rem,1.15vw,1rem)] leading-[1.55]";
         </p>
         <address class:list={[copy, "not-italic"]}>
           {studio.street}.<br />
-          {studio.postcode} {studio.city}.<br />
-          <a href={"mailto:" + studio.email}>{studio.email}</a>
-          <br />
-          <a href={studioPhoneHref}>{studio.phone}</a>
+          {studio.postcode} {studio.city}.
+          <a class="block w-fit py-[.15rem]" href={"mailto:" + studio.email}>
+            {studio.email}
+          </a>
+          <a class="block w-fit py-[.15rem]" href={studioPhoneHref}>
+            {studio.phone}
+          </a>
         </address>
         <p class="mt-6 flex flex-wrap gap-6">
           <a class="arrow-link" href={url("/visit")}>

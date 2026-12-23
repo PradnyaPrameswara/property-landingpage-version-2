@@ -58,7 +58,8 @@
   --animate-reveal: reveal ease-out both;
   @keyframes reveal {
     from {
-      opacity: 0.7;
+      /* Lighter than this, small gray text drops below the contrast that WCAG AA asks for. */
+      opacity: 0.85;
       transform: translateY(1rem);
     }
   }
