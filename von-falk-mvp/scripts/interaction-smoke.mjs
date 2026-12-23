@@ -143,6 +143,7 @@ try {
   await visit("/contact");
   const formReady = 'document.querySelector("#contact-about")?.closest("astro-island")?.hasAttribute("ssr") === false';
   await eventually(formReady, Boolean, "React form hydration");
+  assert.match(await evaluate('getComputedStyle(document.querySelector("#contact-name").closest("[data-slot=field]"), "::before").content'), /counter/, "Form rows are numbered");
   assert.equal(await evaluate('document.querySelector("form[aria-label=\\"Project enquiry\\"]").checkValidity()'), false);
   const values = {name:"Visitor",email:"visitor@example.test",phone:"12345678",subject:"Interior project",about:"Please contact me about this project."};
   await evaluate(`(() => { const values=${JSON.stringify(values)};
