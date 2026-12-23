@@ -303,10 +303,10 @@ async function testLayout(tab: Tab) {
 await withChrome(process.env.CHROME_PATH ?? "/usr/bin/google-chrome", async (tab) => {
   for (const test of [testNavigation, testContact, testGallery, testReducedMotion, testLayout])
     await test(tab);
-  // Requests that Google's map makes are not ours. Everything else must be clean.
-  const errors = tab.errors.filter(
-    (error) => !/\/\/[\w.-]*(?:google|gstatic|googleapis)\./.test(error),
-  );
+  // Two kinds are not ours: requests from Google's map, and the icon that Chrome looks for on the
+  // forwarding pages of old addresses. Everything else must be clean.
+  const ignored = /\/\/[\w.-]*(?:google|gstatic|googleapis)\.|\/favicon\.ico$/;
+  const errors = tab.errors.filter((error) => !ignored.test(error.trim()));
   assert.deepEqual(errors, [], "The browser reported errors");
   console.log("PASS no console, network or security policy errors");
 });
