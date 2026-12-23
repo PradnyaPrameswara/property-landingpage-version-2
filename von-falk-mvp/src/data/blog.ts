@@ -98,7 +98,7 @@ export const posts: BlogPost[] = [
     cover: team1,
     coverAlt: "Portrait of Theresa Jaasma in a red sweater",
     description: "Theresa Jaasma joins the Von Falk studio as interior designer.",
-    excerpt: "The studio has a new face. Theresa Jaasma joins Natalia and Kristie as an interior designer. We use the occasion to introduce her, and to explain how the three of us divide the work on a project from first sketch to last lamp.",
+    excerpt: "The studio has a new face. Theresa Jaasma joins Natalia and Kristie as an interior designer. That is a good occasion for an introduction, and for explaining how the three of us divide the work on a project from first sketch to last lamp.",
     images: [],
     paragraphs: [
       "Theresa Jaasma is part of the Von Falk interior design team. Our team brings together complementary perspectives on thoughtful interiors.",
@@ -107,7 +107,7 @@ export const posts: BlogPost[] = [
     sections: [
       {
         heading: "What Theresa will work on",
-        paragraphs: ["Theresa works on projects from the first conversation onwards. She translates a brief into plans, material boards and furniture proposals, and keeps them consistent as a design develops."],
+        paragraphs: ["Theresa works on projects from the first conversation onwards: translating a brief into plans, material boards and furniture proposals, and keeping them consistent as a design develops."],
       },
       {
         heading: "How we work together",
