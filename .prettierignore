@@ -1,6 +1,3 @@
-node_modules/
-coverage/
-.pnpm-store/
-pnpm-lock.yaml
+dist/
+.astro/
 package-lock.json
-yarn.lock

@@ -1,0 +1,91 @@
+name: CI
+
+on:
+  # No path filter: "verify" can only be a required check if it runs on every pull request.
+  pull_request:
+  push:
+    branches: [main]
+  # Run by hand after changing the domain in Settings > Pages.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  ASTRO_TELEMETRY_DISABLED: "1"
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+
+      - name: Format, lint and types
+        run: npm run check
+
+      - name: Build and crawl for the root of a domain, with a contact endpoint
+        env:
+          SITE_URL: https://site-under-test.invalid
+          PUBLIC_CONTACT_ENDPOINT: /api/contact
+        run: |
+          npm run build -- --outDir "$RUNNER_TEMP/root"
+          npm run qa:crawl -- "$RUNNER_TEMP/root"
+
+      - name: Build, crawl and test in Chrome under a base path, as on GitHub Pages
+        env:
+          SITE_URL: http://127.0.0.1:4321/base-path
+        run: |
+          npm run build
+          npm run qa:crawl
+          npm run preview -- --host 127.0.0.1 > preview.log 2>&1 &
+          curl --retry 20 --retry-connrefused --retry-delay 1 --silent --fail "$SITE_URL/" > /dev/null
+          CHROME_PATH="$(command -v google-chrome)" npm run qa:browser
+
+      - name: Read the Pages address
+        if: github.ref == 'refs/heads/main'
+        id: pages
+        uses: actions/configure-pages@v6
+      - name: Build the site to deploy
+        if: github.ref == 'refs/heads/main'
+        env:
+          SITE_URL: ${{ steps.pages.outputs.base_url }}
+          # A repository variable. While it is not set, the form opens an e-mail draft.
+          PUBLIC_CONTACT_ENDPOINT: ${{ vars.PUBLIC_CONTACT_ENDPOINT }}
+        run: |
+          npm run build -- --outDir "$RUNNER_TEMP/site"
+          npm run qa:crawl -- "$RUNNER_TEMP/site"
+      - name: Upload the site
+        if: github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: ${{ runner.temp }}/site
+
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    # One deployment at a time. A running one finishes; only the newest waiting one follows.
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

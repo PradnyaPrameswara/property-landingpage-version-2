@@ -12,10 +12,14 @@ export function getStaticPaths() {
     props: { service, next: services[(index + 1) % services.length] ?? service },
   }));
 }
-interface Props { service: Service; next: Service }
+interface Props {
+  service: Service;
+  next: Service;
+}
 const { service, next } = Astro.props;
 const examples = projects.filter((project) => project.services.includes(service.name));
 ---
+
 <DetailLayout
   title={service.name}
   description={service.summary}
@@ -24,15 +28,28 @@ const examples = projects.filter((project) => project.services.includes(service.
 >
   <Story intro={[service.description]} sections={service.story} />
   <p class="mt-6 flex flex-wrap gap-x-6 gap-y-3">
-    <a class="vf-link" href={url("/contact")}>Discuss your project</a>
-    <a class="vf-link" href={url(`/faq#${service.question}`)}>Related question</a>
-    <a class="vf-link" href={serviceHref(next)}>Next: {next.name}</a>
+    <a class="vf-link" href={url("/contact")}>
+      Discuss your project
+    </a>
+    <a class="vf-link" href={url(`/faq#${service.question}`)}>
+      Related question
+    </a>
+    <a class="vf-link" href={serviceHref(next)}>
+      Next: {next.name}
+    </a>
   </p>
   {examples.length > 0 && (
     <section slot="after" class="mt-[clamp(4rem,8vw,8rem)]" aria-labelledby="examples-title">
-      <h2 class="mb-6 text-[clamp(1.4rem,2vw,1.9rem)] leading-[1.16] font-semibold tracking-[-.012em]" id="examples-title">Projects with this service</h2>
+      <h2
+        class="mb-6 text-[clamp(1.4rem,2vw,1.9rem)] leading-[1.16] font-semibold tracking-[-.012em]"
+        id="examples-title"
+      >
+        Projects with this service
+      </h2>
       <div class="vf-project-grid">
-        {examples.map((project) => <ProjectCard project={project} />)}
+        {examples.map((project) => (
+          <ProjectCard project={project} />
+        ))}
       </div>
     </section>
   )}

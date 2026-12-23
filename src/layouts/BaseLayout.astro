@@ -16,14 +16,24 @@ interface Props {
   /** Keeps the page out of search results and drops its canonical URL. */
   noindex?: boolean;
 }
-const { title, description = "Von Falk is an interior design studio creating essential, personal spaces.", image = preview, type = "website", noindex = false } = Astro.props;
+const {
+  title,
+  description = "Von Falk is an interior design studio creating essential, personal spaces.",
+  image = preview,
+  type = "website",
+  noindex = false,
+} = Astro.props;
 
 // Canonical and social URLs must be absolute, so they need SITE_URL. Without it they are left out.
 const site = Astro.site;
 const canonical = site && !noindex ? new URL(Astro.url.pathname, site).href : undefined;
 // JPEG, because not every link preview supports WebP.
-const card = site && !noindex ? await getImage({ src: image, width: Math.min(1200, image.width), format: "jpeg" }) : undefined;
+const card =
+  site && !noindex
+    ? await getImage({ src: image, width: Math.min(1200, image.width), format: "jpeg" })
+    : undefined;
 ---
+
 <!doctype html>
 <html lang="en">
   <head>
@@ -54,9 +64,13 @@ const card = site && !noindex ? await getImage({ src: image, width: Math.min(120
   </head>
   <body>
     <div class="vf-shell">
-      <a href="#main-content" class="sr-only focus:not-sr-only">Skip to content</a>
+      <a href="#main-content" class="sr-only focus:not-sr-only">
+        Skip to content
+      </a>
       <Navbar />
-      <main id="main-content" class="vf-main"><slot /></main>
+      <main id="main-content" class="vf-main">
+        <slot />
+      </main>
       <Footer />
     </div>
   </body>

@@ -6,10 +6,20 @@ export default function MapFacade() {
 
   if (!loaded) {
     return (
-      <div className="vf-map-facade grid min-h-80 w-full place-items-center bg-[#ebeee5]" role="region" aria-label="Location map">
+      <div
+        className="vf-map-facade grid min-h-80 w-full place-items-center bg-[#ebeee5]"
+        role="region"
+        aria-label="Location map"
+      >
         <div className="text-center">
           <p>{studioAddress}.</p>
-          <button type="button" className="focus-mark p-4 text-sm/[1.4] underline" onClick={() => setLoaded(true)}>Load map</button>
+          <button
+            type="button"
+            className="focus-mark p-4 text-sm/[1.4] underline"
+            onClick={() => setLoaded(true)}
+          >
+            Load map
+          </button>
           <p className="text-xs/[1.4]">The map is loaded from Google Maps.</p>
         </div>
       </div>

@@ -31,4 +31,4 @@ Used by `/wayfinder`. The **map** is a file with one **child** file per ticket.
 
 ## Project note
 
-This is a Webflow static export (no GitHub remote). Default to local markdown unless the user asks for GitHub/Linear. See `AGENTS.md`.
+The code is on GitHub, but no issues are tracked there. Use local Markdown unless the user asks for GitHub issues.

@@ -15,7 +15,17 @@ const libraries = [
     compositeAlt: "Collage of six photographs credited to Pexels contributors",
     credits: [
       { page: "Blog", accounts: ["@kseniachernaya", "@rachel-claire"] },
-      { page: "Services", accounts: ["@kseniachernaya", "@karolina-grabowska", "@pixabay", "@tima-miroshnichenko", "@heyho", "@roman-ska-3453281"] },
+      {
+        page: "Services",
+        accounts: [
+          "@kseniachernaya",
+          "@karolina-grabowska",
+          "@pixabay",
+          "@tima-miroshnichenko",
+          "@heyho",
+          "@roman-ska-3453281",
+        ],
+      },
     ],
   },
   {
@@ -32,6 +42,7 @@ const libraries = [
   },
 ];
 ---
+
 <TextLayout
   title="Image credits"
   description="The photographers and image libraries behind the photographs on the Von Falk website."
@@ -39,8 +50,17 @@ const libraries = [
 >
   {libraries.map(({ name, composite, compositeAlt, credits }) => (
     <TextSection heading={name}>
-      <p>These photographs were published on {name} and are used under the {name} license. The names below are the photographers' accounts there.</p>
-      <Image src={composite} alt={compositeAlt} class="my-2 w-full" widths={imageWidths(composite)} sizes="(min-width: 768px) 620px, 100vw" />
+      <p>
+        These photographs were published on {name} and are used under the {name} license. The names
+        below are the photographers' accounts there.
+      </p>
+      <Image
+        src={composite}
+        alt={compositeAlt}
+        class="my-2 w-full"
+        widths={imageWidths(composite)}
+        sizes="(min-width: 768px) 620px, 100vw"
+      />
       <dl class="grid grid-cols-[9rem_1fr] gap-x-6 gap-y-3 max-sm:grid-cols-1 max-sm:gap-y-1">
         {credits.map(({ page, accounts }) => (
           <Fragment>
@@ -52,7 +72,16 @@ const libraries = [
     </TextSection>
   ))}
   <TextSection heading="Reuse">
-    <p>These photographs are not ours to pass on. If you would like to use one yourself, find it in the library named above and read its license first.</p>
-    <p>Do you see a mistake in these credits? <a class="text-link focus-mark" href={url("/contact")}>Let us know</a> and we will correct it.</p>
+    <p>
+      These photographs are not ours to pass on. If you would like to use one yourself, find it in
+      the library named above and read its license first.
+    </p>
+    <p>
+      Do you see a mistake in these credits?{" "}
+      <a class="text-link focus-mark" href={url("/contact")}>
+        Let us know
+      </a>{" "}
+      and we will correct it.
+    </p>
   </TextSection>
 </TextLayout>

@@ -4,6 +4,7 @@ import TextSection from "@/components/astro/TextSection.astro";
 import { questionGroups } from "@/data/questions";
 import { url } from "@/lib/url";
 ---
+
 <TextLayout
   title="Questions"
   description="Answers to common questions about working with Von Falk: starting a project, design, building and costs."
@@ -16,12 +17,21 @@ import { url } from "@/lib/url";
           <details class="group border-b border-rule">
             <summary class="focus-mark flex cursor-pointer list-none items-baseline justify-between gap-6 py-3 text-base [&::-webkit-details-marker]:hidden">
               {question}
-              <span class="text-olive transition-transform duration-200 group-open:rotate-45 motion-reduce:transition-none" aria-hidden="true">+</span>
+              <span
+                class="text-olive transition-transform duration-200 group-open:rotate-45 motion-reduce:transition-none"
+                aria-hidden="true"
+              >
+                +
+              </span>
             </summary>
             {/* The id is on the answer, because browsers open a closed <details> when a link targets its content. */}
             <div class="scroll-mt-44 pb-5" id={id}>
               <p>{answer}</p>
-              {link && <a class="vf-link mt-3" href={url(link.href)}>{link.label}</a>}
+              {link && (
+                <a class="vf-link mt-3" href={url(link.href)}>
+                  {link.label}
+                </a>
+              )}
             </div>
           </details>
         ))}
@@ -29,6 +39,12 @@ import { url } from "@/lib/url";
     </TextSection>
   ))}
   <TextSection heading="Another question">
-    <p>Send it through the <a class="text-link focus-mark" href={url("/contact")}>contact page</a>. One of our designers will answer.</p>
+    <p>
+      Send it through the{" "}
+      <a class="text-link focus-mark" href={url("/contact")}>
+        contact page
+      </a>
+      . One of our designers will answer.
+    </p>
   </TextSection>
 </TextLayout>

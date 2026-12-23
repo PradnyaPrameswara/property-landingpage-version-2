@@ -33,14 +33,30 @@ const sections = [
   },
 ];
 ---
-<BaseLayout title="About Us" description="Our concept, inspiration, approach and design process at Von Falk.">
+
+<BaseLayout
+  title="About Us"
+  description="Our concept, inspiration, approach and design process at Von Falk."
+>
   <div class="vf-container vf-about-page">
-    <header class="vf-intro"><h1 class="vf-page-title">About Us.</h1></header>
+    <header class="vf-intro">
+      <h1 class="vf-page-title">About Us.</h1>
+    </header>
     <div class="vf-editorial">
       {sections.map((section, index) => (
-        <section class="vf-editorial-row reveal" aria-labelledby={section.title.replace(".", "").toLowerCase() + "-title"}>
+        <section
+          class="vf-editorial-row reveal"
+          aria-labelledby={section.title.replace(".", "").toLowerCase() + "-title"}
+        >
           <div class="vf-editorial-media">
-            <Image src={section.image} alt={section.alt} widths={imageWidths(section.image)} sizes="(min-width: 901px) 66vw, 100vw" loading={index === 0 ? "eager" : "lazy"} fetchpriority={index === 0 ? "high" : "auto"} />
+            <Image
+              src={section.image}
+              alt={section.alt}
+              widths={imageWidths(section.image)}
+              sizes="(min-width: 901px) 66vw, 100vw"
+              loading={index === 0 ? "eager" : "lazy"}
+              fetchpriority={index === 0 ? "high" : "auto"}
+            />
           </div>
           <div class="vf-editorial-text">
             <h2 id={section.title.replace(".", "").toLowerCase() + "-title"}>{section.title}</h2>

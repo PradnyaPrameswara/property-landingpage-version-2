@@ -27,8 +27,10 @@ export const posts: BlogPost[] = [
     title: "Dry floral compositions: guide to match the interior",
     cover: coverA,
     coverAlt: "Yellow craspedia stems in a blue glass vase on a sunlit windowsill",
-    description: "How to choose stems, vessels and a place for a dried arrangement that belongs to the room.",
-    excerpt: "Dried stems keep their shape for months, so they behave more like an object than a bouquet. Choose them the way you would choose a lamp or a ceramic: for scale, for texture, and for how they look when the light moves across the room.",
+    description:
+      "How to choose stems, vessels and a place for a dried arrangement that belongs to the room.",
+    excerpt:
+      "Dried stems keep their shape for months, so they behave more like an object than a bouquet. Choose them the way you would choose a lamp or a ceramic: for scale, for texture, and for how they look when the light moves across the room.",
     images: [{ src: detail2, alt: "Pampas grass in a tall vase beside a sunlit window" }],
     paragraphs: [
       "Dried arrangements bring texture and shape to an interior without needing to compete with the surrounding materials. A few carefully selected stems can have more presence than a crowded arrangement.",
@@ -44,7 +46,9 @@ export const posts: BlogPost[] = [
       },
       {
         heading: "Work with few materials",
-        paragraphs: ["Limit yourself to one tall element, one round element and one that fills the space between. For example:"],
+        paragraphs: [
+          "Limit yourself to one tall element, one round element and one that fills the space between. For example:",
+        ],
         list: [
           "Pampas grass for height and movement.",
           "Craspedia for small, clear points of colour.",
@@ -53,7 +57,9 @@ export const posts: BlogPost[] = [
       },
       {
         heading: "Give it the right place",
-        paragraphs: ["Keep dried flowers out of direct sun and away from steam, because both make them fade and shed. A bedside table, a sideboard or a deep window recess is a better home than a kitchen worktop. Dust them now and then with a hairdryer on its coolest setting."],
+        paragraphs: [
+          "Keep dried flowers out of direct sun and away from steam, because both make them fade and shed. A bedside table, a sideboard or a deep window recess is a better home than a kitchen worktop. Dust them now and then with a hairdryer on its coolest setting.",
+        ],
         link: { href: "/services/furniture-and-appliances-styling", label: "Our styling service" },
       },
     ],
@@ -63,11 +69,16 @@ export const posts: BlogPost[] = [
     title: "Concrete coating in interior",
     cover: coverB,
     coverAlt: "Sand-coloured mineral wall finish beside a full-length cream curtain",
-    description: "What to consider before choosing a concrete-look finish: tone, light, texture and neighbouring materials.",
-    excerpt: "A mineral finish covers walls and floors without joints or pattern, and lets everything placed in front of it stand out. It is also a finish that shows every decision around it. Here is what we look at before we suggest one.",
+    description:
+      "What to consider before choosing a concrete-look finish: tone, light, texture and neighbouring materials.",
+    excerpt:
+      "A mineral finish covers walls and floors without joints or pattern, and lets everything placed in front of it stand out. It is also a finish that shows every decision around it. Here is what we look at before we suggest one.",
     images: [
       { src: detail2, alt: "Pampas grass in a tall vase beside a sunlit window" },
-      { src: detail3, alt: "Round wooden bedside table with proteas in a white vase and a green throw" },
+      {
+        src: detail3,
+        alt: "Round wooden bedside table with proteas in a white vase and a green throw",
+      },
     ],
     paragraphs: [
       "A continuous surface can make even a compact room feel composed. Concrete-like finishes offer a restrained backdrop for furnishings, artwork and the play of natural light.",
@@ -76,12 +87,16 @@ export const posts: BlogPost[] = [
     sections: [
       {
         heading: "Look at it in your own light",
-        paragraphs: ["Grey is rarely neutral. In a north-facing room it can turn blue, and beside oak it can look green. We place large samples against the wall and look at them in the morning, in the afternoon and under the lamps that will actually be used."],
+        paragraphs: [
+          "Grey is rarely neutral. In a north-facing room it can turn blue, and beside oak it can look green. We place large samples against the wall and look at them in the morning, in the afternoon and under the lamps that will actually be used.",
+        ],
         link: { href: "/services/lighting-design", label: "Our lighting design service" },
       },
       {
         heading: "Balance it with something soft",
-        paragraphs: ["A room with only hard surfaces sounds as cold as it looks. Full-length curtains, a wool rug or an upholstered bench absorb sound and give the eye a place to rest."],
+        paragraphs: [
+          "A room with only hard surfaces sounds as cold as it looks. Full-length curtains, a wool rug or an upholstered bench absorb sound and give the eye a place to rest.",
+        ],
         list: [
           "Linen and wool soften both the light and the acoustics.",
           "Timber adds warmth without adding pattern.",
@@ -90,7 +105,9 @@ export const posts: BlogPost[] = [
       },
       {
         heading: "Ask about edges and upkeep",
-        paragraphs: ["Corners, skirting and the transition to other floors deserve a drawing before work begins. Ask the applicator which sealer they use, how it behaves near water and how a scratch is repaired. Small variations in tone are part of the material, so ask to see a finished room as well as a sample."],
+        paragraphs: [
+          "Corners, skirting and the transition to other floors deserve a drawing before work begins. Ask the applicator which sealer they use, how it behaves near water and how a scratch is repaired. Small variations in tone are part of the material, so ask to see a finished room as well as a sample.",
+        ],
       },
     ],
   },
@@ -100,7 +117,8 @@ export const posts: BlogPost[] = [
     cover: team1,
     coverAlt: "Portrait of Theresa Jaasma in a red sweater",
     description: "Theresa Jaasma joins the Von Falk studio as interior designer.",
-    excerpt: "The studio has a new face. Theresa Jaasma joins Natalia and Kristie as an interior designer. That is a good occasion for an introduction, and for explaining how the three of us divide the work on a project from first sketch to last lamp.",
+    excerpt:
+      "The studio has a new face. Theresa Jaasma joins Natalia and Kristie as an interior designer. That is a good occasion for an introduction, and for explaining how the three of us divide the work on a project from first sketch to last lamp.",
     images: [],
     paragraphs: [
       "Theresa Jaasma is part of the Von Falk interior design team. Our team brings together complementary perspectives on thoughtful interiors.",
@@ -109,11 +127,15 @@ export const posts: BlogPost[] = [
     sections: [
       {
         heading: "What Theresa will work on",
-        paragraphs: ["Theresa works on projects from the first conversation onwards: translating a brief into plans, material boards and furniture proposals, and keeping them consistent as a design develops."],
+        paragraphs: [
+          "Theresa works on projects from the first conversation onwards: translating a brief into plans, material boards and furniture proposals, and keeping them consistent as a design develops.",
+        ],
       },
       {
         heading: "How we work together",
-        paragraphs: ["Every project has one designer as its regular point of contact, while the others look over their shoulder. In practice that means:"],
+        paragraphs: [
+          "Every project has one designer as its regular point of contact, while the others look over their shoulder. In practice that means:",
+        ],
         list: [
           "Natalia sets the direction with you and guards it to the end.",
           "Theresa and Kristie develop the layout, the materials and the details.",
@@ -122,7 +144,9 @@ export const posts: BlogPost[] = [
       },
       {
         heading: "Say hello",
-        paragraphs: ["Are you thinking about a new interior, or about one room that does not work yet? Tell us about it through the contact page. There is a good chance that Theresa will be the one to answer."],
+        paragraphs: [
+          "Are you thinking about a new interior, or about one room that does not work yet? Tell us about it through the contact page. There is a good chance that Theresa will be the one to answer.",
+        ],
         link: { href: "/contact", label: "Contact us" },
       },
     ],

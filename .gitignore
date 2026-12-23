@@ -1,17 +1,22 @@
-# Agent skills (local-only, restorable via skills-lock.json)
-.agents/
-.claude/
-agent/
-
-# Local issue tracker (see docs/agents/issue-tracker.md)
-.scratch/
-
-# OS / editor
-.DS_Store
-Thumbs.db
-
-# Astro MVP scaffold (von-falk-mvp/)
+# Dependencies and generated files
 node_modules/
 dist/
 .astro/
+interaction-snapshots/
+*.log
 *.tsbuildinfo
+
+# Environment
+.env*
+!.env.example
+
+# Local agent setup and notes
+.agents/
+.claude/
+.scratch/
+
+# Operating system and editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

@@ -11,7 +11,12 @@ interface Props {
 }
 const { project, priority = false } = Astro.props;
 ---
-<a class="vf-project-card" href={url(`/project/${project.slug}`)} aria-label={"View " + project.title + " project"}>
+
+<a
+  class="vf-project-card"
+  href={url(`/project/${project.slug}`)}
+  aria-label={"View " + project.title + " project"}
+>
   <div class="vf-project-card-media">
     <Image
       src={project.cover}

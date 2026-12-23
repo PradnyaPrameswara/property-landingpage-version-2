@@ -20,11 +20,14 @@ function current(href: SitePath, section?: SitePath) {
 }
 
 // The menu repeats this bar inside the dialog, so the logo and button stay in place.
-const bar = "vf-container grid min-h-[100px] grid-cols-[1fr_auto_1fr] items-center max-md:min-h-15 max-md:grid-cols-[1fr_auto]";
+const bar =
+  "vf-container grid min-h-[100px] grid-cols-[1fr_auto_1fr] items-center max-md:min-h-15 max-md:grid-cols-[1fr_auto]";
 const logo = "vf-header-logo focus-mark block w-60 max-md:w-[7.6rem] max-md:justify-self-start";
-const button = "vf-menu-button focus-mark inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center p-[.45rem] max-sm:pr-0";
+const button =
+  "vf-menu-button focus-mark inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center p-[.45rem] max-sm:pr-0";
 const icon = "size-8 stroke-olive stroke-[1.55] max-sm:size-[1.7rem]";
 ---
+
 <header class="vf-header sticky top-0 z-90 bg-white">
   <div class={bar}>
     <span class="max-md:hidden" aria-hidden="true"></span>
@@ -32,7 +35,14 @@ const icon = "size-8 stroke-olive stroke-[1.55] max-sm:size-[1.7rem]";
       <img class="w-full" src={mainLogoUrl} alt="Von Falk." width="260" height="76" />
     </a>
     <div class="flex items-center justify-end">
-      <button type="button" class={button} aria-label="Open navigation" aria-haspopup="dialog" aria-controls="vf-nav" data-menu-open>
+      <button
+        type="button"
+        class={button}
+        aria-label="Open navigation"
+        aria-haspopup="dialog"
+        aria-controls="vf-nav"
+        data-menu-open
+      >
         <Menu className={icon} aria-hidden="true" />
       </button>
     </div>
@@ -42,7 +52,8 @@ const icon = "size-8 stroke-olive stroke-[1.55] max-sm:size-[1.7rem]";
 <!-- Native modal: focus containment, inert background, Escape and focus return come from the browser. -->
 <dialog
   class="fixed inset-0 h-dvh max-h-none w-screen max-w-none overflow-hidden bg-white p-0 text-inherit focus-visible:outline-none"
-  id="vf-nav" aria-label="Main navigation"
+  id="vf-nav"
+  aria-label="Main navigation"
 >
   <div class:list={[bar, "pointer-events-none absolute inset-x-0 top-0 z-1"]}>
     <span class="max-md:hidden" aria-hidden="true"></span>
@@ -50,7 +61,11 @@ const icon = "size-8 stroke-olive stroke-[1.55] max-sm:size-[1.7rem]";
       <img class="w-full" src={mainLogoUrl} alt="Von Falk." width="260" height="76" />
     </a>
     <div class="flex items-center justify-end">
-      <button type="button" class:list={[button, "pointer-events-auto"]} aria-label="Close navigation">
+      <button
+        type="button"
+        class:list={[button, "pointer-events-auto"]}
+        aria-label="Close navigation"
+      >
         <X className={icon} aria-hidden="true" />
       </button>
     </div>
@@ -69,7 +84,9 @@ const icon = "size-8 stroke-olive stroke-[1.55] max-sm:size-[1.7rem]";
               href={url(href)}
               aria-current={current(href, section)}
               autofocus={index === 0}
-            >{label}</a>
+            >
+              {label}
+            </a>
           </li>
         ))}
       </ul>
