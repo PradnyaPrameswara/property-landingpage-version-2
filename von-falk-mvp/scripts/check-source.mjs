@@ -14,7 +14,7 @@ function visit(dir) {
     const text = readFileSync(path, "utf8");
     const rel = relative(root, path);
     const forbidden = [
-      [/\b(?:React\.)?useEffect\s*\(/, "React useEffect"],
+      [/\buse(?:Layout|Insertion)?Effect\b/, "React effect hook"],
       [/@radix-ui\//, "Radix UI"],
       [/\b(?:from\s+["']jquery|import\s*\(["']jquery)/, "jQuery"],
       [/webflow\.[\w-]+\.js|jquery-[\d.]+\.min/, "Legacy Webflow runtime"],

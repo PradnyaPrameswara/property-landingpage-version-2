@@ -1,5 +1,5 @@
 import { readdir, readFile, stat } from "node:fs/promises";
-import { join, resolve } from "node:path";
+import { join, resolve, sep } from "node:path";
 import process from "node:process";
 
 const dist = resolve(process.argv[2] || "dist");
@@ -12,7 +12,7 @@ async function walk(dir) {
   }
   return output;
 }
-const files=await walk(dist);
+const files=(await walk(dist)).map(file=>file.split(sep).join("/"));
 const pages=files.filter(f=>f.endsWith("/index.html"));
 if(pages.length!==14) throw Error("Expected 14 built pages; found "+pages.length);
 const failures=[];
