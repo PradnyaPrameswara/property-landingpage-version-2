@@ -18,11 +18,43 @@ npm run preview
 
 The static build creates the 14 routes from local assets and typed project, blog, team and service data.
 
+## Deployment
+
+Build with Node.js 22.12+ using `npm ci && npm run build`, and publish `dist/` at the root of a domain. A sub-path is not supported, because links start with `/`.
+
+| Build variable | Needed for | If unset |
+|---|---|---|
+| `SITE_URL` | Canonical link, `og:url` and `og:image` | Those tags are left out |
+| `PUBLIC_CONTACT_ENDPOINT` | Sending the contact form | The form opens an e-mail draft |
+
+Both are checked during the build, and an invalid value stops it. They are public, so never put a secret in them. See `.env.example`. No domain, host or endpoint has been chosen yet.
+
+### Headers
+
+The build writes the Content Security Policy into every page, with hashes for Astro's own scripts and styles. It works on any host. Two protections can only be sent as headers: `frame-ancestors` and `nosniff`.
+
+| Host | `public/_headers` |
+|---|---|
+| Netlify, Cloudflare Pages, Cloudflare Workers static assets | Used as is |
+| Vercel | Ignored. Copy the values to `headers` in `vercel.json` |
+| Nginx, Apache, S3 with CloudFront | Ignored. Copy the values to the server or CDN configuration |
+| GitHub Pages | Ignored, and custom headers are not possible |
+
+Do not add `default-src`, `script-src` or `style-src` to a header. Browsers enforce both policies, so a header without the hashes stops the menu, form and gallery. Turn off host features that inject scripts into the HTML for the same reason. `npm run preview` does not apply `_headers`.
+
+After the first deploy, check that `curl -I` shows the headers and that an unknown URL returns status 404.
+
 ## Contact form
 
-The site is static and cannot send messages on its own. Without a configured endpoint, its contact form opens the visitor's email client with a prepared enquiry and explicitly asks them to send it. It **does not** report a successful submission.
+Without an endpoint, the form opens the visitor's e-mail app with a prepared message and says that nothing has been sent yet. The button is enabled once the page's JavaScript is ready.
 
-To enable server-side delivery, set `PUBLIC_CONTACT_ENDPOINT` to a deployed, same-origin POST endpoint that accepts `multipart/form-data` with fields `name`, `email`, `phone`, `subject`, `about` and returns a successful HTTP response after actual acceptance. Configure server-side validation, spam protection, rate limiting and delivery before enabling it. Never place API keys in a `PUBLIC_` variable. A configured endpoint is required for automatic delivery.
+With `PUBLIC_CONTACT_ENDPOINT` set, the form posts `multipart/form-data` with `name`, `email`, `phone`, `subject` and `about`. The endpoint must:
+
+- Return a 2xx status only after it has accepted the message.
+- Report invalid fields as `{ "ok": false, "errors": { "phone": "Use digits only." } }` with a 2xx status. Any other status shows a general error, and the visitor's text is kept.
+- Answer with a page or a redirect when the `Accept` header is not `application/json`. That is a visitor who submitted before the JavaScript loaded.
+- Send CORS headers for the site if it is on another origin. The build adds that origin to the Content Security Policy.
+- Validate the input again, limit the request rate and filter spam.
 
 ## UI components
 
@@ -43,6 +75,6 @@ UI SDK is in beta. Keep in mind:
 
 ## Review checklist
 
-Before merging the visual migration, compare the frozen Webflow HTML reference with all 14 Astro routes at 320, 390, 768, 1024 and 1440 pixels. Check navigation by keyboard, all gallery images and the contact flow. The repository's `public/_headers` must be supported by the target host or translated into that host's equivalent headers configuration. The Content Security Policy for scripts and styles is generated at build time by `security.csp` in `astro.config.mjs`; `_headers` only adds `frame-ancestors`, which a `<meta>` policy cannot express.
+Before merging the visual migration, compare the frozen Webflow HTML reference with all 14 Astro routes at 320, 390, 768, 1024 and 1440 pixels. Check navigation by keyboard, all gallery images and the contact flow. Check the headers as described under Deployment.
 
 Run the project's commands before claiming production readiness. Source checks alone do not establish visual parity.

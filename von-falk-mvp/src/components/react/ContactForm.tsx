@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { PUBLIC_CONTACT_ENDPOINT as CONTACT_ENDPOINT } from "astro:env/client";
 import { Field, FieldControl, FieldError, FieldGroup, FieldLabel } from "@ui-sdk/react/field";
 import { Input } from "@/components/ui/input";
@@ -32,7 +32,10 @@ function emailDraft(data: FormData): string {
   return "mailto:" + EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
 }
 
+const subscribeToNothing = () => () => {};
+
 export default function ContactForm() {
+  const hydrated = useSyncExternalStore(subscribeToNothing, () => true, () => false);
   const [errors, setErrors] = useState<FieldErrors>({});
   const [status, setStatus] = useState<Status>("idle");
   const [draft, setDraft] = useState("");
@@ -94,7 +97,7 @@ export default function ContactForm() {
   const sending = status === "sending";
 
   return (
-    // method="post" keeps personal data out of the URL if a visitor submits before hydration.
+    // With an endpoint, the native post also works before hydration and keeps personal data out of the URL.
     <form
       className="vf-form"
       method="post"
@@ -157,8 +160,9 @@ export default function ContactForm() {
             </p>
           )}
         </div>
+        {/* An e-mail draft needs JavaScript. Until then a native submit would reload the page and lose the text. */}
         {/* aria-disabled keeps focus on the button while the request is in flight. */}
-        <Button className="vf-submit" type="submit" aria-disabled={sending} aria-describedby="contact-note">
+        <Button className="vf-submit" type="submit" disabled={!CONTACT_ENDPOINT && !hydrated} aria-disabled={sending} aria-describedby="contact-note">
           {sending ? "Sending…" : CONTACT_ENDPOINT ? "Submit" : "Prepare email"}
         </Button>
       </FieldGroup>
