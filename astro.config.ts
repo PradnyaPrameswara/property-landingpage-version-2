@@ -42,6 +42,8 @@ const contact = contactSource();
 // https://astro.build/config
 export default defineConfig({
   output: "static",
+  // Loads a page when the visitor points at its link or tabs to it. Skipped on slow connections.
+  prefetch: { prefetchAll: true, defaultStrategy: "hover" },
   ...(site && { site }),
   base: base || "/",
   // Old paths of renamed pages. The build writes a small forwarding page for each, which works on any host.
