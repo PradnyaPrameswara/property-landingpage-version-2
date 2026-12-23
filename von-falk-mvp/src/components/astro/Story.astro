@@ -9,11 +9,12 @@ const { intro = [], sections } = Astro.props;
 ---
 <div class="vf-story">
   {intro.map((text) => <p>{text}</p>)}
-  {sections.map(({ heading, paragraphs, list }) => (
+  {sections.map(({ heading, paragraphs, list, link }) => (
     <Fragment>
       <h2>{heading}</h2>
       {paragraphs.map((text) => <p>{text}</p>)}
       {list && <ul>{list.map((item) => <li>{item}</li>)}</ul>}
+      {link && <a class="vf-link mt-2" href={link.href}>{link.label}</a>}
     </Fragment>
   ))}
 </div>

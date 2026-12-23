@@ -5,6 +5,7 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 import Story from "@/components/astro/Story.astro";
 import GalleryLightbox from "@/components/react/GalleryLightbox";
 import { projects, type Project } from "@/data/projects";
+import { serviceHref, services } from "@/data/services";
 
 export function getStaticPaths() {
   return projects.map((project) => ({ params: { slug: project.slug }, props: { project } }));
@@ -37,7 +38,9 @@ const photos = await Promise.all(
       </div>
       <aside class="vf-project-aside" aria-label="Project information">
         <h2>Services</h2>
-        <ul>{project.services.map((service) => <li>{service}.</li>)}</ul>
+        <ul>{services.filter(({ name }) => project.services.includes(name)).map((service) => (
+          <li><a class="focus-mark block hover:underline hover:decoration-olive hover:underline-offset-[.2em]" href={serviceHref(service)}>{service.name}.</a></li>
+        ))}</ul>
         <div class="vf-project-desktop-meta">
           <h2>Location</h2>
           <p>{project.city}</p>

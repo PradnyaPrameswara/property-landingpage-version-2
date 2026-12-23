@@ -154,7 +154,8 @@ export default function ContactForm() {
         <p id="contact-note" className={MESSAGE}>
           {CONTACT_ENDPOINT
             ? "All fields are required. We only use your details to answer this enquiry."
-            : "All fields are required. This opens a draft in your e-mail app. Nothing is sent until you send it."}
+            : "All fields are required. This opens a draft in your e-mail app. Nothing is sent until you send it."}{" "}
+          <a href="/privacy" className="text-link focus-mark">Privacy</a>
         </p>
         <div role="status">
           {sending && <span className="sr-only">Sending your enquiry.</span>}

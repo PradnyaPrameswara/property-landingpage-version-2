@@ -54,6 +54,7 @@ export const posts: BlogPost[] = [
       {
         heading: "Give it the right place",
         paragraphs: ["Keep dried flowers out of direct sun and away from steam, because both make them fade and shed. A bedside table, a sideboard or a deep window recess is a better home than a kitchen worktop. Dust them now and then with a hairdryer on its coolest setting."],
+        link: { href: "/services/furniture-and-appliances-styling", label: "Our styling service" },
       },
     ],
   },
@@ -76,6 +77,7 @@ export const posts: BlogPost[] = [
       {
         heading: "Look at it in your own light",
         paragraphs: ["Grey is rarely neutral. In a north-facing room it can turn blue, and beside oak it can look green. We place large samples against the wall and look at them in the morning, in the afternoon and under the lamps that will actually be used."],
+        link: { href: "/services/lighting-design", label: "Our lighting design service" },
       },
       {
         heading: "Balance it with something soft",
@@ -121,6 +123,7 @@ export const posts: BlogPost[] = [
       {
         heading: "Say hello",
         paragraphs: ["Are you thinking about a new interior, or about one room that does not work yet? Tell us about it through the contact page. There is a good chance that Theresa will be the one to answer."],
+        link: { href: "/contact", label: "Contact us" },
       },
     ],
   },

@@ -1,7 +1,5 @@
 ---
-import BaseLayout from "@/layouts/BaseLayout.astro";
-import { Image } from "astro:assets";
-import { imageWidths } from "@/lib/images";
+import DetailLayout from "@/layouts/DetailLayout.astro";
 import Story from "@/components/astro/Story.astro";
 import { posts, type BlogPost } from "@/data/blog";
 
@@ -11,26 +9,13 @@ export function getStaticPaths() {
 interface Props { post: BlogPost }
 const { post } = Astro.props;
 ---
-<BaseLayout title={post.title} description={post.description} image={post.cover} type="article">
-  <div class="vf-container vf-blog-detail-page">
-    <section class="vf-blog-detail-columns" aria-labelledby="article-title">
-      <div class="vf-blog-detail-text">
-        <h1 class="vf-blog-detail-title" id="article-title">{post.title}.</h1>
-        <article class="vf-blog-detail-copy">
-          <Story intro={post.paragraphs} sections={post.sections} />
-        </article>
-      </div>
-      <div class="vf-blog-detail-media">
-        <figure class="vf-blog-detail-cover">
-          <Image src={post.cover} alt={post.coverAlt} widths={imageWidths(post.cover)} sizes="(min-width: 768px) 50vw, 100vw" loading="eager" fetchpriority="high" />
-        </figure>
-        <div class="vf-blog-detail-extra">
-          {post.images.map(({ src, alt }) => (
-            <figure><Image src={src} alt={alt} widths={imageWidths(src)} sizes="(min-width: 768px) 50vw, 100vw" /></figure>
-          ))}
-        </div>
-      </div>
-    </section>
-    <div class="mt-[clamp(3rem,6vw,7rem)]"><a class="vf-link" href="/blog">Back to blog</a></div>
-  </div>
-</BaseLayout>
+<DetailLayout
+  title={post.title}
+  description={post.description}
+  type="article"
+  cover={{ src: post.cover, alt: post.coverAlt }}
+  images={post.images}
+  back={{ href: "/blog", label: "Back to blog" }}
+>
+  <Story intro={post.paragraphs} sections={post.sections} />
+</DetailLayout>
