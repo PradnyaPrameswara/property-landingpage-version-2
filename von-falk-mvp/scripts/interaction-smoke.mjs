@@ -134,8 +134,9 @@ try {
   await eventually(menuOpen, (x) => x === false, "desktop navigation closed");
   await visit("/about-us/");
   assert.equal(await evaluate('document.querySelector("#vf-nav [aria-current=page]")?.getAttribute("href")'), "/about-us", "Navigation marks the current page");
-  await visit("/project/niewuwndijk");
-  await eventually('location.pathname', (path) => path.replace(/\/$/, "") === "/project/nieuwendijk", "old project path forwards to the new one");
+  // Not visit(): it waits for the requested path, which forwards at once.
+  await command("Page.navigate", { url: site + "/project/niewuwndijk" });
+  await eventually('document.readyState === "complete" && location.pathname', (path) => path && path.replace(/\/$/, "") === "/project/nieuwendijk", "old project path forwards to the new one");
   assert.equal(await evaluate('document.querySelector("#vf-nav a[aria-current=true]")?.getAttribute("href")'), "/projects", "Navigation marks the section of a detail page");
   await viewport(390);
   console.log("PASS navigation layout: full-screen panel and source font sizes at 390/1440px");
