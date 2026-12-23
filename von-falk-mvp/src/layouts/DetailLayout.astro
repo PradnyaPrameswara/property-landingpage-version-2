@@ -4,6 +4,7 @@ import { Image } from "astro:assets";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import type { InternalLink } from "@/data/story";
 import { imageWidths } from "@/lib/images";
+import { url } from "@/lib/url";
 
 /** Large title and text on the left, photographs on the right. Used by articles and services. */
 interface Photo {
@@ -40,6 +41,6 @@ const { title, description, type, cover, images = [], back } = Astro.props;
       </div>
     </section>
     <slot name="after" />
-    <div class="mt-[clamp(3rem,6vw,7rem)]"><a class="vf-link" href={back.href}>{back.label}</a></div>
+    <div class="mt-[clamp(3rem,6vw,7rem)]"><a class="vf-link" href={url(back.href)}>{back.label}</a></div>
   </div>
 </BaseLayout>

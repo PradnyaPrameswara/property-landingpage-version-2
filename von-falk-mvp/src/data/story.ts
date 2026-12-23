@@ -1,6 +1,8 @@
+import type { SitePath } from "@/lib/url";
+
 /** A destination on this site. */
 export interface InternalLink {
-  href: `/${string}`;
+  href: SitePath;
   label: string;
 }
 

@@ -6,6 +6,7 @@ import ContactForm from "@/components/react/ContactForm";
 import MapFacade from "@/components/react/MapFacade";
 import { studio, studioPhoneHref } from "@/data/studio";
 import touchImg from "../assets/65b0f49b13cc3a2dcfd5424e_get-in-touch-image.webp";
+import { url } from "@/lib/url";
 ---
 <BaseLayout title="Contact" description="Contact Von Falk or visit our studio in Amsterdam.">
   <div class="vf-container vf-contact-page">
@@ -25,8 +26,8 @@ import touchImg from "../assets/65b0f49b13cc3a2dcfd5424e_get-in-touch-image.webp
           <a href={studioPhoneHref}>{studio.phone}</a>
         </address>
         <p class="mt-6 flex flex-wrap gap-6">
-          <a class="vf-link" href="/visit">Plan your visit</a>
-          <a class="vf-link" href="/faq">Questions and answers</a>
+          <a class="vf-link" href={url("/visit")}>Plan your visit</a>
+          <a class="vf-link" href={url("/faq")}>Questions and answers</a>
         </p>
       </div>
     </section>

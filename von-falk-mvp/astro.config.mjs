@@ -10,14 +10,17 @@ import { loadEnv } from "vite"
 const env = loadEnv("production", ".", "")
 const isLocal = (/** @type {URL} */ url) => ["localhost", "127.0.0.1"].includes(url.hostname)
 
-/** @returns {string | undefined} The public origin, or undefined while no domain is confirmed. */
-function siteOrigin() {
-  if (!env.SITE_URL) return undefined
+/**
+ * The public address, from SITE_URL. Its path becomes the base path, as on GitHub Pages without
+ * a custom domain. The site is undefined while SITE_URL is unset.
+ */
+function siteAddress() {
+  if (!env.SITE_URL) return { site: undefined, base: "" }
   const url = URL.parse(env.SITE_URL)
-  if (!url || (url.protocol !== "https:" && !isLocal(url)) || url.href !== url.origin + "/") {
-    throw new Error(`SITE_URL must be an https origin without a path, such as https://example.com. Got "${env.SITE_URL}".`)
+  if (!url || (url.protocol !== "https:" && !isLocal(url)) || url.search || url.hash) {
+    throw new Error(`SITE_URL must be an https address, such as https://example.com or https://example.com/path. Got "${env.SITE_URL}".`)
   }
-  return url.origin
+  return { site: url.origin, base: url.pathname.replace(/\/$/, "") }
 }
 
 /** @returns {string} CSP source that lets the contact form reach its endpoint. */
@@ -31,18 +34,19 @@ function contactSource() {
   return `'self' ${url.origin}`
 }
 
-const site = siteOrigin()
+const { site, base } = siteAddress()
 const contact = contactSource()
 
 // https://astro.build/config
 export default defineConfig({
   output: "static",
   site,
+  base: base || "/",
   // Old paths of renamed pages. The build writes a small forwarding page for each, which works on any host.
   redirects: {
-    "/project/niewuwndijk": "/project/nieuwendijk",
-    "/project/keizergracht": "/project/eerste-jan-steenstraat",
-    "/template-8igy9jfp/licenses": "/image-credits",
+    "/project/niewuwndijk": `${base}/project/nieuwendijk/`,
+    "/project/keizergracht": `${base}/project/eerste-jan-steenstraat/`,
+    "/template-8igy9jfp/licenses": `${base}/image-credits/`,
   },
   vite: {
     plugins: [tailwindcss()],

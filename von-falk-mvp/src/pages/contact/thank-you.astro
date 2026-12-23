@@ -3,6 +3,7 @@ import { PUBLIC_CONTACT_ENDPOINT } from "astro:env/client";
 import TextLayout from "@/layouts/TextLayout.astro";
 import TextSection from "@/components/astro/TextSection.astro";
 import { studio } from "@/data/studio";
+import { url } from "@/lib/url";
 
 // Without an endpoint, visitors send the message themselves, so this page cannot claim to have it.
 const lead = PUBLIC_CONTACT_ENDPOINT
@@ -21,10 +22,10 @@ const lead = PUBLIC_CONTACT_ENDPOINT
   <TextSection heading="In the meantime">
     <p>Have a look at our work, or read how to prepare for a visit to the studio.</p>
     <p class="flex flex-wrap gap-6">
-      <a class="vf-link" href="/projects">Projects</a>
-      <a class="vf-link" href="/visit">Visit us</a>
-      <a class="vf-link" href="/faq">Questions and answers</a>
-      <a class="vf-link" href="/">Home</a>
+      <a class="vf-link" href={url("/projects")}>Projects</a>
+      <a class="vf-link" href={url("/visit")}>Visit us</a>
+      <a class="vf-link" href={url("/faq")}>Questions and answers</a>
+      <a class="vf-link" href={url("/")}>Home</a>
     </p>
   </TextSection>
 </TextLayout>

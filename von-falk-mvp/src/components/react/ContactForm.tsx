@@ -6,12 +6,13 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { studio } from "@/data/studio";
+import { url } from "@/lib/url";
 
 type Status = "idle" | "sending" | "error" | "draft";
 type FieldKey = "name" | "email" | "phone" | "subject" | "about";
 type FieldErrors = Partial<Record<FieldKey, string>>;
 
-const CONFIRMATION = "/contact/thank-you";
+const CONFIRMATION = url("/contact/thank-you");
 // A native post to another origin would take the visitor off this site, so that case waits for hydration too.
 const NATIVE_POST = CONTACT_ENDPOINT?.startsWith("/") ? CONTACT_ENDPOINT : undefined;
 // An ancestor with data-compact tightens the rows on small screens.
@@ -155,7 +156,7 @@ export default function ContactForm() {
           {CONTACT_ENDPOINT
             ? "All fields are required. We only use your details to answer this enquiry."
             : "All fields are required. This opens a draft in your e-mail app. Nothing is sent until you send it."}{" "}
-          <a href="/privacy" className="text-link focus-mark">Privacy</a>
+          <a href={url("/privacy")} className="text-link focus-mark">Privacy</a>
         </p>
         <div role="status">
           {sending && <span className="sr-only">Sending your enquiry.</span>}

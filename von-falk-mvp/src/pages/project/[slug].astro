@@ -6,6 +6,7 @@ import Story from "@/components/astro/Story.astro";
 import GalleryLightbox from "@/components/react/GalleryLightbox";
 import { projects, type Project } from "@/data/projects";
 import { serviceHref, services } from "@/data/services";
+import { url } from "@/lib/url";
 
 export function getStaticPaths() {
   return projects.map((project) => ({ params: { slug: project.slug }, props: { project } }));
@@ -56,6 +57,6 @@ const photos = await Promise.all(
     <section class="vf-project-gallery max-md:mt-42" aria-label={"Photographs of " + project.title}>
       <GalleryLightbox photos={photos} title={project.title} client:visible />
     </section>
-    <a href="/projects" class="vf-link mt-12">Back to projects</a>
+    <a href={url("/projects")} class="vf-link mt-12">Back to projects</a>
   </div>
 </BaseLayout>

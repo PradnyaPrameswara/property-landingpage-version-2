@@ -20,6 +20,7 @@ function visit(dir) {
       [/\b(?:from\s+["']jquery|import\s*\(["']jquery)/, "jQuery"],
       [/webflow\.[\w-]+\.js|jquery-[\d.]+\.min/, "Legacy Webflow runtime"],
       [/\bfrom\s+["']cmdk["']/, "cmdk"],
+      [/\b(?:href|src)=(?:\{\s*)?["'`]\//, "root-relative link (use url() from @/lib/url, so it works under a base path)"],
     ];
     for (const [pattern, label] of forbidden) {
       if (pattern.test(text)) failures.push(rel + ": forbidden " + label);

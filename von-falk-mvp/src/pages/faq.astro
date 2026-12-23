@@ -2,6 +2,7 @@
 import TextLayout from "@/layouts/TextLayout.astro";
 import TextSection from "@/components/astro/TextSection.astro";
 import { questionGroups } from "@/data/questions";
+import { url } from "@/lib/url";
 ---
 <TextLayout
   title="Questions"
@@ -20,7 +21,7 @@ import { questionGroups } from "@/data/questions";
             {/* The id is on the answer, because browsers open a closed <details> when a link targets its content. */}
             <div class="scroll-mt-44 pb-5" id={id}>
               <p>{answer}</p>
-              {link && <a class="vf-link mt-3" href={link.href}>{link.label}</a>}
+              {link && <a class="vf-link mt-3" href={url(link.href)}>{link.label}</a>}
             </div>
           </details>
         ))}
@@ -28,6 +29,6 @@ import { questionGroups } from "@/data/questions";
     </TextSection>
   ))}
   <TextSection heading="Another question">
-    <p>Send it through the <a class="text-link focus-mark" href="/contact">contact page</a>. One of our designers will answer.</p>
+    <p>Send it through the <a class="text-link focus-mark" href={url("/contact")}>contact page</a>. One of our designers will answer.</p>
   </TextSection>
 </TextLayout>
