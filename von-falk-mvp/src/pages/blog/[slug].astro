@@ -2,7 +2,7 @@
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { Image } from "astro:assets";
 import { imageWidths } from "@/lib/images";
-import ReferenceRichText from "@/components/astro/ReferenceRichText.astro";
+import Story from "@/components/astro/Story.astro";
 import { posts, type BlogPost } from "@/data/blog";
 
 export function getStaticPaths() {
@@ -11,13 +11,13 @@ export function getStaticPaths() {
 interface Props { post: BlogPost }
 const { post } = Astro.props;
 ---
-<BaseLayout title={post.title} description={post.excerpt} image={post.cover.src}>
+<BaseLayout title={post.title} description={post.description} image={post.cover.src}>
   <div class="vf-container vf-blog-detail-page">
     <section class="vf-blog-detail-columns" aria-labelledby="article-title">
       <div class="vf-blog-detail-text">
         <h1 class="vf-blog-detail-title" id="article-title">{post.title}.</h1>
         <article class="vf-blog-detail-copy">
-          <ReferenceRichText variant="blog" />
+          <Story intro={post.paragraphs} sections={post.sections} />
         </article>
       </div>
       <div class="vf-blog-detail-media">
@@ -25,8 +25,8 @@ const { post } = Astro.props;
           <Image src={post.cover} alt={post.coverAlt} widths={imageWidths(post.cover)} sizes="(min-width: 768px) 50vw, 100vw" loading="eager" fetchpriority="high" />
         </figure>
         <div class="vf-blog-detail-extra">
-          {post.images.map((src, index) => (
-            <figure><Image src={src} alt={"Interior detail illustrating " + post.title + ", image " + (index + 1)} widths={imageWidths(src)} sizes="(min-width: 768px) 50vw, 100vw" /></figure>
+          {post.images.map(({ src, alt }) => (
+            <figure><Image src={src} alt={alt} widths={imageWidths(src)} sizes="(min-width: 768px) 50vw, 100vw" /></figure>
           ))}
         </div>
       </div>

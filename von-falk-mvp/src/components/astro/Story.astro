@@ -1,0 +1,19 @@
+---
+import type { StorySection } from "@/data/story";
+
+interface Props {
+  intro?: string[];
+  sections: StorySection[];
+}
+const { intro = [], sections } = Astro.props;
+---
+<div class="vf-story">
+  {intro.map((text) => <p>{text}</p>)}
+  {sections.map(({ heading, paragraphs, list }) => (
+    <Fragment>
+      <h2>{heading}</h2>
+      {paragraphs.map((text) => <p>{text}</p>)}
+      {list && <ul>{list.map((item) => <li>{item}</li>)}</ul>}
+    </Fragment>
+  ))}
+</div>

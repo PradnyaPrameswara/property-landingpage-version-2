@@ -82,7 +82,7 @@ const imageSources = [
   <div class="vf-container vf-license-page">
     <div class="vf-license-content">
       <h1>License</h1>
-      <p>All graphical assets in this template are licensed for personal and commercial use. If you'd like to use a specific asset, please check the license below.</p>
+      <p>The photographs on this website come from the image libraries listed below. If you would like to use one of them yourself, check the license of its source first.</p>
       {imageSources.map((source) => (
         <section class="vf-license-source" aria-label={source.title + " image credits"}>
           <h2>{source.title}</h2>
@@ -91,7 +91,7 @@ const imageSources = [
             <a href={source.license} target="_blank" rel="noopener noreferrer">{source.title} license</a>.
           </p>
           <Image src={source.composite} alt={source.compositeAlt} class="vf-license-composite" widths={imageWidths(source.composite)} sizes="(min-width: 680px) 680px, 100vw" />
-          <p class="vf-license-credits-intro">Below are the profiles of the original image creators and/or publishers, grouped by the template pages where their work was used:</p>
+          <p class="vf-license-credits-intro">Below are the profiles of the original image creators and/or publishers, grouped by the pages where their work was used:</p>
           {source.groups.map((group) => (
             <div class="vf-license-credit-group">
               <h3>{group.group}:</h3>
