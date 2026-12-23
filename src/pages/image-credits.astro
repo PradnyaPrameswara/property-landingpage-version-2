@@ -1,0 +1,87 @@
+---
+import { Image } from "astro:assets";
+import TextLayout from "@/layouts/TextLayout.astro";
+import TextSection from "@/components/astro/TextSection.astro";
+import { imageWidths } from "@/lib/images";
+import pexelsComposite from "../assets/license/pexels-composite.webp";
+import unsplashComposite from "../assets/license/unsplash-composite.webp";
+import { url } from "@/lib/url";
+
+// Account names are plain text: the credits stay on this site and link nowhere.
+const libraries = [
+  {
+    name: "Pexels",
+    composite: pexelsComposite,
+    compositeAlt: "Collage of six photographs credited to Pexels contributors",
+    credits: [
+      { page: "Blog", accounts: ["@kseniachernaya", "@rachel-claire"] },
+      {
+        page: "Services",
+        accounts: [
+          "@kseniachernaya",
+          "@karolina-grabowska",
+          "@pixabay",
+          "@tima-miroshnichenko",
+          "@heyho",
+          "@roman-ska-3453281",
+        ],
+      },
+    ],
+  },
+  {
+    name: "Unsplash",
+    composite: unsplashComposite,
+    compositeAlt: "Collage of photographs credited to Unsplash contributors",
+    credits: [
+      { page: "Home, About and Contact", accounts: ["@jalgtvstand"] },
+      { page: "Projects", accounts: ["@itsbilalmn", "@deconovo"] },
+      { page: "Blog", accounts: ["@mathildelangevin"] },
+      { page: "Services", accounts: ["@juleskwak", "@jipy32"] },
+      { page: "Team", accounts: ["@olenkasergienko", "@blakepnw", "@zabegina"] },
+    ],
+  },
+];
+---
+
+<TextLayout
+  title="Image credits"
+  description="The photographers and image libraries behind the photographs on the Von Falk website."
+  lead="The photographs on this website come from two image libraries. We thank the people who made them."
+>
+  {libraries.map(({ name, composite, compositeAlt, credits }) => (
+    <TextSection heading={name}>
+      <p>
+        These photographs were published on {name} and are used under the {name} license. The names
+        below are the photographers' accounts there.
+      </p>
+      <Image
+        src={composite}
+        alt={compositeAlt}
+        class="my-2 w-full"
+        widths={imageWidths(composite)}
+        sizes="(min-width: 768px) 620px, 100vw"
+      />
+      <dl class="grid grid-cols-[9rem_1fr] gap-x-6 gap-y-3 max-sm:grid-cols-1 max-sm:gap-y-1">
+        {credits.map(({ page, accounts }) => (
+          <Fragment>
+            <dt class="font-semibold max-sm:mt-3">{page}</dt>
+            <dd class="wrap-anywhere">{accounts.join(", ")}</dd>
+          </Fragment>
+        ))}
+      </dl>
+    </TextSection>
+  ))}
+  <TextSection heading="Reuse">
+    <p>
+      These photographs are not ours to pass on. If you would like to use one yourself, find it in
+      the library named above and read its license first.
+    </p>
+    <p>
+      Do you see a mistake in these credits?{" "}
+      <a class="text-link focus-mark" href={url("/contact")}>
+        Let us know
+      </a>{" "}
+      and we will correct it.
+    </p>
+  </TextSection>
+</TextLayout>

@@ -1,0 +1,67 @@
+---
+import { PUBLIC_CONTACT_ENDPOINT } from "astro:env/client";
+import TextLayout from "@/layouts/TextLayout.astro";
+import TextSection from "@/components/astro/TextSection.astro";
+import { studio, studioAddress } from "@/data/studio";
+import { url } from "@/lib/url";
+---
+
+<TextLayout
+  title="Privacy"
+  description="Which personal data the Von Falk website receives, what we use it for and how you can have it removed."
+  lead="We ask for as little as possible. This page explains what we receive when you use this website, and what we do with it."
+>
+  <TextSection heading="When you contact us">
+    <p>
+      The contact form asks for your name, email address, phone number, a subject and a description
+      of your project. We use this only to answer you and to prepare a possible project.
+    </p>
+    {PUBLIC_CONTACT_ENDPOINT ? (
+      <p>The form sends these details to us when you press the button.</p>
+    ) : (
+      <p>
+        The form does not send anything itself. It prepares a message in your own email app, and we
+        receive it only if you send it.
+      </p>
+    )}
+    <p>
+      We keep your message for as long as we need it for your question or project. We do not sell
+      your details or use them for advertising.
+    </p>
+  </TextSection>
+  <TextSection heading="When you visit this website">
+    <p>This website does not place cookies and does not measure what visitors do.</p>
+    <p>
+      The website is hosted by GitHub Pages. GitHub records the IP addresses of visitors to keep the
+      service secure.
+    </p>
+  </TextSection>
+  <TextSection heading="When you load the map">
+    <p>
+      The map on our{" "}
+      <a class="text-link focus-mark" href={url("/contact")}>
+        contact
+      </a>{" "}
+      and{" "}
+      <a class="text-link focus-mark" href={url("/visit")}>
+        visit
+      </a>{" "}
+      pages comes from Google Maps. It stays off until you press "Load map". From then on, Google
+      receives your IP address and can place its own cookies. You can use the rest of the website
+      without it.
+    </p>
+  </TextSection>
+  <TextSection heading="Your rights">
+    <p>
+      You can ask us which details we have about you, and have them corrected or removed. Write to{" "}
+      <a class="text-link focus-mark" href={"mailto:" + studio.email}>
+        {studio.email}
+      </a>
+      , or by post to Von Falk, {studioAddress}.
+    </p>
+    <p>
+      Are you not satisfied with our answer? You can file a complaint with the Dutch data protection
+      authority, the Autoriteit Persoonsgegevens.
+    </p>
+  </TextSection>
+</TextLayout>

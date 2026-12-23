@@ -1,0 +1,98 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { Image } from "astro:assets";
+import { imageWidths } from "@/lib/images";
+import ProjectCard from "@/components/astro/ProjectCard.astro";
+import ContactSection from "@/components/astro/ContactSection.astro";
+import { projects } from "@/data/projects";
+import { serviceHref, services } from "@/data/services";
+import heroImg from "../assets/65b0f49b1e92fa1b084c96ce_hero-image.webp";
+import serviceImg from "../assets/65bf46eb711565ace2c83bf7_service-overview-mobile-image.webp";
+import { url } from "@/lib/url";
+---
+
+<BaseLayout
+  title="Serenity in essentials"
+  description="Von Falk creates authentic, sophisticated interiors with an appreciation for essential details."
+>
+  <div class="vf-container vf-home-page">
+    <section class="vf-hero" aria-labelledby="home-heading">
+      <h1 class="vf-hero-heading" id="home-heading">
+        Serenity in essentials.
+      </h1>
+      <div class="vf-hero-media">
+        <Image
+          class="vf-image"
+          src={heroImg}
+          alt="Green modular sofa under a white dome lamp in a bright living room"
+          widths={imageWidths(heroImg)}
+          sizes="(min-width: 1344px) 1280px, 100vw"
+          loading="eager"
+          fetchpriority="high"
+        />
+      </div>
+      <div class="vf-hero-bottom">
+        <p>
+          Designing minimal spaces embracing the value of every detail. We create authentic,
+          sophisticated spaces to match your personality and daily routine.
+        </p>
+        <a class="vf-link" href="#featured-projects">
+          Explore our work
+        </a>
+      </div>
+    </section>
+
+    <section class="vf-section reveal" id="featured-projects" aria-labelledby="projects-title">
+      <div class="vf-projects-heading">
+        <h2 class="vf-section-title" id="projects-title">
+          Projects.
+        </h2>
+        <a class="vf-link" href={url("/projects")}>
+          See all
+        </a>
+      </div>
+      <div class="vf-project-grid">
+        {projects.map((project) => (
+          <ProjectCard project={project} />
+        ))}
+      </div>
+    </section>
+
+    <section class="vf-section reveal" aria-labelledby="services-title">
+      <h2 class="vf-section-title mb-[clamp(2rem,5vw,5rem)]" id="services-title">
+        Services.
+      </h2>
+      <div class="vf-services-overview">
+        <div>
+          <ol>
+            {services.map((service, index) => (
+              <li class="vf-service-row">
+                <a
+                  class="focus-mark flex w-full items-baseline gap-4 hover:underline hover:decoration-olive hover:underline-offset-[.2em]"
+                  href={serviceHref(service)}
+                >
+                  <small>{String(index + 1).padStart(2, "0")}</small>
+                  {service.name}.
+                </a>
+              </li>
+            ))}
+          </ol>
+          <a class="vf-link mt-6" href={url("/services")}>
+            Our services
+          </a>
+        </div>
+        <div class="vf-service-photo-block">
+          <Image
+            class="vf-services-photo"
+            src={serviceImg}
+            alt="Green modular sofa in front of full-length white curtains"
+            widths={imageWidths(serviceImg)}
+            sizes="(min-width: 901px) 50vw, 100vw"
+          />
+        </div>
+      </div>
+    </section>
+
+    <ContactSection />
+  </div>
+</BaseLayout>

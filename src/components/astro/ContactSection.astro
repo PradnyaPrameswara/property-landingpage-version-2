@@ -1,0 +1,30 @@
+---
+import { Image } from "astro:assets";
+import ContactForm from "@/components/react/ContactForm";
+import { imageWidths } from "@/lib/images";
+import touchImg from "../../assets/65b0f49b13cc3a2dcfd5424e_get-in-touch-image.webp";
+interface Props {
+  heading?: string;
+}
+const { heading = "Get in touch." } = Astro.props;
+---
+
+<section class="vf-section" aria-labelledby="get-in-touch-title">
+  <h2 id="get-in-touch-title" class="vf-section-title mb-[clamp(2rem,5vw,5rem)]">
+    {heading}
+  </h2>
+  <div class="vf-form-layout">
+    <div>
+      <ContactForm client:visible />
+    </div>
+    <div>
+      <Image
+        class="vf-form-image"
+        src={touchImg}
+        alt="Green velvet seating in front of a television on a slim wooden stand"
+        widths={imageWidths(touchImg)}
+        sizes="(min-width: 901px) 50vw, 100vw"
+      />
+    </div>
+  </div>
+</section>

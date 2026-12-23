@@ -1,0 +1,69 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { Image } from "astro:assets";
+import { imageWidths } from "@/lib/images";
+import conceptImg from "../assets/65b0f4a4699fd26fc8fba64a_section-image-1.webp";
+import inspirationImg from "../assets/65b0f49b1e92fa1b084c96ce_hero-image.webp";
+import approachImg from "../assets/65b0f49b13cc3a2dcfd5424e_get-in-touch-image.webp";
+import processImg from "../assets/65b0f4a65d1a48463fa34380_section-image-4.webp";
+const sections = [
+  {
+    title: "Concept.",
+    text: "We believe a calm interior comes from choosing less and choosing it well. Each room gets a limited set of materials, one clear idea and enough space around the things you love. What remains is a home that feels natural to use and easy to come back to.",
+    image: conceptImg,
+    alt: "Living room with a green modular sofa, white curtains and a tall bookcase",
+  },
+  {
+    title: "Inspiration.",
+    text: "Our ideas start close by: the way daylight crosses a floor, the grain of a piece of oak, the green of a garden seen through a curtain. We look at the building and its surroundings first, then at your own objects and habits. Those tell us more than any trend.",
+    image: inspirationImg,
+    alt: "Green modular sofa under a white dome lamp in a bright living room",
+  },
+  {
+    title: "Approach.",
+    text: "We listen before we draw. A first conversation is about mornings, meals, guests and storage rather than style. From there we make a small number of well-considered proposals, explain the choices behind them, and refine them with you until every detail has a reason to be there.",
+    image: approachImg,
+    alt: "Green velvet seating in front of a television on a slim wooden stand",
+  },
+  {
+    title: "Process.",
+    text: "A project moves from concept to layout, then to materials, furniture and light, and finally to realisation. You see drawings and visualisations at each stage and decide before we continue. During the build we stay involved, so the finished rooms match what you approved.",
+    image: processImg,
+    alt: "Wide view of a pale living room with a green sofa and steps to the next room",
+  },
+];
+---
+
+<BaseLayout
+  title="About Us"
+  description="Our concept, inspiration, approach and design process at Von Falk."
+>
+  <div class="vf-container vf-about-page">
+    <header class="vf-intro">
+      <h1 class="vf-page-title">About Us.</h1>
+    </header>
+    <div class="vf-editorial">
+      {sections.map((section, index) => (
+        <section
+          class="vf-editorial-row reveal"
+          aria-labelledby={section.title.replace(".", "").toLowerCase() + "-title"}
+        >
+          <div class="vf-editorial-media">
+            <Image
+              src={section.image}
+              alt={section.alt}
+              widths={imageWidths(section.image)}
+              sizes="(min-width: 901px) 66vw, 100vw"
+              loading={index === 0 ? "eager" : "lazy"}
+              fetchpriority={index === 0 ? "high" : "auto"}
+            />
+          </div>
+          <div class="vf-editorial-text">
+            <h2 id={section.title.replace(".", "").toLowerCase() + "-title"}>{section.title}</h2>
+            <p>{section.text}</p>
+          </div>
+        </section>
+      ))}
+    </div>
+  </div>
+</BaseLayout>

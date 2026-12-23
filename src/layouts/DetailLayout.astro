@@ -1,0 +1,72 @@
+---
+import type { ImageMetadata } from "astro";
+import { Image } from "astro:assets";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import type { InternalLink } from "@/data/story";
+import { imageWidths } from "@/lib/images";
+import { url } from "@/lib/url";
+
+/** Large title and text on the left, photographs on the right. Used by articles and services. */
+interface Photo {
+  src: ImageMetadata;
+  alt: string;
+}
+interface Props {
+  title: string;
+  description: string;
+  type?: "website" | "article";
+  cover: Photo;
+  images?: Photo[];
+  back: InternalLink;
+}
+const { title, description, type, cover, images = [], back } = Astro.props;
+---
+
+<BaseLayout title={title} description={description} image={cover.src} type={type}>
+  <div class="vf-container vf-blog-detail-page">
+    <section class="vf-blog-detail-columns" aria-labelledby="detail-title">
+      <div class="vf-blog-detail-text">
+        {/* Scales with the column, so long words such as "visualisation" are not split. */}
+        <h1
+          class="vf-blog-detail-title min-[62rem]:text-[clamp(4rem,7.23vw,6.5rem)] min-[62rem]:tracking-[-.077em]"
+          id="detail-title"
+        >
+          {title}.
+        </h1>
+        <article class="vf-blog-detail-copy">
+          <slot />
+        </article>
+      </div>
+      <div class="vf-blog-detail-media">
+        <figure class="vf-blog-detail-cover">
+          <Image
+            src={cover.src}
+            alt={cover.alt}
+            widths={imageWidths(cover.src)}
+            sizes="(min-width: 768px) 50vw, 100vw"
+            loading="eager"
+            fetchpriority="high"
+          />
+        </figure>
+        <div class="vf-blog-detail-extra">
+          {images.map(({ src, alt }) => (
+            <figure>
+              <Image
+                src={src}
+                alt={alt}
+                widths={imageWidths(src)}
+                sizes="(min-width: 768px) 50vw, 100vw"
+              />
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+    <slot name="after" />
+    <div class="mt-[clamp(3rem,6vw,7rem)]">
+      <a class="vf-link" href={url(back.href)}>
+        {back.label}
+      </a>
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,24 @@
+---
+import DetailLayout from "@/layouts/DetailLayout.astro";
+import Story from "@/components/astro/Story.astro";
+import { posts, type BlogPost } from "@/data/blog";
+
+export function getStaticPaths() {
+  return posts.map((post) => ({ params: { slug: post.slug }, props: { post } }));
+}
+interface Props {
+  post: BlogPost;
+}
+const { post } = Astro.props;
+---
+
+<DetailLayout
+  title={post.title}
+  description={post.description}
+  type="article"
+  cover={{ src: post.cover, alt: post.coverAlt }}
+  images={post.images}
+  back={{ href: "/blog", label: "Back to blog" }}
+>
+  <Story intro={post.paragraphs} sections={post.sections} />
+</DetailLayout>

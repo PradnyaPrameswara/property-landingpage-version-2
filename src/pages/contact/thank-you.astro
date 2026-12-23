@@ -1,0 +1,51 @@
+---
+import { PUBLIC_CONTACT_ENDPOINT } from "astro:env/client";
+import TextLayout from "@/layouts/TextLayout.astro";
+import TextSection from "@/components/astro/TextSection.astro";
+import { studio } from "@/data/studio";
+import { url } from "@/lib/url";
+
+// Without an endpoint, visitors send the message themselves, so this page cannot claim to have it.
+const lead = PUBLIC_CONTACT_ENDPOINT
+  ? "Your enquiry has been received. We will reply by email."
+  : "Once you have sent the message from your own email app, it reaches us directly. We will reply by email.";
+---
+
+<TextLayout
+  title="Thank you"
+  description="What happens after you send an enquiry to Von Falk."
+  lead={lead}
+  noindex
+>
+  <TextSection heading="What happens next">
+    <ol class="list-decimal pl-5">
+      <li>One of our designers reads your message.</li>
+      <li>We reply with our first questions, or with a proposal for a conversation.</li>
+      <li>We talk about the space, how you use it and what you want to change.</li>
+    </ol>
+    <p>
+      Did you forget something? Write to{" "}
+      <a class="text-link focus-mark" href={"mailto:" + studio.email}>
+        {studio.email}
+      </a>
+      .
+    </p>
+  </TextSection>
+  <TextSection heading="In the meantime">
+    <p>Have a look at our work, or read how to prepare for a visit to the studio.</p>
+    <p class="flex flex-wrap gap-6">
+      <a class="vf-link" href={url("/projects")}>
+        Projects
+      </a>
+      <a class="vf-link" href={url("/visit")}>
+        Visit us
+      </a>
+      <a class="vf-link" href={url("/faq")}>
+        Questions and answers
+      </a>
+      <a class="vf-link" href={url("/")}>
+        Home
+      </a>
+    </p>
+  </TextSection>
+</TextLayout>

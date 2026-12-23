@@ -37,4 +37,4 @@ If your output contradicts an existing ADR, surface it explicitly rather than si
 
 ## Project note
 
-Von Falk Webflow export: domain terms are `project/`, `blog/`, `service-overview`, `team`, `get-in-touch`, `padding-global`/`container-large`. No `CONTEXT.md` yet; create lazily via `/grill-with-docs`.
+Domain terms: project, service, article (the blog), question, studio, enquiry. There is no `CONTEXT.md` yet; create it lazily via `/grill-with-docs`.
