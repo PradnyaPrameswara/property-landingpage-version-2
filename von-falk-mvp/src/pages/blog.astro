@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import { Image } from "astro:assets";
+import { imageWidths } from "@/lib/images";
 import { posts } from "@/data/blog";
 ---
 <BaseLayout title="Blog" description="Stories, materials and perspectives from Von Falk.">
@@ -9,12 +11,12 @@ import { posts } from "@/data/blog";
       {posts.map((post, index) => (
         <article class="vf-editorial-row reveal">
           <a href={"/blog/" + post.slug} class="vf-editorial-media" aria-label={"Read " + post.title}>
-            <img src={post.cover} alt={post.coverAlt} loading={index === 0 ? "eager" : "lazy"} decoding={index === 0 ? "sync" : "async"} fetchpriority={index === 0 ? "high" : "auto"} width="900" height="1125" />
+            <Image src={post.cover} alt={post.coverAlt} widths={imageWidths(post.cover)} sizes="(min-width: 901px) 66vw, 100vw" loading={index === 0 ? "eager" : "lazy"} fetchpriority={index === 0 ? "high" : "auto"} />
           </a>
           <div class="vf-editorial-text">
             <h2><a href={"/blog/" + post.slug}>{post.title}.</a></h2>
             <p>{post.excerpt}</p>
-            <a class="vf-link" href={"/blog/" + post.slug} style="margin-top:1.5rem">Read post</a>
+            <a class="vf-link mt-6" href={"/blog/" + post.slug} aria-label={"Read post: " + post.title}>Read post</a>
           </div>
         </article>
       ))}

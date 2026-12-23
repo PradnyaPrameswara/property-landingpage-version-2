@@ -1,9 +1,11 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import conceptImg from "../assets/65b0f4a4699fd26fc8fba64a_section-image-1.webp?url";
-import inspirationImg from "../assets/65b0f49b1e92fa1b084c96ce_hero-image.webp?url";
-import approachImg from "../assets/65b0f49b13cc3a2dcfd5424e_get-in-touch-image.webp?url";
-import processImg from "../assets/65b0f4a65d1a48463fa34380_section-image-4.webp?url";
+import { Image } from "astro:assets";
+import { imageWidths } from "@/lib/images";
+import conceptImg from "../assets/65b0f4a4699fd26fc8fba64a_section-image-1.webp";
+import inspirationImg from "../assets/65b0f49b1e92fa1b084c96ce_hero-image.webp";
+import approachImg from "../assets/65b0f49b13cc3a2dcfd5424e_get-in-touch-image.webp";
+import processImg from "../assets/65b0f4a65d1a48463fa34380_section-image-4.webp";
 const sections = [
   {
     title: "Concept.",
@@ -38,7 +40,7 @@ const sections = [
       {sections.map((section, index) => (
         <section class="vf-editorial-row reveal" aria-labelledby={section.title.replace(".", "").toLowerCase() + "-title"}>
           <div class="vf-editorial-media">
-            <img src={section.image} alt={section.alt} loading={index === 0 ? "eager" : "lazy"} decoding={index === 0 ? "sync" : "async"} fetchpriority={index === 0 ? "high" : "auto"} width="900" height="1125" />
+            <Image src={section.image} alt={section.alt} widths={imageWidths(section.image)} sizes="(min-width: 901px) 66vw, 100vw" loading={index === 0 ? "eager" : "lazy"} fetchpriority={index === 0 ? "high" : "auto"} />
           </div>
           <div class="vf-editorial-text">
             <h2 id={section.title.replace(".", "").toLowerCase() + "-title"}>{section.title}</h2>

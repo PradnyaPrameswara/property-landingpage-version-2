@@ -1,15 +1,32 @@
 ---
+import { getImage } from "astro:assets";
+import { imageWidths } from "@/lib/images";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import ReferenceRichText from "@/components/astro/ReferenceRichText.astro";
 import GalleryLightbox from "@/components/react/GalleryLightbox";
-import { projects } from "@/data/projects";
+import { projects, type Project } from "@/data/projects";
 
 export function getStaticPaths() {
   return projects.map((project) => ({ params: { slug: project.slug }, props: { project } }));
 }
-const { project } = Astro.props as { project: (typeof projects)[number] };
+interface Props { project: Project }
+const { project } = Astro.props;
+
+const photos = await Promise.all(
+  project.images.map(async ({ src, alt }) => {
+    const thumbnail = await getImage({ src, widths: imageWidths(src) });
+    return {
+      alt,
+      src: src.src,
+      width: src.width,
+      height: src.height,
+      thumbnail: thumbnail.src,
+      thumbnailSrcSet: thumbnail.srcSet.attribute,
+    };
+  }),
+);
 ---
-<BaseLayout title={project.title} description={"An interior project in " + project.city + " by Von Falk."} image={project.cover}>
+<BaseLayout title={project.title} description={"An interior project in " + project.city + " by Von Falk."} image={project.cover.src}>
   <div class="vf-container vf-project-detail-page">
     <section class="vf-project-intro" aria-labelledby="project-title">
       <div class="vf-project-intro-content">
@@ -34,8 +51,8 @@ const { project } = Astro.props as { project: (typeof projects)[number] };
       </aside>
     </section>
     <section class="vf-project-gallery" aria-label={"Photographs of " + project.title}>
-      <GalleryLightbox photos={project.images} title={project.title} client:visible />
+      <GalleryLightbox photos={photos} title={project.title} client:visible />
     </section>
-    <a href="/projects" class="vf-link" style="margin-top:3rem">Back to projects</a>
+    <a href="/projects" class="vf-link mt-12">Back to projects</a>
   </div>
 </BaseLayout>

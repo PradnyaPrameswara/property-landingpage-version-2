@@ -1,7 +1,9 @@
 ---
+import { Image } from "astro:assets";
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import pexelsComposite from "../../assets/license/pexels-composite.webp?url";
-import unsplashComposite from "../../assets/license/unsplash-composite.webp?url";
+import { imageWidths } from "@/lib/images";
+import pexelsComposite from "../../assets/license/pexels-composite.webp";
+import unsplashComposite from "../../assets/license/unsplash-composite.webp";
 
 const imageSources = [
   {
@@ -88,7 +90,7 @@ const imageSources = [
             These photographs were sourced from <a href={source.website} target="_blank" rel="noopener noreferrer">{source.title}</a>.
             <a href={source.license} target="_blank" rel="noopener noreferrer">{source.title} license</a>.
           </p>
-          <img src={source.composite} alt={source.compositeAlt} class="vf-license-composite" loading="lazy" decoding="async" />
+          <Image src={source.composite} alt={source.compositeAlt} class="vf-license-composite" widths={imageWidths(source.composite)} sizes="(min-width: 680px) 680px, 100vw" />
           <p class="vf-license-credits-intro">Below are the profiles of the original image creators and/or publishers, grouped by the template pages where their work was used:</p>
           {source.groups.map((group) => (
             <div class="vf-license-credit-group">
