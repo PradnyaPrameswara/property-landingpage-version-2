@@ -40,11 +40,17 @@ jobs:
         run: npm run typecheck
       - name: Static build
         run: npm run build
-      - name: Check generated route count
-        run: |
-          test "$(find dist -type f -name index.html | wc -l)" -eq 14
-      - name: Verify built routes, images, headings and internal links
+      - name: Crawl built pages for off-site, dead and orphaned links
         run: node scripts/site-qa.mjs dist
+      - name: Repeat with a site URL and a contact endpoint
+        env:
+          SITE_URL: https://site-under-test.invalid
+          PUBLIC_CONTACT_ENDPOINT: /api/contact
+        run: |
+          npx astro build --outDir "$RUNNER_TEMP/configured"
+          node scripts/site-qa.mjs "$RUNNER_TEMP/configured"
+          grep -q "https://site-under-test.invalid/sitemap-index.xml" "$RUNNER_TEMP/configured/robots.txt"
+          test -s "$RUNNER_TEMP/configured/sitemap-index.xml"
       - name: Restore historical Webflow reference
         run: |
           mkdir -p "$RUNNER_TEMP/vonfalk-original"

@@ -98,6 +98,16 @@
   }
 }
 
+/* Links inside running text. */
+@utility text-link {
+  text-decoration: underline;
+  text-decoration-color: var(--color-olive);
+  text-underline-offset: 0.2em;
+  &:hover {
+    text-decoration-thickness: 2px;
+  }
+}
+
 /* Numbers form rows "01." and up. Needs counter-reset on the form. */
 @utility numbered-row {
   counter-increment: form-row;

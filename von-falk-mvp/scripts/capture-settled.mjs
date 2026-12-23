@@ -11,18 +11,19 @@ const chromePath = process.env.CHROME_PATH || "/usr/bin/google-chrome";
 const original = process.env.REFERENCE_URL || "http://127.0.0.1:4322";
 const astro = process.env.SITE_URL || "http://127.0.0.1:4321";
 const directory = "visual-snapshots";
+// [id, file in the original export, current route]. Some routes were renamed after the export.
 const routes = [
   ["home","index.html","/"],["about-us","about-us.html","/about-us"],
   ["services","services.html","/services"],["projects","projects.html","/projects"],
   ["team","team.html","/team"],["blog","blog.html","/blog"],
   ["contact","contact.html","/contact"],
-  ["project-niewuwndijk","project/niewuwndijk.html","/project/niewuwndijk"],
+  ["project-niewuwndijk","project/niewuwndijk.html","/project/nieuwendijk"],
   ["project-amethiststraat","project/amethiststraat.html","/project/amethiststraat"],
-  ["project-keizergracht","project/keizergracht.html","/project/keizergracht"],
+  ["project-keizergracht","project/keizergracht.html","/project/eerste-jan-steenstraat"],
   ["blog-dry-floral","blog/dry-floral-compositions-guide-to-match-the-interior.html","/blog/dry-floral-compositions-guide-to-match-the-interior"],
   ["blog-concrete","blog/concrete-coating-in-interior.html","/blog/concrete-coating-in-interior"],
   ["blog-theresa","blog/meet-theresa-the-new-team-member.html","/blog/meet-theresa-the-new-team-member"],
-  ["licenses","template-8igy9jfp/licenses.html","/template-8igy9jfp/licenses"],
+  ["licenses","template-8igy9jfp/licenses.html","/image-credits"],
 ];
 const specs=[];
 for(const route of routes) specs.push({route,width:390,height:1000,label:"mobile"},{route,width:1440,height:1000,label:"desktop"});

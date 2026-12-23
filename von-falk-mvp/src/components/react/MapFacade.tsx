@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { studio, studioAddress } from "@/data/studio";
 
 export default function MapFacade() {
   const [loaded, setLoaded] = useState(false);
@@ -7,9 +8,9 @@ export default function MapFacade() {
     return (
       <div className="vf-map-facade grid min-h-80 w-full place-items-center bg-[#ebeee5]" role="region" aria-label="Location map">
         <div className="text-center">
-          <p>Kanaalstraat 116, 1054XM Amsterdam.</p>
+          <p>{studioAddress}.</p>
           <button type="button" className="focus-mark p-4 text-sm/[1.4] underline" onClick={() => setLoaded(true)}>Load map</button>
-          <a href="https://www.google.com/maps/search/?api=1&query=Kanaalstraat%20116%2C%201054XM%20Amsterdam" target="_blank" rel="noopener noreferrer">Open directions in Google Maps</a>
+          <p className="text-xs/[1.4]">The map is loaded from Google Maps.</p>
         </div>
       </div>
     );
@@ -20,8 +21,10 @@ export default function MapFacade() {
       // The button that had focus is gone, so hand focus to the map it loaded.
       ref={(frame) => frame?.focus()}
       className="h-100 w-full"
-      title="Map to Kanaalstraat 116, Amsterdam"
-      src="https://www.google.com/maps?q=Kanaalstraat+116+1054XM+Amsterdam&output=embed"
+      title={`Map to ${studio.street}, ${studio.city}`}
+      src={"https://www.google.com/maps?output=embed&q=" + encodeURIComponent(studioAddress)}
+      // No allow-popups or allow-top-navigation: links inside the map cannot take the visitor off this site.
+      sandbox="allow-scripts allow-same-origin"
       loading="lazy"
       referrerPolicy="no-referrer-when-downgrade"
     />

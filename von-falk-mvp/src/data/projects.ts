@@ -31,7 +31,7 @@ export interface Project {
 
 export const projects: Project[] = [
   {
-    slug: "niewuwndijk",
+    slug: "nieuwendijk",
     services: ["3D visualisation","Furniture and appliances styling"],
     title: "Nieuwendijk",
     city: "Amsterdam",
@@ -91,7 +91,7 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "keizergracht",
+    slug: "eerste-jan-steenstraat",
     services: ["3D visualisation","Design concept and layout","Lighting design"],
     title: "Eerste Jan Steenstraat",
     city: "Amsterdam",
