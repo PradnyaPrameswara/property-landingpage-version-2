@@ -1,4 +1,5 @@
 import type { ImageMetadata } from "astro";
+import type { ServiceName } from "./services";
 import type { StorySection } from "./story";
 import cover1 from "../assets/65e5bb637c43cfb3afa4f453_project-cover-1.webp";
 import cover2 from "../assets/65e5bb3c355dbdde0cf724f4_project-cover-2.webp";
@@ -20,7 +21,7 @@ export interface Project {
   title: string;
   city: string;
   year: string;
-  services: string[];
+  services: ServiceName[];
   cover: ImageMetadata;
   coverAlt: string;
   images: { src: ImageMetadata; alt: string }[];

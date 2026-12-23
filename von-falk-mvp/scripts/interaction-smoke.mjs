@@ -283,7 +283,7 @@ try {
     "/blog/dry-floral-compositions-guide-to-match-the-interior",
     "/blog/concrete-coating-in-interior",
     "/blog/meet-theresa-the-new-team-member",
-    "/image-credits","/visit","/contact/thank-you","/404.html"];
+    "/services/3d-visualisation","/services/procurement-and-installation","/faq","/privacy","/image-credits","/visit","/contact/thank-you","/404.html"];
   for (const width of [390,1440]) {
     await viewport(width);
     for (const path of routeSet) {

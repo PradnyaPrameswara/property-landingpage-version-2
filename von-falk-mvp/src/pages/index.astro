@@ -5,7 +5,7 @@ import { imageWidths } from "@/lib/images";
 import ProjectCard from "@/components/astro/ProjectCard.astro";
 import ContactSection from "@/components/astro/ContactSection.astro";
 import { projects } from "@/data/projects";
-import { services } from "@/data/services";
+import { serviceHref, services } from "@/data/services";
 import heroImg from "../assets/65b0f49b1e92fa1b084c96ce_hero-image.webp";
 import serviceImg from "../assets/65bf46eb711565ace2c83bf7_service-overview-mobile-image.webp";
 ---
@@ -39,7 +39,7 @@ import serviceImg from "../assets/65bf46eb711565ace2c83bf7_service-overview-mobi
           <ol>
             {services.map((service, index) => (
               <li class="vf-service-row">
-                <span><small>{String(index + 1).padStart(2, "0")}</small>{service.name}.</span>
+                <a class="focus-mark flex w-full items-baseline gap-4 hover:underline hover:decoration-olive hover:underline-offset-[.2em]" href={serviceHref(service)}><small>{String(index + 1).padStart(2, "0")}</small>{service.name}.</a>
               </li>
             ))}
           </ol>
