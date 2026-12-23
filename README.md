@@ -2,7 +2,7 @@
 
 The website of an interior design studio: static Astro pages with three small React islands.
 
-**Live:** <https://pradnyaprameswara.github.io/property-landingpage-version-2/>
+**Live:** <https://pradnyaprameswara.github.io/von-falk/>
 
 ## Development
 
@@ -52,12 +52,12 @@ To add an entry, copy an existing file, put its photos in `src/assets/` and set 
 Visitors stay on this site. Every link, form and redirect must lead to a page that this project builds; only `mailto:` and `tel:` are exempt. After a build, `npm run qa:crawl` crawls the output and fails on off-site, dead, placeholder or outdated links, on pages that nothing links to, and on missing or repeated titles and descriptions. CI runs it at the root of a domain and under a base path.
 
 - **Links are written as site paths** with `url("/projects")`, so they work on any domain and under a base path.
-- **Renamed pages** get an entry in `redirects` in `astro.config.mjs`. The build writes a forwarding page for the old path. GitHub Pages has no server redirects, so this is how they work there.
+- **Renamed pages** get an entry in `redirects` in `astro.config.ts`. The build writes a forwarding page for the old path. GitHub Pages has no server redirects, so this is how they work there.
 - **Google Maps** is the only outside service. It loads in a sandboxed frame after a visitor presses "Load map", and links inside the frame cannot open.
 
 ## Deployment
 
-The site is hosted on GitHub Pages: <https://pradnyaprameswara.github.io/property-landingpage-version-2/>.
+The site is hosted on GitHub Pages: <https://pradnyaprameswara.github.io/von-falk/>.
 
 Every push to `main` runs `.github/workflows/ci.yml`. It checks the source, tests the site in Chrome, and deploys only if everything passes. The repository setting is Settings > Pages > Source: **GitHub Actions**. To deploy by hand, open Actions > CI > Run workflow.
 
@@ -70,11 +70,15 @@ Both are checked during the build, and an invalid value stops it. They are publi
 
 ### Base path
 
-Without a custom domain, the site lives in `/property-landingpage-version-2/`. Write every internal link with `url("/contact")` from `src/lib/url.ts`, which adds the base path. ESLint rejects links that start with `/` directly. To try it locally:
+Without a custom domain, the site lives in `/von-falk/`. Write every internal link with `url("/contact")` from `src/lib/url.ts`, which adds the base path. ESLint rejects links that start with `/` directly.
+
+The path is the repository name, and nothing in the code repeats it. After renaming the repository, run the CI workflow by hand to rebuild the site for the new path. The old address does not forward.
+
+To try it locally:
 
 ```sh
-SITE_URL=http://localhost:4321/property-landingpage-version-2 npm run build
-SITE_URL=http://localhost:4321/property-landingpage-version-2 npm run preview
+SITE_URL=http://localhost:4321/von-falk npm run build
+SITE_URL=http://localhost:4321/von-falk npm run preview
 ```
 
 ### Custom domain
@@ -117,7 +121,7 @@ With `PUBLIC_CONTACT_ENDPOINT` set, the form posts `multipart/form-data` with `n
 | ---------------------------------- | ---------------------------------------------------------------------------------- |
 | Buttons, dialogs, text inputs      | The shadcn components in `src/components/ui`                                       |
 | Form labels, errors and validation | `@ui-sdk/react/field` directly. The shadcn `field` for this style only does layout |
-| Navigation                         | A native `<dialog>` in `Navbar.astro`, with no React                               |
+| Navigation                         | A native `<dialog>` in `SiteHeader.astro`, with no React                           |
 
 UI SDK is in beta. Keep in mind:
 

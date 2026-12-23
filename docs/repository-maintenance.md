@@ -16,7 +16,7 @@ Checked on 2026-12-23.
 | Force pushes and deletions        | Off             | Protects history                                                                                                 |
 
 ```sh
-gh api --method PUT repos/PradnyaPrameswara/property-landingpage-version-2/branches/main/protection --input - <<'JSON'
+gh api --method PUT repos/PradnyaPrameswara/von-falk/branches/main/protection --input - <<'JSON'
 {
   "required_status_checks": { "strict": true, "contexts": ["verify"] },
   "enforce_admins": true,
