@@ -21,10 +21,10 @@ function current(href: SitePath, section: SitePath = href) {
 
 // The menu repeats this bar inside the dialog, so the logo and button stay in place.
 const bar =
-  "vf-container grid min-h-[100px] grid-cols-[1fr_auto_1fr] items-center max-md:min-h-15 max-md:grid-cols-[1fr_auto]";
-const logo = "focus-mark block w-60 max-md:w-[7.6rem] max-md:justify-self-start";
+  "mx-auto max-w-page px-gutter grid min-h-[100px] grid-cols-[1fr_auto_1fr] items-center max-md:min-h-15 max-md:grid-cols-[1fr_auto]";
+const logo = "block w-60 max-md:w-[7.6rem] max-md:justify-self-start";
 const button =
-  "focus-mark inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center p-[.45rem] max-sm:pr-0";
+  "inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center p-[.45rem] max-sm:pr-0";
 const icon = "size-8 stroke-olive stroke-[1.55] max-sm:size-[1.7rem]";
 ---
 
@@ -80,7 +80,7 @@ const icon = "size-8 stroke-olive stroke-[1.55] max-sm:size-[1.7rem]";
               aria-hidden="true"
             ></span>
             <a
-              class="focus-mark mt-[1.35rem] mb-1 -ml-8 block bg-white pb-[1.1rem] pl-8 text-[6.5rem] leading-[.5] tracking-[-.5rem] whitespace-nowrap transition-[margin-left] duration-200 ease-in-out group-focus-within:ml-0 group-hover:ml-0 [&[aria-current]]:ml-0 motion-reduce:transition-none max-md:my-[.55rem] max-md:text-[4rem] max-md:tracking-[-.3rem]"
+              class="mt-[1.35rem] mb-1 -ml-8 block bg-white pb-[1.1rem] pl-8 text-[6.5rem] leading-[.5] tracking-[-.5rem] whitespace-nowrap transition-[margin-left] duration-200 ease-in-out group-focus-within:ml-0 group-hover:ml-0 [&[aria-current]]:ml-0 motion-reduce:transition-none max-md:my-[.55rem] max-md:text-[4rem] max-md:tracking-[-.3rem]"
               href={url(href)}
               aria-current={current(href, section)}
               autofocus={index === 0}

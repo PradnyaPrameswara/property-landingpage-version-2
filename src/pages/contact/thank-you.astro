@@ -25,7 +25,7 @@ const lead = PUBLIC_CONTACT_ENDPOINT
     </ol>
     <p>
       Did you forget something? Write to{" "}
-      <a class="text-link focus-mark" href={"mailto:" + studio.email}>
+      <a class="text-link" href={"mailto:" + studio.email}>
         {studio.email}
       </a>
       .
@@ -34,16 +34,16 @@ const lead = PUBLIC_CONTACT_ENDPOINT
   <TextSection heading="In the meantime">
     <p>Have a look at our work, or read how to prepare for a visit to the studio.</p>
     <p class="flex flex-wrap gap-6">
-      <a class="vf-link" href={url("/projects")}>
+      <a class="arrow-link" href={url("/projects")}>
         Projects
       </a>
-      <a class="vf-link" href={url("/visit")}>
+      <a class="arrow-link" href={url("/visit")}>
         Visit us
       </a>
-      <a class="vf-link" href={url("/faq")}>
+      <a class="arrow-link" href={url("/faq")}>
         Questions and answers
       </a>
-      <a class="vf-link" href={url("/")}>
+      <a class="arrow-link" href={url("/")}>
         Home
       </a>
     </p>

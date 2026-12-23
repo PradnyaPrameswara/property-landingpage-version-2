@@ -1,0 +1,37 @@
+---
+import type { CollectionEntry } from "astro:content";
+import Photo from "@/components/Photo.astro";
+import { url } from "@/lib/url";
+
+interface Props {
+  projects: CollectionEntry<"projects">[];
+  /** Set when the grid is in the first screen. */
+  priority?: boolean;
+  /** Shows covers uncropped on small screens. */
+  uncropped?: boolean;
+}
+const { projects, priority = false, uncropped = false } = Astro.props;
+---
+
+<div class="grid grid-cols-3 gap-[clamp(1rem,2vw,2.5rem)] max-tablet:grid-cols-2 max-md:grid-cols-1 max-md:gap-10">
+  {projects.map(({ id, data: { title, city, cover } }) => (
+    <a class="group" href={url(`/project/${id}`)} aria-label={`View ${title} project`}>
+      <div class="overflow-hidden">
+        <Photo
+          class={[
+            "aspect-[.92] w-full rounded-photo object-cover transition-transform duration-450 ease-[ease] group-hover:scale-[1.025] motion-reduce:transition-none",
+            uncropped ? "max-md:aspect-auto" : "max-md:aspect-[1.4]",
+          ].join(" ")}
+          src={cover.src}
+          alt={cover.alt}
+          sizes="(min-width: 901px) 33vw, (min-width: 768px) 50vw, 100vw"
+          priority={priority}
+        />
+      </div>
+      <div class="mt-[.55rem] text-[.92rem] leading-[1.35] text-[#4c4c4c]">
+        <span class="block">{title}.</span>
+        <span class="block">{city}.</span>
+      </div>
+    </a>
+  ))}
+</div>

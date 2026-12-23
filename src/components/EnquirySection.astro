@@ -1,28 +1,35 @@
 ---
+import touchImg from "@/assets/studio/green-sofa-detail.webp";
 import Photo from "@/components/Photo.astro";
 import ContactForm from "@/islands/ContactForm";
-import touchImg from "@/assets/studio/green-sofa-detail.webp";
+
+/** The contact form beside a photo. */
 interface Props {
-  heading?: string;
+  /** Tighter rows and a small photo on phones, for a page that is only about contact. */
+  compact?: boolean;
 }
-const { heading = "Get in touch." } = Astro.props;
+const { compact = false } = Astro.props;
 ---
 
-<section class="vf-section" aria-labelledby="get-in-touch-title">
-  <h2 id="get-in-touch-title" class="vf-section-title mb-[clamp(2rem,5vw,5rem)]">
-    {heading}
-  </h2>
-  <div class="vf-form-layout">
-    <div>
-      <ContactForm client:visible />
-    </div>
-    <div>
-      <Photo
-        class="vf-form-image"
-        src={touchImg}
-        alt="Green velvet seating in front of a television on a slim wooden stand"
-        sizes="(min-width: 901px) 50vw, 100vw"
-      />
-    </div>
+<div class="grid grid-cols-[1fr_1.18fr] items-start gap-[clamp(4rem,14vw,13rem)] max-tablet:grid-cols-1 max-sm:gap-8">
+  <div data-compact={compact || undefined}>
+    {/* At the top of the contact page it starts at once. Elsewhere it waits until it is near. */}
+    {compact ? (
+      <ContactForm client:load />
+    ) : (
+      <ContactForm client:visible={{ rootMargin: "200px" }} />
+    )}
   </div>
-</section>
+  <Photo
+    class={[
+      "aspect-3/2 w-full rounded-photo object-cover",
+      compact && "max-md:max-w-75 max-sm:max-w-50 max-[22.5rem]:max-w-32.5",
+    ]
+      .filter(Boolean)
+      .join(" ")}
+    src={touchImg}
+    alt="Green velvet seating in front of a television on a slim wooden stand"
+    sizes="(min-width: 901px) 50vw, 100vw"
+    priority={compact}
+  />
+</div>

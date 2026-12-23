@@ -1,50 +1,38 @@
 ---
+import EditorialRow from "@/components/EditorialRow.astro";
+import PageTitle from "@/components/PageTitle.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import Photo from "@/components/Photo.astro";
 import { getOrdered } from "@/lib/content";
 import { url } from "@/lib/url";
 
-const services = (await getOrdered("services")).map(({ id, data }) => ({
-  ...data,
-  href: url(`/services/${id}`),
-}));
+const services = await getOrdered("services");
 ---
 
 <BaseLayout
   title="Services"
   description="Interior design, spatial planning, furniture, art, lighting, project management and installation services."
 >
-  <div class="vf-container vf-services-page">
-    <header class="vf-intro">
-      <h1 class="vf-page-title">Services.</h1>
-    </header>
-    <div class="vf-editorial">
-      {services.map((service, index) => (
-        <section class="vf-editorial-row reveal" aria-labelledby={"service-" + index}>
-          <div class="vf-editorial-media">
-            <Photo
-              src={service.photo.src}
-              alt={service.photo.alt}
-              sizes="(min-width: 901px) 66vw, 100vw"
-              priority={index === 0}
-            />
-          </div>
-          <div class="vf-editorial-text">
-            <h2 id={"service-" + index}>
-              <a class="focus-mark" href={service.href}>
-                {service.title}.
-              </a>
-            </h2>
-            <p>{service.intro}</p>
-            <a
-              class="vf-link mt-6"
-              href={service.href}
-              aria-label={"Read more about " + service.title}
-            >
-              Read more
-            </a>
-          </div>
-        </section>
+  <div class="mx-auto max-w-page px-gutter-text max-sm:px-[1.85rem]">
+    <PageTitle>Services.</PageTitle>
+    <div>
+      {services.map(({ id, data: { title, intro, photo } }, index) => (
+        <EditorialRow
+          title={title}
+          href={url(`/services/${id}`)}
+          text={intro}
+          photo={photo}
+          priority={index === 0}
+          class="grid-cols-[1.8fr_1fr] items-start gap-[clamp(1.5rem,2vw,2rem)] max-md:gap-[.65rem] max-sm:mb-44 max-sm:first:mt-4"
+          photoClass="aspect-3/2 max-md:order-2"
+        >
+          <a
+            class="arrow-link mt-6"
+            href={url(`/services/${id}`)}
+            aria-label={`Read more about ${title}`}
+          >
+            Read more
+          </a>
+        </EditorialRow>
       ))}
     </div>
   </div>

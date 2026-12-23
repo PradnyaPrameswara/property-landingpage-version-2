@@ -25,10 +25,10 @@ const { Content } = await render(article);
   photos={photos}
   back={{ href: "/blog", label: "Back to blog" }}
 >
-  <Prose>
+  <Prose class="[&_h2]:text-[1.2rem] max-sm:leading-[1.43] max-sm:[&_h2]:text-[1.18rem] [&>p:first-child]:mt-2">
     <Content />
     {link && (
-      <a class="vf-link mt-2" href={url(link.href)}>
+      <a class="arrow-link mt-2" href={url(link.href)}>
         {link.label}
       </a>
     )}

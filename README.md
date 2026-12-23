@@ -37,7 +37,7 @@ src/
   layouts/       page shells
   lib/           helpers, typed routes and studio details
   pages/         one file per route
-  styles/        theme tokens and remaining custom CSS
+  styles/        theme tokens
   content.config.ts   the content schemas
 ```
 
@@ -127,12 +127,10 @@ UI SDK is in beta. Keep in mind:
 
 ## Styles
 
-Use Tailwind utilities. Brand colors and the font are theme tokens in `src/styles/global.css` (`text-ink`, `bg-olive`, `border-rule`, `font-serif`).
+Everything is styled with Tailwind utilities. `src/styles/global.css` is the only stylesheet. It holds:
 
-`src/styles/von-falk.css` holds the styles that are not migrated yet. It is imported into the `components` layer, so a utility on an element always wins over it. Migrate one component at a time, compare screenshots, and delete its rules.
+- **Theme tokens:** the font, brand colors (`text-ink`, `bg-olive`, `border-rule`), display sizes (`text-page`, `text-section`, `text-subtitle`) and the breakpoints of this design (`xs`, `tablet`, `lg`, `wide`).
+- **A few utilities** for things that need more than one property: `arrow-link`, `text-link`, `reveal`, `numbered-row` and `focus-mark`.
+- **The tokens that shadcn components expect.**
 
-| Migrated                                                                         | Still in `von-falk.css`                                                                               |
-| -------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| Header, menu, footer, Team, License, gallery, lightbox, map, contact form fields | Home, project cards, About, Services, Blog, project and article detail pages, shared titles and links |
-
-A migrated element keeps its `vf-*` class only if `scripts/interaction-smoke.mjs` selects it.
+Shared patterns are components, not CSS classes: `PageTitle`, `EditorialRow`, `ProjectGrid`, `Prose` and `TextSection`.

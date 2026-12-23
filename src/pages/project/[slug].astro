@@ -1,11 +1,11 @@
 ---
 import { getImage } from "astro:assets";
 import { getEntries, render, type CollectionEntry } from "astro:content";
-import { imageWidths } from "@/lib/images";
-import BaseLayout from "@/layouts/BaseLayout.astro";
 import Prose from "@/components/Prose.astro";
 import ProjectGallery from "@/islands/ProjectGallery";
+import BaseLayout from "@/layouts/BaseLayout.astro";
 import { getOrdered } from "@/lib/content";
+import { imageWidths } from "@/lib/images";
 import { url } from "@/lib/url";
 
 export async function getStaticPaths() {
@@ -20,6 +20,7 @@ const { title, description, city, year, cover, photos } = project.data;
 const { Content } = await render(project);
 const services = await getEntries(project.data.services);
 
+// The gallery is a React component, so it gets finished image addresses.
 const gallery = await Promise.all(
   photos.map(async ({ src, alt }) => {
     const thumbnail = await getImage({ src, widths: imageWidths(src) });
@@ -33,57 +34,71 @@ const gallery = await Promise.all(
     };
   }),
 );
+
+const heading = "text-[1.3rem] font-semibold";
 ---
 
 <BaseLayout title={title} description={description} image={cover.src}>
-  <div class="vf-container vf-project-detail-page">
-    <section class="vf-project-intro" aria-labelledby="project-title">
-      <div class="vf-project-intro-content">
-        <h1 class="vf-project-title" id="project-title">
-          {title}.
-        </h1>
-        <article class="vf-project-story" aria-label="Project description">
-          <Prose>
-            <Content />
-          </Prose>
-        </article>
-      </div>
-      <aside class="vf-project-aside" aria-label="Project information">
-        <h2>Services</h2>
-        <ul>
-          {services.map((service) => (
-            <li>
+  <div class="mx-auto max-w-page px-[clamp(1.5rem,3vw,3.5rem)] max-md:px-[clamp(1.875rem,5.22vw,2.5rem)]">
+    {/* From lg the details stand beside the title, from md beside the text. On small screens the text
+        moves into the "More details" disclosure. */}
+    <section
+      class="grid min-h-[clamp(45rem,61vw,61rem)] grid-cols-6 grid-rows-[auto_auto] items-start gap-7 pt-[clamp(2rem,4vw,4.5rem)] max-md:flex max-md:min-h-0 max-md:flex-col max-md:items-stretch max-md:gap-6 max-md:pt-14 lg:grid-rows-[auto_minmax(0,1fr)]"
+      aria-labelledby="project-title"
+    >
+      <h1
+        class="col-span-6 mb-9 text-[6.5rem] leading-[.95] tracking-[-.5rem] max-md:mb-0 max-md:text-[3rem] max-md:leading-none max-md:tracking-[-.25rem] lg:col-span-3 lg:leading-none"
+        id="project-title"
+      >
+        {title}.
+      </h1>
+      <article class="col-span-3 row-start-2 max-md:hidden" aria-label="Project description">
+        <Prose>
+          <Content />
+        </Prose>
+      </article>
+      <aside
+        class="col-span-3 col-start-4 row-start-2 pt-[.2rem] text-[.91rem] max-sm:pt-0 max-sm:text-[1rem] lg:col-span-2 lg:col-start-5 lg:row-span-2 lg:row-start-1"
+        aria-label="Project information"
+      >
+        <h2 class:list={[heading, "mb-[.55rem] max-sm:mb-4 max-sm:text-[1.35rem]"]}>Services</h2>
+        <ul class="mb-[clamp(2rem,4vw,5rem)] max-sm:mb-4">
+          {services.map(({ id, data }) => (
+            <li class="border-b border-[#b6b6b0] py-[.32rem] max-sm:py-[.35rem]">
               <a
-                class="focus-mark block hover:underline hover:decoration-olive hover:underline-offset-[.2em]"
-                href={url(`/services/${service.id}`)}
+                class="block hover:underline hover:decoration-olive hover:underline-offset-[.2em]"
+                href={url(`/services/${id}`)}
               >
-                {service.data.title}.
+                {data.title}.
               </a>
             </li>
           ))}
         </ul>
-        <div class="vf-project-desktop-meta">
-          <h2>Location</h2>
-          <p>{city}</p>
-          <p class="vf-project-year">{year}</p>
+        <div class="mt-8 max-md:hidden">
+          <h2 class:list={[heading, "mb-[.6rem]"]}>Location</h2>
+          <p class="my-2">{city}</p>
+          <p class="mt-[2.2rem] mb-2 text-[1.3rem]">{year}</p>
         </div>
-        <details class="vf-project-mobile-details">
-          <summary>
-            More details <span aria-hidden="true">●</span>
+        <details class="md:hidden">
+          <summary class="cursor-pointer list-none py-[.65rem] text-[.875rem] [&::-webkit-details-marker]:hidden">
+            More details{" "}
+            <span class="ml-[.35rem] text-[.95rem] text-olive" aria-hidden="true">
+              ●
+            </span>
           </summary>
           <p>
             {city}, {year}.
           </p>
-          <Prose>
+          <Prose class="mt-4 text-[.85rem]">
             <Content />
           </Prose>
         </details>
       </aside>
     </section>
-    <section class="vf-project-gallery max-md:mt-42" aria-label={"Photographs of " + title}>
+    <section class="max-md:mt-42" aria-label={`Photographs of ${title}`}>
       <ProjectGallery photos={gallery} title={title} client:visible={{ rootMargin: "200px" }} />
     </section>
-    <a href={url("/projects")} class="vf-link mt-12">
+    <a class="arrow-link mt-12" href={url("/projects")}>
       Back to projects
     </a>
   </div>

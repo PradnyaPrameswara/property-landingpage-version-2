@@ -1,34 +1,44 @@
 ---
+import approach from "@/assets/studio/green-sofa-detail.webp";
+import concept from "@/assets/studio/living-room-bookcase.webp";
+import process from "@/assets/studio/living-room-wide.webp";
+import inspiration from "@/assets/studio/living-room.webp";
+import EditorialRow from "@/components/EditorialRow.astro";
+import PageTitle from "@/components/PageTitle.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import Photo from "@/components/Photo.astro";
-import conceptImg from "@/assets/studio/living-room-bookcase.webp";
-import inspirationImg from "@/assets/studio/living-room.webp";
-import approachImg from "@/assets/studio/green-sofa-detail.webp";
-import processImg from "@/assets/studio/living-room-wide.webp";
+
 const sections = [
   {
-    title: "Concept.",
+    title: "Concept",
     text: "We believe a calm interior comes from choosing less and choosing it well. Each room gets a limited set of materials, one clear idea and enough space around the things you love. What remains is a home that feels natural to use and easy to come back to.",
-    image: conceptImg,
-    alt: "Living room with a green modular sofa, white curtains and a tall bookcase",
+    photo: {
+      src: concept,
+      alt: "Living room with a green modular sofa, white curtains and a tall bookcase",
+    },
   },
   {
-    title: "Inspiration.",
+    title: "Inspiration",
     text: "Our ideas start close by: the way daylight crosses a floor, the grain of a piece of oak, the green of a garden seen through a curtain. We look at the building and its surroundings first, then at your own objects and habits. Those tell us more than any trend.",
-    image: inspirationImg,
-    alt: "Green modular sofa under a white dome lamp in a bright living room",
+    photo: {
+      src: inspiration,
+      alt: "Green modular sofa under a white dome lamp in a bright living room",
+    },
   },
   {
-    title: "Approach.",
+    title: "Approach",
     text: "We listen before we draw. A first conversation is about mornings, meals, guests and storage rather than style. From there we make a small number of well-considered proposals, explain the choices behind them, and refine them with you until every detail has a reason to be there.",
-    image: approachImg,
-    alt: "Green velvet seating in front of a television on a slim wooden stand",
+    photo: {
+      src: approach,
+      alt: "Green velvet seating in front of a television on a slim wooden stand",
+    },
   },
   {
-    title: "Process.",
+    title: "Process",
     text: "A project moves from concept to layout, then to materials, furniture and light, and finally to realisation. You see drawings and visualisations at each stage and decide before we continue. During the build we stay involved, so the finished rooms match what you approved.",
-    image: processImg,
-    alt: "Wide view of a pale living room with a green sofa and steps to the next room",
+    photo: {
+      src: process,
+      alt: "Wide view of a pale living room with a green sofa and steps to the next room",
+    },
   },
 ];
 ---
@@ -37,29 +47,17 @@ const sections = [
   title="About Us"
   description="Our concept, inspiration, approach and design process at Von Falk."
 >
-  <div class="vf-container vf-about-page">
-    <header class="vf-intro">
-      <h1 class="vf-page-title">About Us.</h1>
-    </header>
-    <div class="vf-editorial">
+  <div class="mx-auto max-w-page px-[clamp(1.5rem,2.8vw,3rem)] max-sm:px-[1.85rem]">
+    <PageTitle>About Us.</PageTitle>
+    <div>
       {sections.map((section, index) => (
-        <section
-          class="vf-editorial-row reveal"
-          aria-labelledby={section.title.replace(".", "").toLowerCase() + "-title"}
-        >
-          <div class="vf-editorial-media">
-            <Photo
-              src={section.image}
-              alt={section.alt}
-              sizes="(min-width: 901px) 66vw, 100vw"
-              priority={index === 0}
-            />
-          </div>
-          <div class="vf-editorial-text">
-            <h2 id={section.title.replace(".", "").toLowerCase() + "-title"}>{section.title}</h2>
-            <p>{section.text}</p>
-          </div>
-        </section>
+        <EditorialRow
+          {...section}
+          priority={index === 0}
+          class="grid-cols-[minmax(0,1.9fr)_minmax(0,1fr)] items-end gap-[clamp(1.5rem,5vw,6rem)] first:mt-[clamp(1rem,2.5vw,2.5rem)] max-md:gap-[.65rem] max-sm:mb-44 max-sm:first:mt-[.9rem]"
+          photoClass="aspect-3/2 max-md:order-2 max-md:aspect-[1.44]"
+          textClass="pb-[clamp(0rem,2vw,2rem)] max-md:pb-0"
+        />
       ))}
     </div>
   </div>

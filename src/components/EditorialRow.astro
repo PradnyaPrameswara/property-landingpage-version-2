@@ -1,0 +1,44 @@
+---
+import Photo from "@/components/Photo.astro";
+import type { ImageMetadata } from "astro";
+
+/** A photo beside a short text. On small screens they stack. The parent sets the columns. */
+interface Props {
+  title: string;
+  /** Turns the title into a link. */
+  href?: string;
+  text: string;
+  photo: { src: ImageMetadata; alt: string };
+  priority: boolean;
+  class: string;
+  photoClass: string;
+  titleClass?: string;
+  textClass?: string;
+}
+const { title, href, text, photo, priority, photoClass, titleClass, textClass } = Astro.props;
+const Row = href ? "article" : "section";
+---
+
+<Row
+  class:list={[
+    "reveal mt-[clamp(2rem,4vw,4rem)] mb-[clamp(5rem,10vw,10rem)] grid max-md:mt-7 max-md:mb-28 max-md:flex max-md:flex-col",
+    Astro.props.class,
+  ]}
+>
+  <Photo
+    class:list={["w-full rounded-photo object-cover", photoClass].join(" ")}
+    src={photo.src}
+    alt={photo.alt}
+    sizes="(min-width: 901px) 66vw, 100vw"
+    priority={priority}
+  />
+  <div class:list={["max-md:w-full", textClass]}>
+    <h2 class:list={["mb-4 text-subtitle font-semibold", titleClass ?? "max-sm:text-2xl/[1.16]"]}>
+      {href ? <a href={href}>{title}.</a> : `${title}.`}
+    </h2>
+    <p class="max-w-[42ch] text-justify text-[clamp(.875rem,1.15vw,1.05rem)] leading-[1.4] max-sm:text-[.94rem] max-sm:leading-[1.35]">
+      {text}
+    </p>
+    <slot />
+  </div>
+</Row>

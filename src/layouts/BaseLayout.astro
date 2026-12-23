@@ -63,12 +63,12 @@ const card =
     <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
-    <div class="vf-shell">
+    <div class="flex min-h-screen flex-col">
       <a href="#main-content" class="sr-only focus:not-sr-only">
         Skip to content
       </a>
       <SiteHeader />
-      <main id="main-content" class="vf-main">
+      <main id="main-content" class="flex-1">
         <slot />
       </main>
       <SiteFooter />

@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { cn } from "cn";
+import PageTitle from "@/components/PageTitle.astro";
 import Photo from "@/components/Photo.astro";
 import { getOrdered } from "@/lib/content";
 
@@ -8,12 +9,13 @@ const team = (await getOrdered("team")).map(({ data }) => data);
 ---
 
 <BaseLayout title="Team" description="Meet the people behind Von Falk interior design studio.">
-  <div class="vf-container px-[clamp(1.75rem,4.7vw,5rem)] max-md:px-9 max-sm:px-6">
-    <header class="vf-intro max-md:pt-[6.6rem] max-sm:pt-[5.1rem]">
-      <h1 class="vf-page-title max-md:text-[2.875rem] max-md:leading-[1.05] max-sm:text-[clamp(2.55rem,11.5vw,3rem)] max-sm:leading-none">
-        Team.
-      </h1>
-    </header>
+  <div class="mx-auto max-w-page px-[clamp(1.75rem,4.7vw,5rem)] max-md:px-9 max-sm:px-6">
+    <PageTitle
+      class="max-md:pt-[6.6rem] max-sm:pt-[5.1rem]"
+      titleClass="max-md:text-[2.875rem] max-md:leading-[1.05] max-sm:leading-none"
+    >
+      Team.
+    </PageTitle>
     <section class="mt-[clamp(1.25rem,2.3vw,2.5rem)] max-md:mt-8" aria-label="The Von Falk team">
       <div class="grid grid-cols-3 gap-[clamp(1rem,2vw,2.5rem)] max-md:grid-cols-1 max-md:gap-10 max-sm:gap-6">
         {team.map((member, index) => (

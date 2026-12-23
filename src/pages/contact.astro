@@ -1,45 +1,43 @@
 ---
-import BaseLayout from "@/layouts/BaseLayout.astro";
-import Photo from "@/components/Photo.astro";
-import ContactForm from "@/islands/ContactForm";
+import EnquirySection from "@/components/EnquirySection.astro";
+import PageTitle from "@/components/PageTitle.astro";
 import StudioMap from "@/islands/StudioMap";
+import BaseLayout from "@/layouts/BaseLayout.astro";
 import { studio, studioPhoneHref } from "@/lib/studio";
-import touchImg from "@/assets/studio/green-sofa-detail.webp";
 import { url } from "@/lib/url";
+
+const copy = "max-w-[43ch] text-[clamp(.875rem,1.15vw,1rem)] leading-[1.55]";
 ---
 
 <BaseLayout title="Contact" description="Contact Von Falk or visit our studio in Amsterdam.">
-  <div class="vf-container vf-contact-page">
-    <header class="vf-intro">
-      <h1 class="vf-page-title">Contact.</h1>
-    </header>
-    <section class="vf-section vf-form-layout" aria-label="Project enquiry">
-      <div data-compact>
-        <ContactForm client:visible />
-      </div>
-      <div>
-        <Photo
-          class="vf-form-image"
-          src={touchImg}
-          alt="Green velvet seating in front of a television on a slim wooden stand"
-          sizes="(min-width: 901px) 50vw, 100vw"
-        />
-      </div>
+  <div class="mx-auto max-w-page px-gutter-text max-sm:px-[1.85rem]">
+    <PageTitle>Contact.</PageTitle>
+    <section
+      class="mt-[clamp(2rem,3vw,3rem)] mb-[clamp(4rem,11vw,11rem)] max-sm:mt-[1.8rem] max-sm:mb-20"
+      aria-label="Project enquiry"
+    >
+      <EnquirySection compact />
     </section>
-    <section class="vf-section vf-two-column" aria-labelledby="visit-heading">
-      <div>
+    <section
+      class="my-[clamp(4rem,11vw,11rem)] grid grid-cols-2 gap-[clamp(1rem,4vw,5rem)] max-tablet:grid-cols-1 max-sm:mt-42 max-sm:mb-20 max-[22.5rem]:mt-46.5"
+      aria-labelledby="visit-heading"
+    >
+      <div class="max-sm:order-2">
         <StudioMap client:visible />
       </div>
       <div>
-        <h2 class="vf-heading mb-4" id="visit-heading">
+        <h2
+          class="mb-4 text-[clamp(2rem,4vw,4.75rem)] leading-[1.03] tracking-[-.06em]"
+          id="visit-heading"
+        >
           Come visit us.
         </h2>
-        <p class="vf-copy mb-6">
+        <p class:list={[copy, "mb-6"]}>
           Explore your plans with our interior design team. Share the spaces you want to create, the
           materials you love and the details that matter to you. You can reach our studio by email
           or use the enquiry form above to prepare a message.
         </p>
-        <address class="vf-copy not-italic">
+        <address class:list={[copy, "not-italic"]}>
           {studio.street}.<br />
           {studio.postcode} {studio.city}.<br />
           <a href={"mailto:" + studio.email}>{studio.email}</a>
@@ -47,10 +45,10 @@ import { url } from "@/lib/url";
           <a href={studioPhoneHref}>{studio.phone}</a>
         </address>
         <p class="mt-6 flex flex-wrap gap-6">
-          <a class="vf-link" href={url("/visit")}>
+          <a class="arrow-link" href={url("/visit")}>
             Plan your visit
           </a>
-          <a class="vf-link" href={url("/faq")}>
+          <a class="arrow-link" href={url("/faq")}>
             Questions and answers
           </a>
         </p>
