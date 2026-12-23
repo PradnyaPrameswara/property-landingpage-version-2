@@ -8,7 +8,10 @@ type Params = Record<string, unknown>;
 interface Reply {
   id?: number;
   method?: string;
-  params?: { entry?: { level: string; text: string }; exceptionDetails?: { text: string } };
+  params?: {
+    entry?: { level: string; text: string; url?: string };
+    exceptionDetails?: { text: string };
+  };
   result?: unknown;
   error?: { message: string };
 }
@@ -84,7 +87,7 @@ async function connect(socket: WebSocket): Promise<Tab> {
     const reply = JSON.parse(String(data)) as Reply;
     if (reply.id !== undefined) waiting.get(reply.id)?.(reply);
     const { entry, exceptionDetails } = reply.params ?? {};
-    if (entry?.level === "error") errors.push(entry.text);
+    if (entry?.level === "error") errors.push(`${entry.text} ${entry.url ?? ""}`);
     if (reply.method === "Runtime.exceptionThrown" && exceptionDetails)
       errors.push(exceptionDetails.text);
   });

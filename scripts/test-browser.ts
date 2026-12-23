@@ -303,8 +303,10 @@ async function testLayout(tab: Tab) {
 await withChrome(process.env.CHROME_PATH ?? "/usr/bin/google-chrome", async (tab) => {
   for (const test of [testNavigation, testContact, testGallery, testReducedMotion, testLayout])
     await test(tab);
-  // The browser may fail to load parts of the map. Everything else must be clean.
-  const errors = tab.errors.filter((text) => !/google|gstatic/i.test(text));
+  // Requests that Google's map makes are not ours. Everything else must be clean.
+  const errors = tab.errors.filter(
+    (error) => !/\/\/[\w.-]*(?:google|gstatic|googleapis)\./.test(error),
+  );
   assert.deepEqual(errors, [], "The browser reported errors");
   console.log("PASS no console, network or security policy errors");
 });
