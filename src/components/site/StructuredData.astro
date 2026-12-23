@@ -1,0 +1,75 @@
+---
+/**
+ * Describes the site and the page to search engines as JSON-LD. It states only what the page shows.
+ * The studio's address is left out until the owner confirms it.
+ */
+interface Props {
+  title: string;
+  description: string;
+  type: "website" | "article";
+  /** Absolute addresses, so this needs SITE_URL. */
+  canonical: string;
+  home: string;
+  image: string;
+}
+const { title, description, type, canonical, home, image } = Astro.props;
+
+const publisher = { "@type": "Organization", "@id": home + "#studio", name: "Von Falk", url: home };
+const site = {
+  "@type": "WebSite",
+  "@id": home + "#site",
+  name: "Von Falk",
+  url: home,
+  inLanguage: "en",
+};
+const page =
+  type === "article"
+    ? { "@type": "Article", headline: title, author: { "@id": publisher["@id"] } }
+    : { "@type": "WebPage", name: title };
+
+// The path as steps: Home, then the overview of a detail page, then the page itself.
+const sections: Record<string, string> = {
+  blog: "Blog",
+  project: "Projects",
+  services: "Services",
+};
+const [section, detail] = canonical.slice(home.length).split("/").filter(Boolean);
+const overview = detail && section ? sections[section] : undefined;
+const steps = [
+  { name: "Home", item: home },
+  ...(overview ? [{ name: overview, item: `${home}${overview.toLowerCase()}/` }] : []),
+  ...(canonical === home ? [] : [{ name: title, item: canonical }]),
+];
+
+const graph = [
+  publisher,
+  { ...site, publisher: { "@id": publisher["@id"] } },
+  {
+    ...page,
+    "@id": canonical + "#page",
+    url: canonical,
+    mainEntityOfPage: canonical,
+    description,
+    image,
+    inLanguage: "en",
+    isPartOf: { "@id": site["@id"] },
+    publisher: { "@id": publisher["@id"] },
+  },
+  ...(steps.length > 1
+    ? [
+        {
+          "@type": "BreadcrumbList",
+          itemListElement: steps.map((step, index) => ({
+            "@type": "ListItem",
+            position: index + 1,
+            ...step,
+          })),
+        },
+      ]
+    : []),
+];
+const json = JSON.stringify({ "@context": "https://schema.org", "@graph": graph });
+---
+
+{/* "<" is escaped, so that no text can close the script element. */}
+<script is:inline type="application/ld+json" set:html={json.replaceAll("<", "\\u003c")} />

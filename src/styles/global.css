@@ -5,6 +5,7 @@
 
 /* ---- Von Falk ---- */
 
+/* Noto Serif with European Latin, punctuation and arrows only. Other scripts use the fallback font. */
 @font-face {
   font-family: "Noto Serif";
   font-weight: 400;
