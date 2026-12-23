@@ -1,6 +1,6 @@
 # Von Falk Astro — Agent Skills
 
-The only maintained website application is `von-falk-mvp/`. Source files in this directory are native Astro, React, Tailwind CSS and shadcn Base UI, with no Webflow runtime, Radix, jQuery or React `useEffect`.
+The only maintained website application is `von-falk-mvp/`. Source files in this directory are native Astro, React, Tailwind CSS and shadcn on UI SDK, with no Webflow runtime, Radix, jQuery or React `useEffect`.
 
 The frozen Webflow HTML reference was removed from the default tree after migration. For design-comparison purposes it remains available in Git history at commit `1385bc25b16b8be15aa4c57297afea82969fdad9`. Do not restore old HTML/CSS/JS to the app. Historical migration notes in `docs/` are not active runtime code.
 
@@ -10,7 +10,7 @@ Full contract: `docs/prd-von-falk-deployment.md` (combines `docs/von-falk-replic
 
 ### Tech stack (outlined, in `von-falk-mvp/`)
 
-Astro 7 static + TS strict + React 19 islands (`client:visible`, `useState` only; contact form, map, gallery) + shadcn Base-UI Nova (0 Radix; only components in use are committed, add more with `npx shadcn add <name>`) + Tailwind v4 + lucide. Navigation is a native `<dialog>` with no React. Local images go through `astro:assets`. CSP script/style hashes come from `security.csp` in `astro.config.mjs`; never put `script-src`, `style-src` or `default-src` in `public/_headers`, and do not use inline `style` attributes. Constraints: no `useEffect`, no legacy, no Radix. Commands (in `von-falk-mvp/`): `npm run dev|build|preview|lint|typecheck|format`.
+Astro 7 static + TS strict + React 19 islands (`client:visible`, `useState` only; contact form, map, gallery) + shadcn `ui-sdk-nova` on `@ui-sdk/react` (0 Radix, 0 Base UI; only components in use are committed, add more with `npx shadcn add <name>`; form fields use `@ui-sdk/react/field` directly; keep both `@ui-sdk/*` beta packages pinned to the same exact version, and keep `@ui-sdk/core/layer.css` as the first import in `global.css`) + Tailwind v4 + lucide. Navigation is a native `<dialog>` with no React. Local images go through `astro:assets`. CSP script/style hashes come from `security.csp` in `astro.config.mjs`; never put `script-src`, `style-src` or `default-src` in `public/_headers`, and do not use inline `style` attributes. Constraints: no `useEffect`, no legacy, no Radix. Commands (in `von-falk-mvp/`): `npm run dev|build|preview|lint|typecheck|format`.
 
 ### Duplication migration workflow (phases → structure)
 

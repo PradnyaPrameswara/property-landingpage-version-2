@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { PUBLIC_CONTACT_ENDPOINT as CONTACT_ENDPOINT } from "astro:env/client";
-import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
+import { Field, FieldControl, FieldError, FieldGroup, FieldLabel } from "@ui-sdk/react/field";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
@@ -10,11 +10,12 @@ type FieldKey = "name" | "email" | "phone" | "subject" | "about";
 type FieldErrors = Partial<Record<FieldKey, string>>;
 
 const EMAIL = "info@vonfalk.nl";
-const ENTRIES: { key: FieldKey; label: string; type?: string; autoComplete: string; placeholder: string }[] = [
-  { key: "name", label: "01. Name.", autoComplete: "name", placeholder: "Name." },
-  { key: "email", label: "02. E-mail.", type: "email", autoComplete: "email", placeholder: "E-mail." },
-  { key: "phone", label: "03. Phone.", type: "tel", autoComplete: "tel", placeholder: "Phone." },
-  { key: "subject", label: "04. Subject.", autoComplete: "off", placeholder: "Subject." },
+const REQUEST_TIMEOUT_MS = 15_000;
+const ENTRIES: { key: FieldKey; label: string; type?: string; autoComplete: string; placeholder: string; missing: string }[] = [
+  { key: "name", label: "Name", autoComplete: "name", placeholder: "Name.", missing: "Enter your name." },
+  { key: "email", label: "E-mail", type: "email", autoComplete: "email", placeholder: "E-mail.", missing: "Enter your e-mail address." },
+  { key: "phone", label: "Phone", type: "tel", autoComplete: "tel", placeholder: "Phone.", missing: "Enter your phone number." },
+  { key: "subject", label: "Subject", autoComplete: "off", placeholder: "Subject.", missing: "Enter a subject." },
 ];
 
 function emailDraft(data: FormData): string {
@@ -61,7 +62,12 @@ export default function ContactForm() {
 
     setStatus("sending");
     try {
-      const response = await fetch(CONTACT_ENDPOINT, { method: "POST", body: formData });
+      const response = await fetch(CONTACT_ENDPOINT, {
+        method: "POST",
+        body: formData,
+        headers: { Accept: "application/json" },
+        signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+      });
       if (!response.ok) throw new Error("Contact submission failed");
       const data: { ok?: boolean; errors?: FieldErrors } =
         await response.json().catch(() => ({}));
@@ -77,55 +83,83 @@ export default function ContactForm() {
   }
 
   if (status === "success") {
-    return <p role="status" className="vf-form-message">Thank you. Your enquiry has been received.</p>;
+    // The form that held focus is gone, so move focus to the confirmation.
+    return (
+      <p ref={(message) => message?.focus()} tabIndex={-1} role="status" className="vf-form-message">
+        Thank you. Your enquiry has been received and we will reply by e-mail.
+      </p>
+    );
   }
 
-  const disabled = status === "sending";
+  const sending = status === "sending";
 
   return (
     // method="post" keeps personal data out of the URL if a visitor submits before hydration.
-    <form className="vf-form" method="post" action={CONTACT_ENDPOINT} onSubmit={submit} onChange={handleChange} aria-label="Project enquiry">
-      <FieldGroup>
-        {ENTRIES.map(({ key, label, type, autoComplete, placeholder }) => (
-          <Field key={key} className="vf-form-field" data-invalid={Boolean(errors[key]) || undefined}>
-            <FieldLabel htmlFor={"contact-" + key}>{label}</FieldLabel>
+    <form
+      className="vf-form"
+      method="post"
+      action={CONTACT_ENDPOINT}
+      onSubmit={submit}
+      onChange={handleChange}
+      aria-label="Project enquiry"
+      aria-busy={sending}
+    >
+      <FieldGroup className="flex w-full flex-col">
+        {ENTRIES.map(({ key, label, type = "text", autoComplete, placeholder, missing }) => (
+          <Field key={key} className="vf-form-field" invalid={errors[key] ? true : undefined}>
+            <FieldLabel>{label}</FieldLabel>
             <Input
               id={"contact-" + key}
               name={key}
-              type={type ?? "text"}
+              type={type}
               placeholder={placeholder}
               autoComplete={autoComplete}
               required
               maxLength={256}
-              aria-invalid={Boolean(errors[key])}
-              aria-describedby={errors[key] ? "error-" + key : undefined}
             />
-            <FieldError id={"error-" + key}>{errors[key]}</FieldError>
+            <FieldError match="valueMissing">{missing}</FieldError>
+            {type === "email" && (
+              <FieldError match="typeMismatch">Enter an address like name@example.com.</FieldError>
+            )}
+            {errors[key] && <FieldError match>{errors[key]}</FieldError>}
           </Field>
         ))}
-        <Field className="vf-form-field" data-invalid={Boolean(errors.about) || undefined}>
-          <FieldLabel htmlFor="contact-about">05. About the project.</FieldLabel>
-          <Textarea
+        <Field className="vf-form-field" invalid={errors.about ? true : undefined}>
+          <FieldLabel>About the project</FieldLabel>
+          <FieldControl
+            render={<Textarea />}
             id="contact-about"
             name="about"
             placeholder="About the project."
             required
             maxLength={5000}
-            aria-invalid={Boolean(errors.about)}
-            aria-describedby={errors.about ? "error-about" : undefined}
           />
-          <FieldError id="error-about">{errors.about}</FieldError>
+          <FieldError match="valueMissing">Tell us a little about the project.</FieldError>
+          {errors.about && <FieldError match>{errors.about}</FieldError>}
         </Field>
-        {status === "error" && <p className="vf-form-message" role="alert">We could not send your enquiry. Please try again.</p>}
-        {status === "draft" && (
-          <p className="vf-form-message" role="status">
-            Your email application should open with the enquiry filled in. Please send it from there.
-            {" "}<a href={draft} className="underline">Open email draft again</a>.
+        {status === "error" && (
+          <p className="vf-form-message" role="alert">
+            We could not send your enquiry. Your text is still here, so please try again or write to{" "}
+            <a href={"mailto:" + EMAIL} className="underline">{EMAIL}</a>.
           </p>
         )}
-        {!CONTACT_ENDPOINT && <p id="contact-email-note" className="sr-only">Preparing an email opens your email application. No enquiry is sent until you send it yourself.</p>}
-        <Button className="vf-submit" type="submit" disabled={disabled} aria-describedby={!CONTACT_ENDPOINT ? "contact-email-note" : undefined}>
-          {disabled ? "Sending…" : CONTACT_ENDPOINT ? "Submit" : "Prepare email"}
+        <p id="contact-note" className="vf-form-message">
+          {CONTACT_ENDPOINT
+            ? "All fields are required. We only use your details to answer this enquiry."
+            : "All fields are required. This opens a draft in your e-mail app. Nothing is sent until you send it."}
+        </p>
+        <div role="status">
+          {sending && <span className="sr-only">Sending your enquiry.</span>}
+          {status === "draft" && (
+            <p className="vf-form-message">
+              Your e-mail app should now show the draft. If it did not open,{" "}
+              <a href={draft} className="underline">open the draft again</a> or write to {EMAIL}.
+            </p>
+          )}
+        </div>
+        {/* aria-disabled keeps focus on the button while the request is in flight. */}
+        <Button className="vf-submit" type="submit" aria-disabled={sending} aria-describedby="contact-note">
+          {sending ? "Sending…" : CONTACT_ENDPOINT ? "Submit" : "Prepare email"}
         </Button>
       </FieldGroup>
     </form>

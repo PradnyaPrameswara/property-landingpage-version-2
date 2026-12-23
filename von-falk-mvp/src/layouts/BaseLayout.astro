@@ -19,6 +19,8 @@ const { title, description = "Von Falk is an interior design studio creating ess
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {/* Without a nonce, UI SDK uses constructed style sheets, which the hashed style-src allows. */}
+    <meta property="csp-nonce" />
     <meta name="theme-color" content="#ffffff" />
     <link rel="icon" href={faviconUrl} type="image/png" />
     <link rel="apple-touch-icon" href={webclipUrl} />

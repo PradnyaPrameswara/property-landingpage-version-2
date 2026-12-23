@@ -81,7 +81,7 @@ summary:focus-visible { outline: 2px solid var(--vf-olive); outline-offset: 5px;
 .vf-form .vf-form-field:focus-within { border-bottom-color: var(--vf-olive); }
 .vf-form .vf-submit { display: inline-flex; align-items: center; gap: .75rem; margin-top: 1.25rem; padding: .5rem 0; border: 0; color: var(--vf-ink); background: transparent; font-size: .875rem; cursor: pointer; }
 .vf-form .vf-submit::after { content: '●'; font-size: .55rem; color: var(--vf-olive); }
-.vf-form .vf-submit:disabled { opacity: .5; cursor: wait; }
+.vf-form .vf-submit[aria-disabled="true"] { opacity: .5; cursor: wait; }
 .vf-form-message { margin-block: .8rem; font-size: .875rem; }
 .vf-map-facade { width: 100%; min-height: 20rem; background: #ebeee5; display: grid; place-items: center; }
 .vf-map-facade button { text-decoration: underline; font-size: .875rem; padding: 1rem; }
@@ -171,6 +171,10 @@ summary:focus-visible { outline: 2px solid var(--vf-olive); outline-offset: 5px;
 .vf-form .vf-form-field input, .vf-form .vf-form-field textarea { width: 100%; min-width: 0; min-height: 37px; padding: .25rem 0; font-size: .875rem; line-height: 1.4; }
 .vf-form .vf-form-field textarea { min-height: 76px; padding-top: .6rem; }
 .vf-form .vf-form-field input::placeholder, .vf-form .vf-form-field textarea::placeholder { color: var(--vf-ink); opacity: 1; }
+.vf-form .vf-form-field { flex-wrap: wrap; row-gap: 0; }
+.vf-form .vf-form-field input, .vf-form .vf-form-field textarea { flex: 1; }
+.vf-form .vf-form-field[data-invalid] { border-bottom-color: var(--destructive); }
+.vf-form [data-slot="field-error"] { flex-basis: 100%; padding-bottom: .4rem; font-size: .8125rem; color: var(--destructive); }
 .vf-form .vf-submit { align-self: flex-end; margin-left: auto; min-height: 42px; padding: .25rem 0; }
 .vf-form .vf-submit::after { content: "●"; font-size: .9rem; }
 .vf-contact-page .vf-intro + .vf-section { margin-top: clamp(2rem, 3vw, 3rem); }
@@ -448,10 +452,10 @@ summary:focus-visible { outline: 2px solid var(--vf-olive); outline-offset: 5px;
   .vf-blog-detail-title { font-size: clamp(2.2rem, 10.4vw, 2.85rem); letter-spacing: -.085em; }
 }
 
-/* Native Base-UI gallery lightbox recreates Webflow's interactive project images. */
+/* Gallery lightbox recreates Webflow's interactive project images. */
 .vf-gallery-trigger { display: block; padding: 0; border: 0; width: 100%; background: none; cursor: zoom-in; text-align: left; }
 .vf-gallery-trigger img { display: block; }
-body:has(.vf-lightbox-popup) [data-slot="dialog-overlay"] { background: rgb(0 0 0 / 90%); backdrop-filter: none; }
+body:has(.vf-lightbox-popup) [data-slot="dialog-backdrop"] { background: rgb(0 0 0 / 90%); backdrop-filter: none; }
 .vf-lightbox-popup[data-slot="dialog-content"] {
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   width: min(94vw, 1440px); max-width: none; height: min(94vh, 960px);

@@ -1,3 +1,5 @@
+/* Must stay first: keeps the CSS UI SDK injects at runtime below Tailwind. */
+@import "@ui-sdk/core/layer.css";
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";

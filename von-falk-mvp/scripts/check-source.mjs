@@ -16,6 +16,7 @@ function visit(dir) {
     const forbidden = [
       [/\buse(?:Layout|Insertion)?Effect\b/, "React effect hook"],
       [/@radix-ui\//, "Radix UI"],
+      [/@base-ui\//, "Base UI (replaced by UI SDK)"],
       [/\b(?:from\s+["']jquery|import\s*\(["']jquery)/, "jQuery"],
       [/webflow\.[\w-]+\.js|jquery-[\d.]+\.min/, "Legacy Webflow runtime"],
       [/\bfrom\s+["']cmdk["']/, "cmdk"],
@@ -35,5 +36,5 @@ if (failures.length) {
   console.error(failures.join("\n"));
   process.exitCode = 1;
 } else {
-  console.log("Source check passed: no useEffect, Radix, jQuery, cmdk, or Webflow runtime in Astro source.");
+  console.log("Source check passed: no effect hooks, Radix, Base UI, jQuery, cmdk, or Webflow runtime in Astro source.");
 }
