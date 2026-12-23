@@ -150,7 +150,7 @@ Rule: check this catalog before starting work; follow the matched skill workflow
 
 Follow `git-workflow-and-versioning`; these project rules apply on top. Never add a co-author (`Co-authored-by` trailers forbidden).
 
-- Branches: `main` is protected. Name every branch `<type>/<slug>` with kebab-case slug: `feature/`, `fix/`, `docs/`, `chore/`, `refactor/`, `audit/` (e.g. `feature/contact-form-post`, `fix/form-get-leak`). One concern per branch from `main`.
+- Branches: treat `main` as protected and change it only through a pull request. GitHub does not enforce this yet; the settings to apply are in `docs/repository-maintenance.md`. Name every branch `<type>/<slug>` with kebab-case slug: `feature/`, `fix/`, `docs/`, `chore/`, `refactor/`, `audit/` (e.g. `feature/contact-form-post`, `fix/form-get-leak`). One concern per branch from `main`.
 - Commits: Conventional Commits, imperative subject ≤72 chars: `feat|fix|docs|chore|refactor|audit|test|ci` (e.g. `fix: post contact form over https`). Stage only intended files; inspect `git status`, `git diff` before committing. Never commit secrets, `.agents/`, `node_modules/`, or unrelated cleanup.
 - Pull requests: title mirrors the commit convention (`feat: ...`). Body must have Summary, Changes, Verification (commands + output), and Screenshots for UI. `git log --oneline -10` + full diff reviewed before opening. One PR per concern; rebase onto `main` before requesting review.
 - Never: `--force` pushes to `main`, empty commits, `--no-verify`, amending pushed commits without instruction, or `Co-authored-by` lines.
