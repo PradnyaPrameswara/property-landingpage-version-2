@@ -1,9 +1,13 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import { Image } from "astro:assets";
-import { imageWidths } from "@/lib/images";
-import { posts } from "@/data/blog";
+import Photo from "@/components/Photo.astro";
+import { getOrdered } from "@/lib/content";
 import { url } from "@/lib/url";
+
+const articles = (await getOrdered("articles")).map(({ id, data }) => ({
+  ...data,
+  href: url(`/blog/${id}`),
+}));
 ---
 
 <BaseLayout title="Blog" description="Stories, materials and perspectives from Von Falk.">
@@ -12,32 +16,22 @@ import { url } from "@/lib/url";
       <h1 class="vf-page-title">Blog.</h1>
     </header>
     <section class="vf-editorial" aria-label="Journal articles">
-      {posts.map((post, index) => (
+      {articles.map((article, index) => (
         <article class="vf-editorial-row reveal">
-          <a
-            href={url(`/blog/${post.slug}`)}
-            class="vf-editorial-media"
-            aria-label={"Read " + post.title}
-          >
-            <Image
-              src={post.cover}
-              alt={post.coverAlt}
-              widths={imageWidths(post.cover)}
+          <a href={article.href} class="vf-editorial-media" aria-label={"Read " + article.title}>
+            <Photo
+              src={article.cover.src}
+              alt={article.cover.alt}
               sizes="(min-width: 901px) 66vw, 100vw"
-              loading={index === 0 ? "eager" : "lazy"}
-              fetchpriority={index === 0 ? "high" : "auto"}
+              priority={index === 0}
             />
           </a>
           <div class="vf-editorial-text">
             <h2>
-              <a href={url(`/blog/${post.slug}`)}>{post.title}.</a>
+              <a href={article.href}>{article.title}.</a>
             </h2>
-            <p>{post.excerpt}</p>
-            <a
-              class="vf-link mt-6"
-              href={url(`/blog/${post.slug}`)}
-              aria-label={"Read post: " + post.title}
-            >
+            <p>{article.excerpt}</p>
+            <a class="vf-link mt-6" href={article.href} aria-label={"Read post: " + article.title}>
               Read post
             </a>
           </div>

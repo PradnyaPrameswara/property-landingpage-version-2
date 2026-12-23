@@ -1,8 +1,8 @@
 ---
 import TextLayout from "@/layouts/TextLayout.astro";
-import TextSection from "@/components/astro/TextSection.astro";
-import MapFacade from "@/components/react/MapFacade";
-import { studio, studioPhoneHref } from "@/data/studio";
+import TextSection from "@/components/TextSection.astro";
+import StudioMap from "@/islands/StudioMap";
+import { studio, studioPhoneHref } from "@/lib/studio";
 import { url } from "@/lib/url";
 ---
 
@@ -18,7 +18,7 @@ import { url } from "@/lib/url";
       {studio.postcode} {studio.city}
     </address>
     <p>Enter this address in the navigation app you normally use to plan your route.</p>
-    <MapFacade client:visible />
+    <StudioMap client:visible />
   </TextSection>
   <TextSection heading="Before you come">
     <p>Please make an appointment first, so that a designer has time for you.</p>

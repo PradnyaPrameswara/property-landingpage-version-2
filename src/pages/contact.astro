@@ -1,11 +1,10 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import { Image } from "astro:assets";
-import { imageWidths } from "@/lib/images";
-import ContactForm from "@/components/react/ContactForm";
-import MapFacade from "@/components/react/MapFacade";
-import { studio, studioPhoneHref } from "@/data/studio";
-import touchImg from "../assets/65b0f49b13cc3a2dcfd5424e_get-in-touch-image.webp";
+import Photo from "@/components/Photo.astro";
+import ContactForm from "@/islands/ContactForm";
+import StudioMap from "@/islands/StudioMap";
+import { studio, studioPhoneHref } from "@/lib/studio";
+import touchImg from "@/assets/studio/green-sofa-detail.webp";
 import { url } from "@/lib/url";
 ---
 
@@ -19,18 +18,17 @@ import { url } from "@/lib/url";
         <ContactForm client:visible />
       </div>
       <div>
-        <Image
+        <Photo
           class="vf-form-image"
           src={touchImg}
           alt="Green velvet seating in front of a television on a slim wooden stand"
-          widths={imageWidths(touchImg)}
           sizes="(min-width: 901px) 50vw, 100vw"
         />
       </div>
     </section>
     <section class="vf-section vf-two-column" aria-labelledby="visit-heading">
       <div>
-        <MapFacade client:visible />
+        <StudioMap client:visible />
       </div>
       <div>
         <h2 class="vf-heading mb-4" id="visit-heading">

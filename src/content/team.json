@@ -1,0 +1,29 @@
+[
+  {
+    "id": "kristie-dekker",
+    "name": "Kristie Dekker",
+    "role": "Interior Designer",
+    "portrait": {
+      "src": "../assets/team/kristie-dekker.webp",
+      "alt": "Portrait of Kristie Dekker, Interior Designer"
+    }
+  },
+  {
+    "id": "natalia-von-falk",
+    "name": "Natalia Von Falk",
+    "role": "Founder & Art Director",
+    "portrait": {
+      "src": "../assets/team/natalia-von-falk.webp",
+      "alt": "Portrait of Natalia Von Falk, Founder & Art Director"
+    }
+  },
+  {
+    "id": "theresa-jaasma",
+    "name": "Theresa Jaasma",
+    "role": "Interior Designer",
+    "portrait": {
+      "src": "../assets/team/theresa-jaasma.webp",
+      "alt": "Portrait of Theresa Jaasma, Interior Designer"
+    }
+  }
+]

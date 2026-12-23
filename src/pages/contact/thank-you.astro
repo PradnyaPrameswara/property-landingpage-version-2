@@ -1,8 +1,8 @@
 ---
 import { PUBLIC_CONTACT_ENDPOINT } from "astro:env/client";
 import TextLayout from "@/layouts/TextLayout.astro";
-import TextSection from "@/components/astro/TextSection.astro";
-import { studio } from "@/data/studio";
+import TextSection from "@/components/TextSection.astro";
+import { studio } from "@/lib/studio";
 import { url } from "@/lib/url";
 
 // Without an endpoint, visitors send the message themselves, so this page cannot claim to have it.

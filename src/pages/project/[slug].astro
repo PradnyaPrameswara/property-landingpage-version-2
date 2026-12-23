@@ -1,23 +1,27 @@
 ---
 import { getImage } from "astro:assets";
+import { getEntries, render, type CollectionEntry } from "astro:content";
 import { imageWidths } from "@/lib/images";
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import Story from "@/components/astro/Story.astro";
-import GalleryLightbox from "@/components/react/GalleryLightbox";
-import { projects, type Project } from "@/data/projects";
-import { serviceHref, services } from "@/data/services";
+import Prose from "@/components/Prose.astro";
+import ProjectGallery from "@/islands/ProjectGallery";
+import { getOrdered } from "@/lib/content";
 import { url } from "@/lib/url";
 
-export function getStaticPaths() {
-  return projects.map((project) => ({ params: { slug: project.slug }, props: { project } }));
+export async function getStaticPaths() {
+  const projects = await getOrdered("projects");
+  return projects.map((project) => ({ params: { slug: project.id }, props: { project } }));
 }
 interface Props {
-  project: Project;
+  project: CollectionEntry<"projects">;
 }
 const { project } = Astro.props;
+const { title, description, city, year, cover, photos } = project.data;
+const { Content } = await render(project);
+const services = await getEntries(project.data.services);
 
-const photos = await Promise.all(
-  project.images.map(async ({ src, alt }) => {
+const gallery = await Promise.all(
+  photos.map(async ({ src, alt }) => {
     const thumbnail = await getImage({ src, widths: imageWidths(src) });
     return {
       alt,
@@ -31,51 +35,53 @@ const photos = await Promise.all(
 );
 ---
 
-<BaseLayout title={project.title} description={project.description} image={project.cover}>
+<BaseLayout title={title} description={description} image={cover.src}>
   <div class="vf-container vf-project-detail-page">
     <section class="vf-project-intro" aria-labelledby="project-title">
       <div class="vf-project-intro-content">
         <h1 class="vf-project-title" id="project-title">
-          {project.title}.
+          {title}.
         </h1>
         <article class="vf-project-story" aria-label="Project description">
-          <Story sections={project.story} />
+          <Prose>
+            <Content />
+          </Prose>
         </article>
       </div>
       <aside class="vf-project-aside" aria-label="Project information">
         <h2>Services</h2>
         <ul>
-          {services
-            .filter(({ name }) => project.services.includes(name))
-            .map((service) => (
-              <li>
-                <a
-                  class="focus-mark block hover:underline hover:decoration-olive hover:underline-offset-[.2em]"
-                  href={serviceHref(service)}
-                >
-                  {service.name}.
-                </a>
-              </li>
-            ))}
+          {services.map((service) => (
+            <li>
+              <a
+                class="focus-mark block hover:underline hover:decoration-olive hover:underline-offset-[.2em]"
+                href={url(`/services/${service.id}`)}
+              >
+                {service.data.title}.
+              </a>
+            </li>
+          ))}
         </ul>
         <div class="vf-project-desktop-meta">
           <h2>Location</h2>
-          <p>{project.city}</p>
-          <p class="vf-project-year">{project.year}</p>
+          <p>{city}</p>
+          <p class="vf-project-year">{year}</p>
         </div>
         <details class="vf-project-mobile-details">
           <summary>
             More details <span aria-hidden="true">●</span>
           </summary>
           <p>
-            {project.city}, {project.year}.
+            {city}, {year}.
           </p>
-          <Story sections={project.story} />
+          <Prose>
+            <Content />
+          </Prose>
         </details>
       </aside>
     </section>
-    <section class="vf-project-gallery max-md:mt-42" aria-label={"Photographs of " + project.title}>
-      <GalleryLightbox photos={photos} title={project.title} client:visible />
+    <section class="vf-project-gallery max-md:mt-42" aria-label={"Photographs of " + title}>
+      <ProjectGallery photos={gallery} title={title} client:visible={{ rootMargin: "200px" }} />
     </section>
     <a href={url("/projects")} class="vf-link mt-12">
       Back to projects

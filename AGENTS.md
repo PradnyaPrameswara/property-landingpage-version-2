@@ -20,6 +20,8 @@ structure, commands and deployment.
   this on the built output.
 - **Content Security Policy.** Astro writes script and style hashes into every page. Do not use
   inline `style` attributes, and never put `default-src`, `script-src` or `style-src` in a header.
+- **Content** lives in `src/content/` and is checked by `src/content.config.ts`. Do not hardcode it in
+  pages.
 - **Do not invent facts.** Studio contact details, legal texts and studio practice need the owner's
   confirmation. See "Open questions" in `docs/repository-maintenance.md`.
 
