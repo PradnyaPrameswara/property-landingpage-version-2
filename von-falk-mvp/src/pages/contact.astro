@@ -10,11 +10,11 @@ import touchImg from "../assets/65b0f49b13cc3a2dcfd5424e_get-in-touch-image.webp
   <div class="vf-container vf-contact-page">
     <header class="vf-intro"><h1 class="vf-page-title">Contact.</h1></header>
     <section class="vf-section vf-form-layout" aria-label="Project enquiry">
-      <div><ContactForm client:visible /></div>
+      <div data-compact><ContactForm client:visible /></div>
       <div><Image class="vf-form-image" src={touchImg} alt="Green velvet seating in front of a television on a slim wooden stand" widths={imageWidths(touchImg)} sizes="(min-width: 901px) 50vw, 100vw" /></div>
     </section>
     <section class="vf-section vf-two-column" aria-labelledby="visit-heading">
-      <div class="vf-map-facade"><MapFacade client:visible /></div>
+      <div><MapFacade client:visible /></div>
       <div>
         <h2 class="vf-heading mb-4" id="visit-heading">Come visit us.</h2>
         <p class="vf-copy mb-6">Explore your plans with our interior design team. Share the spaces you want to create, the materials you love and the details that matter to you. You can reach our studio by email or use the enquiry form above to prepare a message.</p>

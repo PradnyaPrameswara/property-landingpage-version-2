@@ -1,6 +1,7 @@
 import { useState, useSyncExternalStore } from "react";
 import { PUBLIC_CONTACT_ENDPOINT as CONTACT_ENDPOINT } from "astro:env/client";
 import { Field, FieldControl, FieldError, FieldGroup, FieldLabel } from "@ui-sdk/react/field";
+import { cn } from "cn";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
@@ -10,6 +11,11 @@ type FieldKey = "name" | "email" | "phone" | "subject" | "about";
 type FieldErrors = Partial<Record<FieldKey, string>>;
 
 const EMAIL = "info@vonfalk.nl";
+// An ancestor with data-compact tightens the rows on small screens.
+const ROW = "numbered-row relative flex min-h-[38px] flex-row flex-wrap items-center gap-x-4 gap-y-0 border-b border-[#222] before:min-w-[clamp(3rem,10vw,10rem)] before:text-sm/[1.4] focus-within:border-b-olive data-invalid:border-b-destructive max-sm:before:min-w-[1.2rem] max-sm:in-data-compact:min-h-[33px]";
+const CONTROL = "flex-1 rounded-none border-0 px-0 text-sm leading-[1.4] text-ink placeholder:text-ink focus-visible:ring-0 aria-invalid:ring-0";
+const ERROR = "basis-full pb-[.4rem] text-[.8125rem] text-destructive";
+const MESSAGE = "my-[.8rem] text-sm/[1.4]";
 const REQUEST_TIMEOUT_MS = 15_000;
 const ENTRIES: { key: FieldKey; label: string; type?: string; autoComplete: string; placeholder: string; missing: string }[] = [
   { key: "name", label: "Name", autoComplete: "name", placeholder: "Name.", missing: "Enter your name." },
@@ -88,7 +94,7 @@ export default function ContactForm() {
   if (status === "success") {
     // The form that held focus is gone, so move focus to the confirmation.
     return (
-      <p ref={(message) => message?.focus()} tabIndex={-1} role="status" className="vf-form-message">
+      <p ref={(message) => message?.focus()} tabIndex={-1} role="status" className={MESSAGE}>
         Thank you. Your enquiry has been received and we will reply by e-mail.
       </p>
     );
@@ -99,7 +105,7 @@ export default function ContactForm() {
   return (
     // With an endpoint, the native post also works before hydration and keeps personal data out of the URL.
     <form
-      className="vf-form"
+      className="vf-form [counter-reset:form-row]"
       method="post"
       action={CONTACT_ENDPOINT}
       onSubmit={submit}
@@ -109,9 +115,10 @@ export default function ContactForm() {
     >
       <FieldGroup className="flex w-full flex-col">
         {ENTRIES.map(({ key, label, type = "text", autoComplete, placeholder, missing }) => (
-          <Field key={key} className="vf-form-field" invalid={errors[key] ? true : undefined}>
-            <FieldLabel>{label}</FieldLabel>
+          <Field key={key} className={ROW} invalid={errors[key] ? true : undefined}>
+            <FieldLabel className="sr-only">{label}</FieldLabel>
             <Input
+              className={cn(CONTROL, "h-auto min-h-[37px] max-sm:in-data-compact:min-h-8 max-sm:in-data-compact:py-[.1rem]")}
               id={"contact-" + key}
               name={key}
               type={type}
@@ -120,33 +127,33 @@ export default function ContactForm() {
               required
               maxLength={256}
             />
-            <FieldError match="valueMissing">{missing}</FieldError>
+            <FieldError className={ERROR} match="valueMissing">{missing}</FieldError>
             {type === "email" && (
-              <FieldError match="typeMismatch">Enter an address like name@example.com.</FieldError>
+              <FieldError className={ERROR} match="typeMismatch">Enter an address like name@example.com.</FieldError>
             )}
-            {errors[key] && <FieldError match>{errors[key]}</FieldError>}
+            {errors[key] && <FieldError className={ERROR} match>{errors[key]}</FieldError>}
           </Field>
         ))}
-        <Field className="vf-form-field" invalid={errors.about ? true : undefined}>
-          <FieldLabel>About the project</FieldLabel>
+        <Field className={ROW} invalid={errors.about ? true : undefined}>
+          <FieldLabel className="sr-only">About the project</FieldLabel>
           <FieldControl
-            render={<Textarea />}
+            render={<Textarea className={cn(CONTROL, "min-h-[76px] resize-y pt-[.6rem] pb-1 max-sm:in-data-compact:min-h-[58px]")} />}
             id="contact-about"
             name="about"
             placeholder="About the project."
             required
             maxLength={5000}
           />
-          <FieldError match="valueMissing">Tell us a little about the project.</FieldError>
-          {errors.about && <FieldError match>{errors.about}</FieldError>}
+          <FieldError className={ERROR} match="valueMissing">Tell us a little about the project.</FieldError>
+          {errors.about && <FieldError className={ERROR} match>{errors.about}</FieldError>}
         </Field>
         {status === "error" && (
-          <p className="vf-form-message" role="alert">
+          <p className={MESSAGE} role="alert">
             We could not send your enquiry. Your text is still here, so please try again or write to{" "}
             <a href={"mailto:" + EMAIL} className="underline">{EMAIL}</a>.
           </p>
         )}
-        <p id="contact-note" className="vf-form-message">
+        <p id="contact-note" className={MESSAGE}>
           {CONTACT_ENDPOINT
             ? "All fields are required. We only use your details to answer this enquiry."
             : "All fields are required. This opens a draft in your e-mail app. Nothing is sent until you send it."}
@@ -154,7 +161,7 @@ export default function ContactForm() {
         <div role="status">
           {sending && <span className="sr-only">Sending your enquiry.</span>}
           {status === "draft" && (
-            <p className="vf-form-message">
+            <p className={MESSAGE}>
               Your e-mail app should now show the draft. If it did not open,{" "}
               <a href={draft} className="underline">open the draft again</a> or write to {EMAIL}.
             </p>
@@ -162,7 +169,7 @@ export default function ContactForm() {
         </div>
         {/* An e-mail draft needs JavaScript. Until then a native submit would reload the page and lose the text. */}
         {/* aria-disabled keeps focus on the button while the request is in flight. */}
-        <Button className="vf-submit" type="submit" disabled={!CONTACT_ENDPOINT && !hydrated} aria-disabled={sending} aria-describedby="contact-note">
+        <Button variant="ghost" className="vf-submit focus-mark mt-5 ml-auto h-auto min-h-[42px] gap-3 self-end rounded-none border-0 px-0 py-1 leading-[1.4] text-ink after:text-[.9rem] after:text-olive after:content-['●'] hover:bg-transparent hover:text-ink aria-disabled:cursor-wait aria-disabled:opacity-50 max-sm:min-h-10 max-sm:in-data-compact:mt-3 max-sm:in-data-compact:min-h-[34px]" type="submit" disabled={!CONTACT_ENDPOINT && !hydrated} aria-disabled={sending} aria-describedby="contact-note">
           {sending ? "Sending…" : CONTACT_ENDPOINT ? "Submit" : "Prepare email"}
         </Button>
       </FieldGroup>

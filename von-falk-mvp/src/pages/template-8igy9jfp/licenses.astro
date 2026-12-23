@@ -77,32 +77,33 @@ const imageSources = [
 ],
   },
 ];
+const link = "text-olive underline underline-offset-[.08em] wrap-anywhere";
 ---
 <BaseLayout title="License" description="Credits and source licenses for images used on the Von Falk website.">
-  <div class="vf-container vf-license-page">
-    <div class="vf-license-content">
-      <h1>License</h1>
-      <p>The photographs on this website come from the image libraries listed below. If you would like to use one of them yourself, check the license of its source first.</p>
+  <div class="vf-container px-0 pt-[clamp(2rem,4vw,4rem)] max-sm:pt-10">
+    <div class="max-w-[760px] leading-[1.4] max-sm:max-w-full">
+      <h1 class="mb-8 text-[clamp(3rem,8vw,7.5rem)] leading-none tracking-[-.065em]">License</h1>
+      <p class="max-w-[72ch]">The photographs on this website come from the image libraries listed below. If you would like to use one of them yourself, check the license of its source first.</p>
       {imageSources.map((source) => (
-        <section class="vf-license-source" aria-label={source.title + " image credits"}>
-          <h2>{source.title}</h2>
-          <p>
-            These photographs were sourced from <a href={source.website} target="_blank" rel="noopener noreferrer">{source.title}</a>.
-            <a href={source.license} target="_blank" rel="noopener noreferrer">{source.title} license</a>.
+        <section aria-label={source.title + " image credits"}>
+          <h2 class="mt-8 mb-[.6rem] text-[1.55rem] font-semibold">{source.title}</h2>
+          <p class="max-w-[72ch]">
+            These photographs were sourced from <a class={link} href={source.website} target="_blank" rel="noopener noreferrer">{source.title}</a>.
+            <a class={link} href={source.license} target="_blank" rel="noopener noreferrer">{source.title} license</a>.
           </p>
-          <Image src={source.composite} alt={source.compositeAlt} class="vf-license-composite" widths={imageWidths(source.composite)} sizes="(min-width: 680px) 680px, 100vw" />
-          <p class="vf-license-credits-intro">Below are the profiles of the original image creators and/or publishers, grouped by the pages where their work was used:</p>
+          <Image src={source.composite} alt={source.compositeAlt} class="mt-6 mb-[1.6rem] w-[min(100%,680px)] max-sm:mt-[2.2rem] max-sm:mb-[1.2rem]" widths={imageWidths(source.composite)} sizes="(min-width: 680px) 680px, 100vw" />
+          <p class="mb-5 max-w-[72ch]">Below are the profiles of the original image creators and/or publishers, grouped by the pages where their work was used:</p>
           {source.groups.map((group) => (
-            <div class="vf-license-credit-group">
+            <div class="mt-[.85rem]">
               <h3>{group.group}:</h3>
-              <ul>
-                {group.links.map((url) => <li><a href={url} target="_blank" rel="noopener noreferrer">{url}</a></li>)}
+              <ul class="mt-[.3rem] mb-[.6rem] list-disc pl-6">
+                {group.links.map((url) => <li><a class={link} href={url} target="_blank" rel="noopener noreferrer">{url}</a></li>)}
               </ul>
             </div>
           ))}
         </section>
       ))}
-      <p class="vf-license-note">Individual image licenses and third-party rights remain subject to the linked sources.</p>
+      <p class="mt-10 max-w-[72ch]">Individual image licenses and third-party rights remain subject to the linked sources.</p>
     </div>
   </div>
 </BaseLayout>

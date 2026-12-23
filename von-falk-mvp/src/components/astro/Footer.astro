@@ -1,21 +1,21 @@
 ---
 import subLogoUrl from "../../assets/65e217e648fae30a8802ff6d_sublogo.svg?url";
 ---
-<footer class="vf-footer">
-  <div class="vf-container vf-footer-inner">
+<footer class="vf-footer mt-[clamp(4rem,8vw,10rem)] border-t border-rule">
+  <div class="vf-container grid grid-cols-2 items-end gap-8 py-[clamp(1.75rem,4vw,4.5rem)] max-sm:gap-4 max-[30rem]:grid-cols-1 max-[30rem]:gap-8">
     <div>
-      <h2 class="vf-footer-title">Contact.</h2>
-      <address>
+      <h2 class="mb-6 text-[clamp(2.25rem,3vw,3.75rem)] leading-none tracking-[-.065em]">Contact.</h2>
+      <address class="text-sm/[1.75] not-italic">
         Kanaalstraat 116.<br />
         1054XM Amsterdam.<br />
-        <a href="mailto:info@vonfalk.nl">info@vonfalk.nl</a>
-        <a href="tel:+31640125678">+31 6 40125678</a>
+        <a class="focus-mark block w-fit hover:underline" href="mailto:info@vonfalk.nl">info@vonfalk.nl</a>
+        <a class="focus-mark block w-fit hover:underline" href="tel:+31640125678">+31 6 40125678</a>
       </address>
     </div>
-    <div class="vf-footer-right">
-      <img class="vf-footer-mark" src={subLogoUrl} alt="Von Falk monogram" width="260" height="260" loading="lazy" />
-      <div class="vf-footer-legal">
-        <a href="/template-8igy9jfp/licenses">Image licenses</a>
+    <div class="flex flex-col items-end gap-8 max-[30rem]:items-start">
+      <img class="w-[clamp(5rem,8vw,9rem)]" src={subLogoUrl} alt="Von Falk monogram" width="260" height="260" loading="lazy" />
+      <div class="flex gap-[1.3rem] text-xs/[1.4] text-[#555] max-sm:flex-wrap max-sm:justify-end max-[30rem]:justify-start">
+        <a class="focus-mark hover:underline" href="/template-8igy9jfp/licenses">Image licenses</a>
         <span>© Von Falk</span>
       </div>
     </div>
