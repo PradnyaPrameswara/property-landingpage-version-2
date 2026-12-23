@@ -22,10 +22,10 @@ export default defineConfig([
         message: "Use event handlers, derived state or Astro rendering instead of effects.",
       }],
       "no-restricted-imports": ["error", {
-        paths: [{ name: "cmdk", message: "Use Base UI combobox instead." }],
+        paths: [{ name: "cmdk", message: "Use @ui-sdk/react/command instead." }],
         patterns: [
-          { group: ["@radix-ui/*"], message: "Base UI only." },
-          { group: ["cmdk", "cmdk/*"], message: "Use Base UI combobox instead." },
+          { group: ["@radix-ui/*", "@base-ui/*"], message: "UI SDK (@ui-sdk/react) only." },
+          { group: ["cmdk", "cmdk/*"], message: "Use @ui-sdk/react/command instead." },
           { group: ["jquery", "jquery/*"], message: "No jQuery in Astro." },
         ],
       }],

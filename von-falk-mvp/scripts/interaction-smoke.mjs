@@ -152,7 +152,7 @@ try {
   })()`);
   assert.equal(await evaluate('document.querySelector("form[aria-label=\\"Project enquiry\\"]").checkValidity()'), true);
   assert.equal(await evaluate('document.querySelector(".vf-submit")?.textContent?.trim()'), "Prepare email");
-  assert.equal(await evaluate('!!document.querySelector("#contact-email-note")'), true);
+  assert.equal(await evaluate('!!document.querySelector("#contact-note")'), true);
   console.log("PASS contact: fields, validity, explicit email-draft fallback");
 
   await evaluate("window.scrollTo(0, document.body.scrollHeight)");
@@ -170,6 +170,8 @@ try {
   await eventually('!!document.querySelector(".vf-lightbox-popup img.vf-lightbox-image")', Boolean, "gallery opens");
   assert.ok(await evaluate('document.querySelector(".vf-lightbox-popup")?.contains(document.activeElement)'),
     "Lightbox should contain keyboard focus");
+  await eventually('(()=>{const r=document.querySelector(".vf-lightbox-popup").getBoundingClientRect();return Math.abs(r.left+r.width/2-document.documentElement.clientWidth/2)<16&&Math.abs(r.top+r.height/2-innerHeight/2)<2})()',
+    Boolean, "lightbox is centred in the viewport");
   const firstPhoto = await evaluate('document.querySelector(".vf-lightbox-image")?.getAttribute("src")');
   await evaluate('document.querySelector("[aria-label=\\"Next photo\\"]")?.click()');
   await eventually('document.querySelector(".vf-lightbox-image")?.getAttribute("src")',

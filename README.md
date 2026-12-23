@@ -1,6 +1,6 @@
 # Von Falk — Astro rewrite
 
-The maintained website application lives in [`von-falk-mvp/`](./von-falk-mvp), built with Astro, Tailwind CSS v4, React, TypeScript and shadcn Base UI. The active website does not need Webflow JavaScript, jQuery, Radix or React `useEffect`.
+The maintained website application lives in [`von-falk-mvp/`](./von-falk-mvp), built with Astro, Tailwind CSS v4, React, TypeScript and shadcn on UI SDK. The active website does not need Webflow JavaScript, jQuery, Radix or React `useEffect`.
 
 ```sh
 cd von-falk-mvp
