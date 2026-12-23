@@ -26,6 +26,6 @@ To enable server-side delivery, set `PUBLIC_CONTACT_ENDPOINT` to a deployed, sam
 
 ## Review checklist
 
-Before merging the visual migration, compare the frozen Webflow HTML reference with all 14 Astro routes at 320, 390, 768, 1024 and 1440 pixels. Check navigation by keyboard, all gallery images and the contact flow. The repository's `public/_headers` must be supported by the target host or translated into that host's equivalent headers configuration.
+Before merging the visual migration, compare the frozen Webflow HTML reference with all 14 Astro routes at 320, 390, 768, 1024 and 1440 pixels. Check navigation by keyboard, all gallery images and the contact flow. The repository's `public/_headers` must be supported by the target host or translated into that host's equivalent headers configuration. The Content Security Policy for scripts and styles is generated at build time by `security.csp` in `astro.config.mjs`; `_headers` only adds `frame-ancestors`, which a `<meta>` policy cannot express.
 
 Run the project's commands before claiming production readiness. Source checks alone do not establish visual parity.

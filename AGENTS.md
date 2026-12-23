@@ -10,7 +10,7 @@ Full contract: `docs/prd-von-falk-deployment.md` (combines `docs/von-falk-replic
 
 ### Tech stack (outlined, in `von-falk-mvp/`)
 
-Astro 7 static + TS strict + React 19 islands (`client:visible`, `useState` only) + Shadcn Base-UI Nova (61 components, 0 Radix) + Tailwind v4 + lucide. Constraints: no `useEffect`, no legacy, no Radix. Commands (in `von-falk-mvp/`): `npm run dev|build|preview|lint|typecheck|format`.
+Astro 7 static + TS strict + React 19 islands (`client:visible`, `useState` only; contact form, map, gallery) + shadcn Base-UI Nova (0 Radix; only components in use are committed, add more with `npx shadcn add <name>`) + Tailwind v4 + lucide. Navigation is a native `<dialog>` with no React. Local images go through `astro:assets`. CSP script/style hashes come from `security.csp` in `astro.config.mjs`; never put `script-src`, `style-src` or `default-src` in `public/_headers`, and do not use inline `style` attributes. Constraints: no `useEffect`, no legacy, no Radix. Commands (in `von-falk-mvp/`): `npm run dev|build|preview|lint|typecheck|format`.
 
 ### Duplication migration workflow (phases → structure)
 
