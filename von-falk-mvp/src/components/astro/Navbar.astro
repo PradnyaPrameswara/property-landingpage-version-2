@@ -1,6 +1,6 @@
 ---
+import { Menu, X } from "lucide-react";
 import mainLogoUrl from "../../assets/65e217e6568115217fe51b9e_main-logo.svg?url";
-import MobileMenu from "../react/MobileMenu.tsx";
 
 const links = [
   { href: "/", label: "Home." },
@@ -11,7 +11,8 @@ const links = [
   { href: "/blog", label: "Blog." },
   { href: "/contact", label: "Contact." },
 ];
-const pathname = Astro.url.pathname;
+// Static builds emit directory URLs ("/about-us/"), links omit the slash.
+const pathname = Astro.url.pathname.replace(/\/$/, "") || "/";
 ---
 <header class="vf-header">
   <div class="vf-container vf-header-inner">
@@ -20,7 +21,54 @@ const pathname = Astro.url.pathname;
       <img src={mainLogoUrl} alt="Von Falk." width="260" height="76" />
     </a>
     <div class="vf-header-actions">
-      <MobileMenu links={links} currentPath={pathname} client:load />
+      <button type="button" class="vf-menu-button" aria-label="Open navigation" aria-haspopup="dialog" aria-controls="vf-nav" data-menu-open>
+        <Menu aria-hidden="true" />
+      </button>
     </div>
   </div>
 </header>
+
+<!-- Native modal: focus containment, inert background, Escape and focus return come from the browser. -->
+<dialog class="vf-menu-panel" id="vf-nav" aria-label="Main navigation">
+  <div class="vf-menu-bar vf-container vf-header-inner">
+    <span aria-hidden="true"></span>
+    <a class="vf-header-logo" href="/" aria-label="Von Falk home">
+      <img src={mainLogoUrl} alt="Von Falk." width="260" height="76" />
+    </a>
+    <div class="vf-header-actions">
+      <button type="button" class="vf-menu-button" aria-label="Close navigation">
+        <X aria-hidden="true" />
+      </button>
+    </div>
+  </div>
+  <div class="vf-menu-scroll">
+    <nav aria-label="Main navigation">
+      <ul>
+        {links.map(({ href, label }, index) => (
+          <li>
+            <span class="vf-menu-link-mark" aria-hidden="true"></span>
+            <a href={href} aria-current={pathname === href ? "page" : undefined} autofocus={index === 0}>{label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</dialog>
+
+<script>
+  const menu = document.querySelector<HTMLDialogElement>("#vf-nav");
+
+  const openButton = document.querySelector<HTMLButtonElement>("[data-menu-open]");
+
+  openButton?.addEventListener("click", () => {
+    // Safari does not focus clicked buttons, and the dialog returns focus to whatever had it.
+    openButton.focus();
+    menu?.showModal();
+  });
+
+  menu?.addEventListener("click", ({ target }) => {
+    if (!(target instanceof Element)) return;
+    // Close on the close button, on any link, and on the empty panel area.
+    if (target.closest("a, button") || !target.closest("li")) menu.close();
+  });
+</script>

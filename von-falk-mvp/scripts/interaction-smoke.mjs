@@ -77,56 +77,63 @@ try {
     await command("Emulation.setDeviceMetricsOverride",
       { width, height: 1000, deviceScaleFactor: 1, mobile: false });
   }
+  async function press(key, modifiers = 0) {
+    const windowsVirtualKeyCode = { Tab: 9, Escape: 27 }[key];
+    for (const type of ["keyDown", "keyUp"])
+      await command("Input.dispatchKeyEvent", { type, key, code: key, modifiers, windowsVirtualKeyCode });
+  }
   await command("Page.enable");
   await command("Runtime.enable");
+  const menuOpen = 'document.querySelector("#vf-nav").open';
   await viewport(390);
   await visit("/");
-  const menuReady = 'document.querySelector(".vf-menu-button")?.closest("astro-island")?.hasAttribute("ssr") === false';
-  await eventually(menuReady, Boolean, "React menu hydration");
-  await evaluate('document.querySelector(".vf-menu-button").click()');
-  await eventually('document.querySelector(".vf-menu-button")?.getAttribute("aria-expanded")',
-    (x) => x === "true", "menu open");
+  await evaluate('document.querySelector("[data-menu-open]").click()');
+  await eventually(menuOpen, Boolean, "menu open");
   assert.equal(await evaluate('!!document.querySelector("#vf-nav a[href=\\"/contact\\"]")'), true);
-  assert.equal(await evaluate('document.documentElement.style.overflow'), "hidden", "Menu should lock background scroll");
-  const inertOnOpen = await evaluate('({main:document.querySelector(".vf-main").inert,footer:document.querySelector(".vf-footer").inert,logo:document.querySelector(".vf-header-logo").inert})');
-  assert.deepEqual(inertOnOpen,{main:true,footer:true,logo:true},"Open navigation must keep page landmarks inert");
-  await evaluate('document.querySelector(".vf-menu-button").focus()');
-  await evaluate('document.querySelector(".vf-menu-button").dispatchEvent(new KeyboardEvent("keydown",{key:"Tab",shiftKey:true,bubbles:true,cancelable:true}))');
-  assert.equal(await evaluate('document.activeElement?.matches("#vf-nav li:last-child a")'),true,
-    "Shift+Tab from menu trigger should wrap focus to the last link");
-  assert.equal(await evaluate('document.querySelector("#vf-nav")?.getAttribute("aria-modal")'), "true");
-  await eventually('document.activeElement?.matches("#vf-nav a")', Boolean, "Focus moved into navigation");
-  const mobileMenu = await evaluate('(() => { const box=document.querySelector("#vf-nav").getBoundingClientRect(); return { width:box.width, height:box.height, fontSize:parseFloat(getComputedStyle(document.querySelector("#vf-nav a")).fontSize) }; })()');
+  assert.equal(await evaluate('document.querySelector("#vf-nav").matches(":modal")'), true, "Navigation must be a true modal");
+  assert.equal(await evaluate('document.activeElement?.matches("#vf-nav nav a")'), true, "Focus should move into navigation");
+  assert.equal(await evaluate('getComputedStyle(document.documentElement).overflowY'), "hidden", "Menu should lock background scroll");
+  const focusableBehind = await evaluate(`[".vf-main a", ".vf-footer a", ".vf-header .vf-header-logo", "[data-menu-open]"].filter((selector) => {
+    const element = document.querySelector(selector);
+    element.focus();
+    return document.activeElement === element;
+  })`);
+  assert.deepEqual(focusableBehind, [], "Open navigation must keep the page behind it inert");
+  for (const modifiers of [0, 8]) {
+    for (let step = 0; step < 12; step++) {
+      await press("Tab", modifiers);
+      assert.equal(await evaluate('document.activeElement === document.body || document.querySelector("#vf-nav").contains(document.activeElement)'), true,
+        "Tab and Shift+Tab must not reach the page behind the navigation");
+    }
+  }
+  const mobileMenu = await evaluate('(() => { const box=document.querySelector("#vf-nav").getBoundingClientRect(); return { width:box.width, height:box.height, fontSize:parseFloat(getComputedStyle(document.querySelector("#vf-nav nav a")).fontSize) }; })()');
   assert.ok(mobileMenu.width >= 388 && mobileMenu.height >= 898,
     "Mobile navigation should cover the 390x1000 browser viewport: " + JSON.stringify(mobileMenu));
   assert.ok(mobileMenu.fontSize >= 62, "Expected original 4rem mobile navigation labels");
   await mkdir("interaction-snapshots", { recursive: true });
   const mobileShot = await command("Page.captureScreenshot", { format: "png", captureBeyondViewport: false });
   await writeFile("interaction-snapshots/menu-mobile-390.png", Buffer.from(mobileShot.data, "base64"));
-  await evaluate('document.querySelector(".vf-menu-button").dispatchEvent(new KeyboardEvent("keydown",{key:"Escape",bubbles:true}))');
-  await eventually('document.querySelector(".vf-menu-button")?.getAttribute("aria-expanded")',
-    (x) => x === "false", "Escape closes menu");
-  assert.equal(await evaluate('document.documentElement.style.overflow'), "", "Escape should release scroll lock");
-  const inertAfterClose = await evaluate('({main:document.querySelector(".vf-main").inert,footer:document.querySelector(".vf-footer").inert,logo:document.querySelector(".vf-header-logo").inert})');
-  assert.deepEqual(inertAfterClose,{main:false,footer:false,logo:false},"Closing navigation must restore background accessibility");
-  assert.equal(await evaluate('document.activeElement?.matches(".vf-menu-button")'), true, "Escape should restore trigger focus");
+  await press("Escape");
+  await eventually(menuOpen, (x) => x === false, "Escape closes menu");
+  assert.notEqual(await evaluate('getComputedStyle(document.documentElement).overflowY'), "hidden", "Escape should release scroll lock");
+  assert.equal(await evaluate('document.activeElement?.matches("[data-menu-open]")'), true, "Escape should restore trigger focus");
+  assert.equal(await evaluate('(() => { const link=document.querySelector(".vf-main a"); link.focus(); return document.activeElement === link; })()'), true,
+    "Closing navigation must restore background accessibility");
   console.log("PASS navigation: open, links, Escape");
   await viewport(1440);
   await visit("/");
-  await eventually('document.querySelector(".vf-menu-button")?.closest("astro-island")?.hasAttribute("ssr") === false',
-    Boolean, "desktop navigation hydration");
-  await evaluate('document.querySelector(".vf-menu-button").click()');
-  await eventually('document.querySelector(".vf-menu-button")?.getAttribute("aria-expanded")',
-    (x) => x === "true", "desktop navigation open");
-  const desktopMenu = await evaluate('(() => { const box=document.querySelector("#vf-nav").getBoundingClientRect(); return { width:box.width, height:box.height, fontSize:parseFloat(getComputedStyle(document.querySelector("#vf-nav a")).fontSize) }; })()');
+  await evaluate('document.querySelector("[data-menu-open]").click()');
+  await eventually(menuOpen, Boolean, "desktop navigation open");
+  const desktopMenu = await evaluate('(() => { const box=document.querySelector("#vf-nav").getBoundingClientRect(); return { width:box.width, height:box.height, fontSize:parseFloat(getComputedStyle(document.querySelector("#vf-nav nav a")).fontSize) }; })()');
   assert.ok(desktopMenu.width >= 1438 && desktopMenu.height >= 998,
     "Desktop navigation should cover the full browser viewport: " + JSON.stringify(desktopMenu));
   assert.ok(desktopMenu.fontSize >= 102, "Expected original 6.5rem desktop navigation labels");
   const desktopShot = await command("Page.captureScreenshot", { format: "png", captureBeyondViewport: false });
   await writeFile("interaction-snapshots/menu-desktop-1440.png", Buffer.from(desktopShot.data, "base64"));
-  await evaluate('document.querySelector(".vf-menu-button").click()');
-  await eventually('document.querySelector(".vf-menu-button")?.getAttribute("aria-expanded")',
-    (x) => x === "false", "desktop navigation closed");
+  await evaluate('document.querySelector("#vf-nav .vf-menu-button").click()');
+  await eventually(menuOpen, (x) => x === false, "desktop navigation closed");
+  await visit("/about-us/");
+  assert.equal(await evaluate('document.querySelector("#vf-nav [aria-current=page]")?.getAttribute("href")'), "/about-us", "Navigation marks the current page");
   await viewport(390);
   console.log("PASS navigation layout: full-screen panel and source font sizes at 390/1440px");
 
@@ -290,5 +297,5 @@ try {
   socket?.close();
   chrome.kill("SIGTERM");
   await delay(100);
-  await rm(profile, { recursive: true, force: true });
+  await rm(profile, { recursive: true, force: true, maxRetries: 6, retryDelay: 300 });
 }
