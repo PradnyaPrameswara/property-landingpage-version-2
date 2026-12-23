@@ -133,4 +133,6 @@ Everything is styled with Tailwind utilities. `src/styles/global.css` is the onl
 - **A few utilities** for things that need more than one property: `arrow-link`, `text-link`, `reveal`, `numbered-row` and `focus-mark`.
 - **The tokens that shadcn components expect.**
 
+The font files hold European Latin, punctuation and arrows only. Text in another script falls back to Georgia, so replace the files with a wider subset of Noto Serif before adding such text.
+
 Shared patterns are components, not CSS classes: `PageTitle`, `EditorialRow`, `ProjectGrid`, `Prose` and `TextSection`.
