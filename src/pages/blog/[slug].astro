@@ -1,24 +1,36 @@
 ---
+import { render, type CollectionEntry } from "astro:content";
+import Prose from "@/components/Prose.astro";
 import DetailLayout from "@/layouts/DetailLayout.astro";
-import Story from "@/components/astro/Story.astro";
-import { posts, type BlogPost } from "@/data/blog";
+import { getOrdered } from "@/lib/content";
+import { url } from "@/lib/url";
 
-export function getStaticPaths() {
-  return posts.map((post) => ({ params: { slug: post.slug }, props: { post } }));
+export async function getStaticPaths() {
+  const articles = await getOrdered("articles");
+  return articles.map((article) => ({ params: { slug: article.id }, props: { article } }));
 }
 interface Props {
-  post: BlogPost;
+  article: CollectionEntry<"articles">;
 }
-const { post } = Astro.props;
+const { article } = Astro.props;
+const { title, description, cover, photos, link } = article.data;
+const { Content } = await render(article);
 ---
 
 <DetailLayout
-  title={post.title}
-  description={post.description}
+  title={title}
+  description={description}
   type="article"
-  cover={{ src: post.cover, alt: post.coverAlt }}
-  images={post.images}
+  cover={cover}
+  photos={photos}
   back={{ href: "/blog", label: "Back to blog" }}
 >
-  <Story intro={post.paragraphs} sections={post.sections} />
+  <Prose>
+    <Content />
+    {link && (
+      <a class="vf-link mt-2" href={url(link.href)}>
+        {link.label}
+      </a>
+    )}
+  </Prose>
 </DetailLayout>

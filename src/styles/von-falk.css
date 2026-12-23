@@ -3,7 +3,7 @@
 html {
   scroll-behavior: smooth;
 }
-html:has(#vf-nav[open]) {
+html:has(#site-menu[open]) {
   overflow: hidden;
 }
 body {

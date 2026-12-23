@@ -73,14 +73,14 @@
   font-weight: 400;
   font-style: normal;
   font-display: swap;
-  src: url("../assets/noto-serif-400.woff2") format("woff2");
+  src: url("../assets/fonts/noto-serif-400.woff2") format("woff2");
 }
 @font-face {
   font-family: "Noto Serif";
   font-weight: 600;
   font-style: normal;
   font-display: swap;
-  src: url("../assets/noto-serif-600.woff2") format("woff2");
+  src: url("../assets/fonts/noto-serif-600.woff2") format("woff2");
 }
 
 @theme {

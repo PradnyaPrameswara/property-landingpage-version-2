@@ -8,7 +8,7 @@ interface Props {
   lead?: string;
   noindex?: boolean;
 }
-const { title, description, lead, noindex } = Astro.props;
+const { title, description, lead, noindex = false } = Astro.props;
 ---
 
 <BaseLayout title={title} description={description} noindex={noindex}>

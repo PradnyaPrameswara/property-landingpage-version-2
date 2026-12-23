@@ -1,0 +1,32 @@
+---
+import type { CollectionEntry } from "astro:content";
+import Photo from "@/components/Photo.astro";
+import { url } from "@/lib/url";
+
+interface Props {
+  project: CollectionEntry<"projects">;
+  /** Set when the card is above the fold. */
+  priority?: boolean;
+}
+const { project, priority = false } = Astro.props;
+const { title, city, cover } = project.data;
+---
+
+<a
+  class="vf-project-card"
+  href={url(`/project/${project.id}`)}
+  aria-label={"View " + title + " project"}
+>
+  <div class="vf-project-card-media">
+    <Photo
+      src={cover.src}
+      alt={cover.alt}
+      sizes="(min-width: 901px) 33vw, (min-width: 768px) 50vw, 100vw"
+      priority={priority}
+    />
+  </div>
+  <div class="vf-project-card-caption">
+    <span>{title}.</span>
+    <span>{city}.</span>
+  </div>
+</a>

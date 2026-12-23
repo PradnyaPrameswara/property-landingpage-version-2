@@ -1,7 +1,9 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import ProjectCard from "@/components/astro/ProjectCard.astro";
-import { projects } from "@/data/projects";
+import ProjectCard from "@/components/ProjectCard.astro";
+import { getOrdered } from "@/lib/content";
+
+const projects = await getOrdered("projects");
 ---
 
 <BaseLayout title="Projects" description="Selected interiors and projects from Von Falk.">

@@ -25,17 +25,27 @@ npm run dev
 ## Structure
 
 ```
-public/        files served as they are
-scripts/       checks for the built site
+public/          files served as they are
+scripts/         checks for the built site
 src/
-  assets/      images and fonts, processed by Astro
-  components/  astro/ for static parts, react/ for islands, ui/ for shadcn components
-  data/        projects, services, articles, questions, team and studio details
-  layouts/     page shells
-  lib/         helpers
-  pages/       one file per route
-  styles/      theme tokens and remaining custom CSS
+  assets/        images by subject, brand files and fonts, processed by Astro
+  components/    static Astro parts
+    site/        header and footer
+    ui/          shadcn components, written by its CLI
+  content/       projects, services, articles, team and questions
+  islands/       React components that run in the browser
+  layouts/       page shells
+  lib/           helpers, typed routes and studio details
+  pages/         one file per route
+  styles/        theme tokens and remaining custom CSS
+  content.config.ts   the content schemas
 ```
+
+## Content
+
+Projects, services and articles are Markdown files in `src/content/`. The file name is the address: `content/projects/nieuwendijk.md` becomes `/project/nieuwendijk/`. The team and the questions are JSON lists, shown in the order they are written. The build checks every file against `src/content.config.ts` and stops on a missing alt text, an unknown field or a description over 160 characters.
+
+To add an entry, copy an existing file, put its photos in `src/assets/` and set `order`.
 
 ## Links and routes
 

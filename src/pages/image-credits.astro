@@ -1,10 +1,9 @@
 ---
-import { Image } from "astro:assets";
+import Photo from "@/components/Photo.astro";
 import TextLayout from "@/layouts/TextLayout.astro";
-import TextSection from "@/components/astro/TextSection.astro";
-import { imageWidths } from "@/lib/images";
-import pexelsComposite from "../assets/license/pexels-composite.webp";
-import unsplashComposite from "../assets/license/unsplash-composite.webp";
+import TextSection from "@/components/TextSection.astro";
+import pexelsComposite from "@/assets/credits/pexels.webp";
+import unsplashComposite from "@/assets/credits/unsplash.webp";
 import { url } from "@/lib/url";
 
 // Account names are plain text: the credits stay on this site and link nowhere.
@@ -54,11 +53,10 @@ const libraries = [
         These photographs were published on {name} and are used under the {name} license. The names
         below are the photographers' accounts there.
       </p>
-      <Image
+      <Photo
         src={composite}
         alt={compositeAlt}
         class="my-2 w-full"
-        widths={imageWidths(composite)}
         sizes="(min-width: 768px) 620px, 100vw"
       />
       <dl class="grid grid-cols-[9rem_1fr] gap-x-6 gap-y-3 max-sm:grid-cols-1 max-sm:gap-y-1">

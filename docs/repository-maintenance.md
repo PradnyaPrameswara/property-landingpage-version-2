@@ -33,7 +33,7 @@ Also turn on Settings > General > "Automatically delete head branches". Merged b
 
 ## Known advisories
 
-`npm audit` reports 5 findings, 3 moderate and 2 high. All come from one chain: `astro` > `svgo` > `css-select` > `css-what` and `domutils`.
+`npm audit` reports 6 findings, 4 moderate and 2 high. All come from one chain: `astro` (and `@astrojs/react`, which needs it) > `svgo` > `css-select` > `css-what` and `domutils`.
 
 - **Exposure:** `svgo` runs only during the build and is not shipped to visitors. This project does not turn on Astro's SVG optimization, and its SVG files are committed to the repository.
 - **Why it is not fixed:** `npm audit fix --force` would downgrade Astro to version 5. The latest `svgo` (4.1.0) still requires the affected `css-select` 6, and forcing version 7 through `overrides` is outside the range it supports.
@@ -61,10 +61,10 @@ These need the owner. Do not fill them in with invented values.
 
 | Question                                                                              | Where it is used                              |
 | ------------------------------------------------------------------------------------- | --------------------------------------------- |
-| Are the address, phone number and email correct? They come from the original template | `src/data/studio.ts`                          |
+| Are the address, phone number and email correct? They come from the original template | `src/lib/studio.ts`                           |
 | Privacy page: legal check, company name, how long messages are kept                   | `src/pages/privacy.astro`                     |
 | Are visits by appointment, and are single rooms and services possible?                | Visit and Questions pages                     |
-| Is Google Maps acceptable? It loads only on request                                   | `MapFacade.tsx`                               |
+| Is Google Maps acceptable? It loads only on request                                   | `StudioMap.tsx`                               |
 | Contact endpoint                                                                      | Repository variable `PUBLIC_CONTACT_ENDPOINT` |
 | Custom domain                                                                         | Settings > Pages                              |
 

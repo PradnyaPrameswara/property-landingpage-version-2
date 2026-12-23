@@ -1,0 +1,113 @@
+---
+import { Menu, X } from "lucide-react";
+import mainLogoUrl from "@/assets/brand/logo.svg?url&no-inline";
+import { url, type SitePath } from "@/lib/url";
+
+const links: { href: SitePath; label: string; section?: `/project/` }[] = [
+  { href: "/", label: "Home." },
+  { href: "/about-us", label: "About Us." },
+  { href: "/projects", label: "Projects.", section: "/project/" },
+  { href: "/services", label: "Services." },
+  { href: "/team", label: "Team." },
+  { href: "/blog", label: "Blog." },
+  { href: "/contact", label: "Contact." },
+];
+const pathname = Astro.url.pathname;
+/** "page" marks the page itself, "true" marks the section that a detail page belongs to. */
+function current(href: SitePath, section: SitePath = href) {
+  if (pathname === url(href)) return "page";
+  return href !== "/" && pathname.startsWith(url(section)) ? "true" : undefined;
+}
+
+// The menu repeats this bar inside the dialog, so the logo and button stay in place.
+const bar =
+  "vf-container grid min-h-[100px] grid-cols-[1fr_auto_1fr] items-center max-md:min-h-15 max-md:grid-cols-[1fr_auto]";
+const logo = "focus-mark block w-60 max-md:w-[7.6rem] max-md:justify-self-start";
+const button =
+  "focus-mark inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center p-[.45rem] max-sm:pr-0";
+const icon = "size-8 stroke-olive stroke-[1.55] max-sm:size-[1.7rem]";
+---
+
+<header class="sticky top-0 z-90 bg-white">
+  <div class={bar}>
+    <span class="max-md:hidden" aria-hidden="true"></span>
+    <a class={logo} href={url("/")} aria-label="Von Falk home">
+      <img class="w-full" src={mainLogoUrl} alt="Von Falk." width="260" height="76" />
+    </a>
+    <div class="flex items-center justify-end">
+      <button
+        type="button"
+        class={button}
+        aria-label="Open navigation"
+        aria-haspopup="dialog"
+        aria-controls="site-menu"
+        data-menu-open
+      >
+        <Menu className={icon} aria-hidden="true" />
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Native modal: focus containment, inert background, Escape and focus return come from the browser. -->
+<dialog
+  class="fixed inset-0 h-dvh max-h-none w-screen max-w-none overflow-hidden bg-white p-0 text-inherit focus-visible:outline-none"
+  id="site-menu"
+  aria-label="Main navigation"
+>
+  <div class:list={[bar, "pointer-events-none absolute inset-x-0 top-0 z-1"]}>
+    <span class="max-md:hidden" aria-hidden="true"></span>
+    <a class:list={[logo, "pointer-events-auto"]} href={url("/")} aria-label="Von Falk home">
+      <img class="w-full" src={mainLogoUrl} alt="Von Falk." width="260" height="76" />
+    </a>
+    <div class="flex items-center justify-end">
+      <button
+        type="button"
+        class:list={[button, "pointer-events-auto"]}
+        aria-label="Close navigation"
+      >
+        <X className={icon} aria-hidden="true" />
+      </button>
+    </div>
+  </div>
+  <div class="flex h-full flex-col items-center overflow-auto overscroll-contain px-3 pt-[4.875rem] pb-32 max-md:pt-20">
+    <nav class="w-max max-w-full" aria-label="Main navigation">
+      <ul class="flex flex-col items-center">
+        {links.map(({ href, label, section }, index) => (
+          <li class="group flex min-w-0 items-center justify-center">
+            <span
+              class="-mr-8 h-[1.125rem] w-4 shrink-0 rounded-full bg-olive opacity-0 transition-opacity duration-200 ease-in-out group-focus-within:opacity-100 group-hover:opacity-100 group-has-[[aria-current]]:opacity-100 motion-reduce:transition-none"
+              aria-hidden="true"
+            ></span>
+            <a
+              class="focus-mark mt-[1.35rem] mb-1 -ml-8 block bg-white pb-[1.1rem] pl-8 text-[6.5rem] leading-[.5] tracking-[-.5rem] whitespace-nowrap transition-[margin-left] duration-200 ease-in-out group-focus-within:ml-0 group-hover:ml-0 [&[aria-current]]:ml-0 motion-reduce:transition-none max-md:my-[.55rem] max-md:text-[4rem] max-md:tracking-[-.3rem]"
+              href={url(href)}
+              aria-current={current(href, section)}
+              autofocus={index === 0}
+            >
+              {label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</dialog>
+
+<script>
+  const menu = document.querySelector<HTMLDialogElement>("#site-menu");
+
+  const openButton = document.querySelector<HTMLButtonElement>("[data-menu-open]");
+
+  openButton?.addEventListener("click", () => {
+    // Safari does not focus clicked buttons, and the dialog returns focus to whatever had it.
+    openButton.focus();
+    menu?.showModal();
+  });
+
+  menu?.addEventListener("click", ({ target }) => {
+    if (!(target instanceof Element)) return;
+    // Close on the close button, on any link, and on the empty panel area.
+    if (target.closest("a, button") || !target.closest("li")) menu.close();
+  });
+</script>

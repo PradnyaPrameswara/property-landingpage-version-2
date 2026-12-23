@@ -1,14 +1,15 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import { Image } from "astro:assets";
-import { imageWidths } from "@/lib/images";
-import ProjectCard from "@/components/astro/ProjectCard.astro";
-import ContactSection from "@/components/astro/ContactSection.astro";
-import { projects } from "@/data/projects";
-import { serviceHref, services } from "@/data/services";
-import heroImg from "../assets/65b0f49b1e92fa1b084c96ce_hero-image.webp";
-import serviceImg from "../assets/65bf46eb711565ace2c83bf7_service-overview-mobile-image.webp";
+import Photo from "@/components/Photo.astro";
+import ProjectCard from "@/components/ProjectCard.astro";
+import EnquirySection from "@/components/EnquirySection.astro";
+import { getOrdered } from "@/lib/content";
+import heroImg from "@/assets/studio/living-room.webp";
+import serviceImg from "@/assets/studio/green-sofa.webp";
 import { url } from "@/lib/url";
+
+const projects = await getOrdered("projects");
+const services = await getOrdered("services");
 ---
 
 <BaseLayout
@@ -21,14 +22,12 @@ import { url } from "@/lib/url";
         Serenity in essentials.
       </h1>
       <div class="vf-hero-media">
-        <Image
+        <Photo
           class="vf-image"
           src={heroImg}
           alt="Green modular sofa under a white dome lamp in a bright living room"
-          widths={imageWidths(heroImg)}
           sizes="(min-width: 1344px) 1280px, 100vw"
-          loading="eager"
-          fetchpriority="high"
+          priority
         />
       </div>
       <div class="vf-hero-bottom">
@@ -69,10 +68,10 @@ import { url } from "@/lib/url";
               <li class="vf-service-row">
                 <a
                   class="focus-mark flex w-full items-baseline gap-4 hover:underline hover:decoration-olive hover:underline-offset-[.2em]"
-                  href={serviceHref(service)}
+                  href={url(`/services/${service.id}`)}
                 >
                   <small>{String(index + 1).padStart(2, "0")}</small>
-                  {service.name}.
+                  {service.data.title}.
                 </a>
               </li>
             ))}
@@ -82,17 +81,16 @@ import { url } from "@/lib/url";
           </a>
         </div>
         <div class="vf-service-photo-block">
-          <Image
+          <Photo
             class="vf-services-photo"
             src={serviceImg}
             alt="Green modular sofa in front of full-length white curtains"
-            widths={imageWidths(serviceImg)}
             sizes="(min-width: 901px) 50vw, 100vw"
           />
         </div>
       </div>
     </section>
 
-    <ContactSection />
+    <EnquirySection />
   </div>
 </BaseLayout>

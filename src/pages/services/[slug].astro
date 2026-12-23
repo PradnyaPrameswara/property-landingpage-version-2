@@ -1,41 +1,49 @@
 ---
+import { render, type CollectionEntry } from "astro:content";
+import ProjectCard from "@/components/ProjectCard.astro";
+import Prose from "@/components/Prose.astro";
 import DetailLayout from "@/layouts/DetailLayout.astro";
-import ProjectCard from "@/components/astro/ProjectCard.astro";
-import Story from "@/components/astro/Story.astro";
-import { projects } from "@/data/projects";
-import { serviceHref, services, type Service } from "@/data/services";
+import { getOrdered } from "@/lib/content";
 import { url } from "@/lib/url";
 
-export function getStaticPaths() {
+export async function getStaticPaths() {
+  const services = await getOrdered("services");
   return services.map((service, index) => ({
-    params: { slug: service.slug },
+    params: { slug: service.id },
     props: { service, next: services[(index + 1) % services.length] ?? service },
   }));
 }
 interface Props {
-  service: Service;
-  next: Service;
+  service: CollectionEntry<"services">;
+  next: CollectionEntry<"services">;
 }
 const { service, next } = Astro.props;
-const examples = projects.filter((project) => project.services.includes(service.name));
+const { title, description, intro, photo, question } = service.data;
+const { Content } = await render(service);
+const examples = (await getOrdered("projects")).filter((project) =>
+  project.data.services.some(({ id }) => id === service.id),
+);
 ---
 
 <DetailLayout
-  title={service.name}
-  description={service.summary}
-  cover={{ src: service.image, alt: service.imageAlt }}
+  title={title}
+  description={description}
+  cover={photo}
   back={{ href: "/services", label: "All services" }}
 >
-  <Story intro={[service.description]} sections={service.story} />
+  <Prose>
+    <p>{intro}</p>
+    <Content />
+  </Prose>
   <p class="mt-6 flex flex-wrap gap-x-6 gap-y-3">
     <a class="vf-link" href={url("/contact")}>
       Discuss your project
     </a>
-    <a class="vf-link" href={url(`/faq#${service.question}`)}>
+    <a class="vf-link" href={url(`/faq#${question.id}`)}>
       Related question
     </a>
-    <a class="vf-link" href={serviceHref(next)}>
-      Next: {next.name}
+    <a class="vf-link" href={url(`/services/${next.id}`)}>
+      Next: {next.data.title}
     </a>
   </p>
   {examples.length > 0 && (
