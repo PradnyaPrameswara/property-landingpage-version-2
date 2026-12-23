@@ -3,7 +3,143 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
-@import "./von-falk.css" layer(components);
+/* ---- Von Falk ---- */
+
+@font-face {
+  font-family: "Noto Serif";
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("../assets/fonts/noto-serif-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Noto Serif";
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  src: url("../assets/fonts/noto-serif-600.woff2") format("woff2");
+}
+
+@theme {
+  --font-serif: "Noto Serif", Georgia, serif;
+
+  --color-ink: #151515;
+  --color-olive: #899563;
+  --color-rule: #d7d7d2;
+  --color-focus: #2d62ff;
+
+  /* Tailwind's sm (640px) and md (768px), plus the widths where this design changes. */
+  --breakpoint-xs: 30rem;
+  --breakpoint-tablet: 56.25rem;
+  --breakpoint-lg: 62rem;
+  --breakpoint-wide: 75rem;
+
+  --container-page: 120rem;
+  --spacing-gutter: clamp(0.75rem, 2vw, 2rem);
+  /* Side space of the text pages, which sit a little further in. */
+  --spacing-gutter-text: clamp(1.8rem, 2vw, 2rem);
+  --radius-photo: 7px;
+
+  /* Display sizes. The -sm sizes are for screens below sm. */
+  --text-page: clamp(4rem, 7.5vw, 6.75rem);
+  --text-page--line-height: 0.97;
+  --text-page--letter-spacing: -0.075em;
+  --text-page-sm: clamp(2.55rem, 11.5vw, 3rem);
+  --text-page-sm--line-height: 1;
+  --text-section: clamp(3.5rem, 7vw, 8.5rem);
+  --text-section--line-height: 0.95;
+  --text-section--letter-spacing: -0.075em;
+  --text-section-sm: clamp(2.75rem, 13vw, 5rem);
+  --text-subtitle: clamp(1.4rem, 2vw, 1.9rem);
+  --text-subtitle--line-height: 1.16;
+  --text-subtitle--letter-spacing: -0.012em;
+
+  --animate-reveal: reveal ease-out both;
+  @keyframes reveal {
+    from {
+      opacity: 0.7;
+      transform: translateY(1rem);
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+    @media (prefers-reduced-motion: reduce) {
+      scroll-behavior: auto;
+    }
+    /* The menu covers the page, so the page behind it must not scroll. */
+    &:has(#site-menu[open]) {
+      overflow: hidden;
+    }
+  }
+  body {
+    @apply bg-white font-serif text-base/[1.4] text-ink;
+  }
+  ::selection {
+    @apply bg-[#74804f] text-white;
+  }
+  a,
+  button,
+  summary {
+    @apply focus-mark;
+  }
+}
+
+/* Buttons from shadcn remove the outline, so they need this class as well. */
+@utility focus-mark {
+  &:focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 4px;
+    border-radius: 3px;
+  }
+}
+
+/* A link that stands on its own, with the arrow of the brand. */
+@utility arrow-link {
+  @apply inline-flex items-center gap-[.65rem] border-b border-transparent pb-[.15rem] text-[.8125rem] after:text-olive after:content-["↗"] hover:border-olive;
+}
+
+/* Links inside running text. */
+@utility text-link {
+  text-decoration: underline;
+  text-decoration-color: var(--color-olive);
+  text-underline-offset: 0.2em;
+  &:hover {
+    text-decoration-thickness: 2px;
+  }
+}
+
+/* Fades a section in as it scrolls into view. Browsers without scroll timelines show it at once. */
+@utility reveal {
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: var(--animate-reveal);
+      animation-timeline: view();
+      animation-range: entry 0% cover 24%;
+    }
+  }
+}
+
+/* Numbers form rows "01." and up. Needs counter-reset on the form. */
+@utility numbered-row {
+  counter-increment: form-row;
+  &::before {
+    /* Set through the variable, because every before:* utility resets content to it. */
+    --tw-content: counter(form-row, decimal-leading-zero) ".";
+    content: var(--tw-content);
+  }
+}
+
+/* The gallery is the only dialog. Its backdrop is rendered by ui/dialog.tsx, which the shadcn CLI owns. */
+[data-slot="dialog-backdrop"]:has(+ [data-photo-viewer]) {
+  background: rgb(0 0 0 / 90%);
+  backdrop-filter: none;
+}
+
+/* ---- Tokens that the shadcn components in components/ui expect ---- */
 
 @custom-variant dark (&:is(.dark *));
 
@@ -23,24 +159,17 @@
   --color-primary: var(--primary);
   --color-popover-foreground: var(--popover-foreground);
   --color-popover: var(--popover);
-  --color-card-foreground: var(--card-foreground);
-  --color-card: var(--card);
   --color-foreground: var(--foreground);
   --color-background: var(--background);
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
 }
 
 :root {
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.145 0 0);
   --primary: oklch(0.205 0 0);
@@ -60,74 +189,6 @@
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
-  }
-  body {
-    @apply bg-background text-foreground;
-  }
-}
-
-/* Von Falk brand tokens (Phase 0, from von-falk.webflow.e19f53618.min.css) */
-@font-face {
-  font-family: "Noto Serif";
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-  src: url("../assets/fonts/noto-serif-400.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Noto Serif";
-  font-weight: 600;
-  font-style: normal;
-  font-display: swap;
-  src: url("../assets/fonts/noto-serif-600.woff2") format("woff2");
-}
-
-@theme {
-  --font-serif: "Noto Serif", Georgia, serif;
-  --color-ink: #151515;
-  --color-olive: #899563;
-  --color-rule: #d7d7d2;
-}
-
-@utility focus-mark {
-  &:focus-visible {
-    outline: 3px solid #2d62ff;
-    outline-offset: 4px;
-    border-radius: 3px;
-  }
-}
-
-/* Links inside running text. */
-@utility text-link {
-  text-decoration: underline;
-  text-decoration-color: var(--color-olive);
-  text-underline-offset: 0.2em;
-  &:hover {
-    text-decoration-thickness: 2px;
-  }
-}
-
-/* Numbers form rows "01." and up. Needs counter-reset on the form. */
-@utility numbered-row {
-  counter-increment: form-row;
-  &::before {
-    /* Set through the variable, because every before:* utility resets content to it. */
-    --tw-content: counter(form-row, decimal-leading-zero) ".";
-    content: var(--tw-content);
-  }
-}
-
-/* The gallery is the only dialog. Its backdrop is rendered by ui/dialog.tsx, which the shadcn CLI owns. */
-[data-slot="dialog-backdrop"]:has(+ .vf-lightbox-popup) {
-  background: rgb(0 0 0 / 90%);
-  backdrop-filter: none;
-}
-
-@layer base {
-  body {
-    font-family: var(--font-serif);
-    font-size: 1rem;
-    line-height: 1.4;
+    @apply border-border;
   }
 }

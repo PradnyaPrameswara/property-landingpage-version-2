@@ -1,22 +1,25 @@
 ---
+import PageTitle from "@/components/PageTitle.astro";
+import ProjectGrid from "@/components/ProjectGrid.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import ProjectCard from "@/components/ProjectCard.astro";
 import { getOrdered } from "@/lib/content";
 
 const projects = await getOrdered("projects");
 ---
 
 <BaseLayout title="Projects" description="Selected interiors and projects from Von Falk.">
-  <div class="vf-container vf-projects-page">
-    <header class="vf-intro">
-      <h1 class="vf-page-title">Projects.</h1>
-    </header>
-    <section class="vf-section" aria-label="Selected projects">
-      <div class="vf-project-grid">
-        {projects.map((project) => (
-          <ProjectCard project={project} priority />
-        ))}
-      </div>
+  <div class="mx-auto max-w-page px-[clamp(1.8rem,4.8vw,4.5rem)] max-md:px-9 max-sm:px-4.5">
+    <PageTitle
+      class="max-md:pt-27 max-sm:pt-14"
+      titleClass="md:text-[6.5rem] md:leading-none md:tracking-[-.5rem] max-md:text-[2.875rem] max-md:leading-[1.05] max-sm:leading-none"
+    >
+      Projects.
+    </PageTitle>
+    <section
+      class="mt-9 mb-[clamp(4rem,11vw,11rem)] max-md:mt-8 max-sm:mb-20"
+      aria-label="Selected projects"
+    >
+      <ProjectGrid projects={projects} priority uncropped />
     </section>
   </div>
 </BaseLayout>

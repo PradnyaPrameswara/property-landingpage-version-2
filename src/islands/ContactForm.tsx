@@ -149,7 +149,7 @@ export default function ContactForm() {
   return (
     // The native post works before hydration, and keeps personal data out of the URL.
     <form
-      className="vf-form [counter-reset:form-row]"
+      className="[counter-reset:form-row]"
       method="post"
       action={NATIVE_POST}
       onSubmit={submit}
@@ -251,7 +251,7 @@ export default function ContactForm() {
         {/* aria-disabled keeps focus on the button while the request is in flight. */}
         <Button
           variant="ghost"
-          className="vf-submit mt-5 ml-auto h-auto min-h-[42px] gap-3 self-end focus-mark rounded-none border-0 px-0 py-1 leading-[1.4] text-ink after:text-[.9rem] after:text-olive after:content-['●'] hover:bg-transparent hover:text-ink aria-disabled:cursor-wait aria-disabled:opacity-50 max-sm:min-h-10 max-sm:in-data-compact:mt-3 max-sm:in-data-compact:min-h-[34px]"
+          className="mt-5 ml-auto h-auto min-h-[42px] gap-3 self-end focus-mark rounded-none border-0 px-0 py-1 leading-[1.4] text-ink after:text-[.9rem] after:text-olive after:content-['●'] hover:bg-transparent hover:text-ink aria-disabled:cursor-wait aria-disabled:opacity-50 max-sm:min-h-10 max-sm:in-data-compact:mt-3 max-sm:in-data-compact:min-h-[34px]"
           type="submit"
           disabled={!NATIVE_POST && !hydrated}
           aria-disabled={sending}

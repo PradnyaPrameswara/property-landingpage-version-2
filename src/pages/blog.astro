@@ -1,41 +1,37 @@
 ---
+import EditorialRow from "@/components/EditorialRow.astro";
+import PageTitle from "@/components/PageTitle.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import Photo from "@/components/Photo.astro";
 import { getOrdered } from "@/lib/content";
 import { url } from "@/lib/url";
 
-const articles = (await getOrdered("articles")).map(({ id, data }) => ({
-  ...data,
-  href: url(`/blog/${id}`),
-}));
+const articles = await getOrdered("articles");
 ---
 
 <BaseLayout title="Blog" description="Stories, materials and perspectives from Von Falk.">
-  <div class="vf-container vf-blog-page">
-    <header class="vf-intro">
-      <h1 class="vf-page-title">Blog.</h1>
-    </header>
-    <section class="vf-editorial" aria-label="Journal articles">
-      {articles.map((article, index) => (
-        <article class="vf-editorial-row reveal">
-          <a href={article.href} class="vf-editorial-media" aria-label={"Read " + article.title}>
-            <Photo
-              src={article.cover.src}
-              alt={article.cover.alt}
-              sizes="(min-width: 901px) 66vw, 100vw"
-              priority={index === 0}
-            />
+  <div class="mx-auto max-w-page px-gutter">
+    <PageTitle class="max-sm:pt-10">Blog.</PageTitle>
+    <section aria-label="Journal articles">
+      {articles.map(({ id, data: { title, excerpt, cover } }, index) => (
+        <EditorialRow
+          title={title}
+          href={url(`/blog/${id}`)}
+          text={excerpt}
+          photo={cover}
+          priority={index === 0}
+          class="grid-cols-[.85fr_1.15fr] items-start gap-[clamp(4rem,17vw,15rem)] px-[clamp(1rem,2.2vw,2rem)] first:mt-[clamp(6rem,11vw,11rem)] max-tablet:grid-cols-1 max-md:gap-[.65rem] max-sm:mb-38 max-sm:gap-[.4rem] max-sm:px-[1.15rem] max-sm:first:mt-16"
+          textClass="[&>p]:max-w-[43ch]"
+          photoClass="aspect-[1.4] md:order-2 max-sm:aspect-[1.41]"
+          titleClass="text-[clamp(1.25rem,1.8vw,1.75rem)] max-sm:mt-[.2rem] max-sm:text-[1.45rem]"
+        >
+          <a
+            class="arrow-link mt-6 w-full justify-end"
+            href={url(`/blog/${id}`)}
+            aria-label={`Read post: ${title}`}
+          >
+            Read post
           </a>
-          <div class="vf-editorial-text">
-            <h2>
-              <a href={article.href}>{article.title}.</a>
-            </h2>
-            <p>{article.excerpt}</p>
-            <a class="vf-link mt-6" href={article.href} aria-label={"Read post: " + article.title}>
-              Read post
-            </a>
-          </div>
-        </article>
+        </EditorialRow>
       ))}
     </section>
   </div>

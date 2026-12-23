@@ -1,4 +1,5 @@
 ---
+import PageTitle from "@/components/PageTitle.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 
 /** Page title, lead and headed sections, for pages that are mostly text. */
@@ -12,13 +13,15 @@ const { title, description, lead, noindex = false } = Astro.props;
 ---
 
 <BaseLayout title={title} description={description} noindex={noindex}>
-  <div class="vf-container px-[clamp(1.8rem,2vw,2rem)] max-sm:px-[1.85rem]">
-    <header class="vf-intro max-sm:pt-[4.3rem]">
-      <h1 class="vf-page-title">{title}.</h1>
+  <div class="mx-auto max-w-page px-gutter-text max-sm:px-[1.85rem]">
+    <PageTitle>
+      {title}.
       {lead && (
-        <p class="mt-6 max-w-[46ch] text-[clamp(1.05rem,1.6vw,1.4rem)] leading-[1.4]">{lead}</p>
+        <p slot="after" class="mt-6 max-w-[46ch] text-[clamp(1.05rem,1.6vw,1.4rem)] leading-[1.4]">
+          {lead}
+        </p>
       )}
-    </header>
+    </PageTitle>
     <div class="mt-[clamp(3rem,6vw,6rem)] grid gap-14">
       <slot />
     </div>

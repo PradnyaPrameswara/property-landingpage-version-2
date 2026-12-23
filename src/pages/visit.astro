@@ -24,15 +24,15 @@ import { url } from "@/lib/url";
     <p>Please make an appointment first, so that a designer has time for you.</p>
     <p>
       Send your message through the{" "}
-      <a class="text-link focus-mark" href={url("/contact")}>
+      <a class="text-link" href={url("/contact")}>
         contact page
       </a>
       , write to{" "}
-      <a class="text-link focus-mark" href={"mailto:" + studio.email}>
+      <a class="text-link" href={"mailto:" + studio.email}>
         {studio.email}
       </a>{" "}
       or call{" "}
-      <a class="text-link focus-mark whitespace-nowrap" href={studioPhoneHref}>
+      <a class="text-link whitespace-nowrap" href={studioPhoneHref}>
         {studio.phone}
       </a>
       .

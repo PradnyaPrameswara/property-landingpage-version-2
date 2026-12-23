@@ -1,22 +1,21 @@
 ---
+import PageTitle from "@/components/PageTitle.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { url } from "@/lib/url";
 ---
 
 <BaseLayout title="Page not found" description="This page does not exist or has moved." noindex>
-  <div class="vf-container">
-    <header class="vf-intro">
-      <h1 class="vf-page-title">Not found.</h1>
-    </header>
-    <p class="vf-copy mt-6">
+  <div class="mx-auto max-w-page px-gutter">
+    <PageTitle class="max-sm:pt-[5.6rem]">Not found.</PageTitle>
+    <p class="mt-6 max-w-[43ch] text-[clamp(.875rem,1.15vw,1rem)] leading-[1.55]">
       This page does not exist or has moved. You can start again from the home page, or look at our
       projects.
     </p>
     <p class="mt-6 flex gap-6">
-      <a class="vf-link" href={url("/")}>
+      <a class="arrow-link" href={url("/")}>
         Home
       </a>
-      <a class="vf-link" href={url("/projects")}>
+      <a class="arrow-link" href={url("/projects")}>
         Projects
       </a>
     </p>

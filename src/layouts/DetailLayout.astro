@@ -18,39 +18,40 @@ interface Props {
   back: { href: SitePath; label: string };
 }
 const { title, description, type = "website", cover, photos = [], back } = Astro.props;
+const photoClass = "aspect-[1.42] w-full rounded-[6px] object-cover";
+const sizes = "(min-width: 768px) 50vw, 100vw";
 ---
 
 <BaseLayout title={title} description={description} image={cover.src} type={type}>
-  <div class="vf-container vf-blog-detail-page">
-    <section class="vf-blog-detail-columns" aria-labelledby="detail-title">
-      <div class="vf-blog-detail-text">
-        {/* Scales with the column, so long words such as "visualisation" are not split. */}
-        <h1
-          class="vf-blog-detail-title min-[62rem]:text-[clamp(4rem,7.23vw,6.5rem)] min-[62rem]:tracking-[-.077em]"
-          id="detail-title"
-        >
-          {title}.
-        </h1>
-        <article class="vf-blog-detail-copy">
-          <slot />
-        </article>
-      </div>
-      <div class="vf-blog-detail-media">
-        <figure class="vf-blog-detail-cover">
-          <Photo src={cover.src} alt={cover.alt} sizes="(min-width: 768px) 50vw, 100vw" priority />
-        </figure>
-        <div class="vf-blog-detail-extra">
-          {photos.map(({ src, alt }) => (
-            <figure>
-              <Photo src={src} alt={alt} sizes="(min-width: 768px) 50vw, 100vw" />
-            </figure>
+  <div class="mx-auto max-w-page px-[clamp(1.5rem,3vw,3.5rem)] pt-30 max-md:px-6 max-md:pt-20 max-sm:px-4.5 max-sm:pt-[8.8rem]">
+    {/* From lg the photos stand beside the title, from md beside the text, and below that everything
+        stacks with the cover between title and text. */}
+    <section
+      class="grid grid-cols-6 grid-rows-[auto_auto] items-start gap-7 max-md:flex max-md:flex-col max-md:gap-0 lg:grid-rows-[auto_minmax(0,1fr)]"
+      aria-labelledby="detail-title"
+    >
+      {/* Scales with the column, so long words such as "visualisation" are not split. */}
+      <h1
+        class="col-span-6 mb-9 text-[6.5rem] leading-[.97] tracking-[-.5rem] wrap-break-word max-md:order-1 max-md:text-[3rem] max-md:leading-none max-md:tracking-[-.25rem] lg:col-span-3 lg:text-[clamp(4rem,7.23vw,6.5rem)] lg:leading-none lg:tracking-[-.077em]"
+        id="detail-title"
+      >
+        {title}.
+      </h1>
+      <article class="col-span-3 row-start-2 max-md:order-3 max-md:mt-[.8rem] lg:col-span-2">
+        <slot />
+      </article>
+      <div class="col-span-3 col-start-4 row-start-2 max-md:contents lg:row-span-2 lg:row-start-1 lg:mt-4">
+        <Photo class={`${photoClass} max-md:order-2`} {...cover} sizes={sizes} priority />
+        <div class="mt-4 grid gap-4 max-md:order-4 max-md:mt-6">
+          {photos.map((photo) => (
+            <Photo class={photoClass} {...photo} sizes={sizes} />
           ))}
         </div>
       </div>
     </section>
     <slot name="after" />
     <div class="mt-[clamp(3rem,6vw,7rem)]">
-      <a class="vf-link" href={url(back.href)}>
+      <a class="arrow-link" href={url(back.href)}>
         {back.label}
       </a>
     </div>

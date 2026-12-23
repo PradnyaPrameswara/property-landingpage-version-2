@@ -1,0 +1,15 @@
+---
+/** The large heading of a page. Pass spacing for small screens in `class`. */
+interface Props {
+  class?: string;
+  titleClass?: string;
+}
+const { class: className = "max-sm:pt-[4.3rem]", titleClass } = Astro.props;
+---
+
+<header class:list={["pt-[clamp(3rem,4.8vw,5rem)]", className]}>
+  <h1 class:list={["text-page wrap-anywhere max-sm:text-page-sm", titleClass]}>
+    <slot />
+  </h1>
+  <slot name="after" />
+</header>

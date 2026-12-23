@@ -1,6 +1,6 @@
 ---
 import { render, type CollectionEntry } from "astro:content";
-import ProjectCard from "@/components/ProjectCard.astro";
+import ProjectGrid from "@/components/ProjectGrid.astro";
 import Prose from "@/components/Prose.astro";
 import DetailLayout from "@/layouts/DetailLayout.astro";
 import { getOrdered } from "@/lib/content";
@@ -31,34 +31,27 @@ const examples = (await getOrdered("projects")).filter((project) =>
   cover={photo}
   back={{ href: "/services", label: "All services" }}
 >
-  <Prose>
+  <Prose class="[&_h2]:text-[1.2rem] max-sm:leading-[1.43] max-sm:[&_h2]:text-[1.18rem] [&>p:first-child]:mt-2">
     <p>{intro}</p>
     <Content />
   </Prose>
-  <p class="mt-6 flex flex-wrap gap-x-6 gap-y-3">
-    <a class="vf-link" href={url("/contact")}>
+  <p class="mt-6 flex max-w-[64ch] flex-wrap text-[.93rem] gap-x-6 gap-y-3 leading-normal max-sm:leading-[1.45]">
+    <a class="arrow-link" href={url("/contact")}>
       Discuss your project
     </a>
-    <a class="vf-link" href={url(`/faq#${question.id}`)}>
+    <a class="arrow-link" href={url(`/faq#${question.id}`)}>
       Related question
     </a>
-    <a class="vf-link" href={url(`/services/${next.id}`)}>
+    <a class="arrow-link" href={url(`/services/${next.id}`)}>
       Next: {next.data.title}
     </a>
   </p>
   {examples.length > 0 && (
     <section slot="after" class="mt-[clamp(4rem,8vw,8rem)]" aria-labelledby="examples-title">
-      <h2
-        class="mb-6 text-[clamp(1.4rem,2vw,1.9rem)] leading-[1.16] font-semibold tracking-[-.012em]"
-        id="examples-title"
-      >
+      <h2 class="mb-6 text-subtitle font-semibold" id="examples-title">
         Projects with this service
       </h2>
-      <div class="vf-project-grid">
-        {examples.map((project) => (
-          <ProjectCard project={project} />
-        ))}
-      </div>
+      <ProjectGrid projects={examples} />
     </section>
   )}
 </DetailLayout>

@@ -16,7 +16,7 @@ export default function StudioMap() {
           <p>{studioAddress}.</p>
           <button
             type="button"
-            className="focus-mark p-4 text-sm/[1.4] underline"
+            className="p-4 text-sm/[1.4] underline"
             onClick={() => setLoaded(true)}
           >
             Load map

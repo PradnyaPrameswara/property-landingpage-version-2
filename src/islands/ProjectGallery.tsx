@@ -66,7 +66,8 @@ export default function ProjectGallery({
         ))}
       </div>
       <DialogContent
-        className="vf-lightbox-popup flex h-[min(94vh,960px)] w-[min(94vw,1440px)] max-w-none flex-col items-center justify-center gap-4 rounded-none bg-[#111] p-[clamp(1rem,2vw,2.5rem)] text-white shadow-[0_1rem_4rem_rgb(0_0_0/30%)] ring-0 max-sm:h-dvh max-sm:w-screen max-sm:p-4 sm:max-w-none"
+        data-photo-viewer
+        className="flex h-[min(94vh,960px)] w-[min(94vw,1440px)] max-w-none flex-col items-center justify-center gap-4 rounded-none bg-[#111] p-[clamp(1rem,2vw,2.5rem)] text-white shadow-[0_1rem_4rem_rgb(0_0_0/30%)] ring-0 max-sm:h-dvh max-sm:w-screen max-sm:p-4 sm:max-w-none"
         showCloseButton={false}
         onKeyDown={(event) => {
           if (event.key === "ArrowRight") {
