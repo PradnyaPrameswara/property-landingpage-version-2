@@ -3,6 +3,7 @@ import { PUBLIC_CONTACT_ENDPOINT } from "astro:env/client";
 import TextLayout from "@/layouts/TextLayout.astro";
 import TextSection from "@/components/astro/TextSection.astro";
 import { studio, studioAddress } from "@/data/studio";
+import { url } from "@/lib/url";
 ---
 <TextLayout
   title="Privacy"
@@ -18,10 +19,10 @@ import { studio, studioAddress } from "@/data/studio";
   </TextSection>
   <TextSection heading="When you visit this website">
     <p>This website does not place cookies and does not measure what visitors do.</p>
-    <p>The company that hosts the website can keep technical records, such as IP addresses and the time of a visit, to keep the service secure.</p>
+    <p>The website is hosted by GitHub Pages. GitHub records the IP addresses of visitors to keep the service secure.</p>
   </TextSection>
   <TextSection heading="When you load the map">
-    <p>The map on our <a class="text-link focus-mark" href="/contact">contact</a> and <a class="text-link focus-mark" href="/visit">visit</a> pages comes from Google Maps. It stays off until you press "Load map". From then on, Google receives your IP address and can place its own cookies. You can use the rest of the website without it.</p>
+    <p>The map on our <a class="text-link focus-mark" href={url("/contact")}>contact</a> and <a class="text-link focus-mark" href={url("/visit")}>visit</a> pages comes from Google Maps. It stays off until you press "Load map". From then on, Google receives your IP address and can place its own cookies. You can use the rest of the website without it.</p>
   </TextSection>
   <TextSection heading="Your rights">
     <p>You can ask us which details we have about you, and have them corrected or removed. Write to <a class="text-link focus-mark" href={"mailto:" + studio.email}>{studio.email}</a>, or by post to Von Falk, {studioAddress}.</p>

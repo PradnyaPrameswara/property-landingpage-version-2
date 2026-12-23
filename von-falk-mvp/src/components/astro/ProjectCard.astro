@@ -2,6 +2,7 @@
 import { Image } from "astro:assets";
 import type { Project } from "@/data/projects";
 import { imageWidths } from "@/lib/images";
+import { url } from "@/lib/url";
 
 interface Props {
   project: Project;
@@ -10,7 +11,7 @@ interface Props {
 }
 const { project, priority = false } = Astro.props;
 ---
-<a class="vf-project-card" href={"/project/" + project.slug} aria-label={"View " + project.title + " project"}>
+<a class="vf-project-card" href={url(`/project/${project.slug}`)} aria-label={"View " + project.title + " project"}>
   <div class="vf-project-card-media">
     <Image
       src={project.cover}

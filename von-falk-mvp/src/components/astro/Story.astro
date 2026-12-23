@@ -1,5 +1,6 @@
 ---
 import type { StorySection } from "@/data/story";
+import { url } from "@/lib/url";
 
 interface Props {
   intro?: string[];
@@ -14,7 +15,7 @@ const { intro = [], sections } = Astro.props;
       <h2>{heading}</h2>
       {paragraphs.map((text) => <p>{text}</p>)}
       {list && <ul>{list.map((item) => <li>{item}</li>)}</ul>}
-      {link && <a class="vf-link mt-2" href={link.href}>{link.label}</a>}
+      {link && <a class="vf-link mt-2" href={url(link.href)}>{link.label}</a>}
     </Fragment>
   ))}
 </div>

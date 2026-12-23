@@ -7,7 +7,10 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 
-const site = process.env.SITE_URL ?? "http://127.0.0.1:4321";
+const site = (process.env.SITE_URL ?? "http://127.0.0.1:4321").replace(/\/$/, "");
+const base = new URL(site).pathname.replace(/\/$/, "");
+/** The href the site uses for a page. */
+const href = (path) => base + path.replace(/\/?$/, "/");
 const browser = process.env.CHROME_PATH ?? process.env.CHROME_BIN ?? "/usr/bin/google-chrome";
 const profile = await mkdtemp(join(tmpdir(), "vf-browser-"));
 const chrome = spawn(browser, [
@@ -71,7 +74,8 @@ try {
   async function visit(path) {
     await command("Page.navigate", { url: site + path });
     await eventually("({path:location.pathname,ready:document.readyState})",
-      (x) => x?.path === path && x.ready === "complete", `navigate ${path}`);
+      // Hosts may add the trailing slash.
+      (x) => x?.path.replace(/\/$/, "") === (base + path).replace(/\/$/, "") && x.ready === "complete", `navigate ${path}`);
   }
   async function viewport(width) {
     await command("Emulation.setDeviceMetricsOverride",
@@ -89,7 +93,7 @@ try {
   await visit("/");
   await evaluate('document.querySelector("[data-menu-open]").click()');
   await eventually(menuOpen, Boolean, "menu open");
-  assert.equal(await evaluate('!!document.querySelector("#vf-nav a[href=\\"/contact\\"]")'), true);
+  assert.equal(await evaluate(`!!document.querySelector('#vf-nav a[href="${href("/contact")}"]')`), true);
   assert.equal(await evaluate('document.querySelector("#vf-nav").matches(":modal")'), true, "Navigation must be a true modal");
   assert.equal(await evaluate('document.activeElement?.matches("#vf-nav nav a")'), true, "Focus should move into navigation");
   assert.equal(await evaluate('getComputedStyle(document.documentElement).overflowY'), "hidden", "Menu should lock background scroll");
@@ -133,11 +137,11 @@ try {
   await evaluate('document.querySelector("#vf-nav .vf-menu-button").click()');
   await eventually(menuOpen, (x) => x === false, "desktop navigation closed");
   await visit("/about-us/");
-  assert.equal(await evaluate('document.querySelector("#vf-nav [aria-current=page]")?.getAttribute("href")'), "/about-us", "Navigation marks the current page");
+  assert.equal(await evaluate('document.querySelector("#vf-nav [aria-current=page]")?.getAttribute("href")'), href("/about-us"), "Navigation marks the current page");
   // Not visit(): it waits for the requested path, which forwards at once.
   await command("Page.navigate", { url: site + "/project/niewuwndijk" });
-  await eventually('document.readyState === "complete" && location.pathname', (path) => path && path.replace(/\/$/, "") === "/project/nieuwendijk", "old project path forwards to the new one");
-  assert.equal(await evaluate('document.querySelector("#vf-nav a[aria-current=true]")?.getAttribute("href")'), "/projects", "Navigation marks the section of a detail page");
+  await eventually('document.readyState === "complete" && location.pathname', (path) => path && path.replace(/\/$/, "") === base + "/project/nieuwendijk", "old project path forwards to the new one");
+  assert.equal(await evaluate('document.querySelector("#vf-nav a[aria-current=true]")?.getAttribute("href")'), href("/projects"), "Navigation marks the section of a detail page");
   await viewport(390);
   console.log("PASS navigation layout: full-screen panel and source font sizes at 390/1440px");
 

@@ -3,7 +3,8 @@ import { join, resolve, sep } from "node:path";
 import process from "node:process";
 
 const dist = resolve(process.argv[2] || "dist");
-const siteOrigin = process.env.SITE_URL ? new URL(process.env.SITE_URL).origin : undefined;
+const site = process.env.SITE_URL ? new URL(process.env.SITE_URL) : undefined;
+const base = site?.pathname.replace(/\/$/, "") ?? "";
 const LOCAL = "https://site.invalid";
 // Hosts that may appear in scripts. The first is the map a visitor loads on request, inside a
 // sandboxed frame. The others are XML namespaces and React's error text, which are never requested.
@@ -32,14 +33,20 @@ for (const file of files.filter((name) => name.endsWith(".html"))) {
   else pages.set(route, { html, ids: new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => decode(m[1]))), links: new Set() });
 }
 
+/** The path of a URL below the base path, or undefined when it is outside of this site. */
+function sitePath(url) {
+  if (url?.origin !== LOCAL || !(url.pathname + "/").startsWith(base + "/")) return undefined;
+  return decodeURIComponent(url.pathname.slice(base.length)) || "/";
+}
+
 let links = 0, images = 0;
 /** Checks a destination a visitor can navigate to. Everything except mail and phone must be a page here. */
 function checkDestination(route, href, kind) {
   if (/^(?:mailto|tel):./.test(href)) return;
   if (!href || href === "#") { failures.push(`${route}: placeholder ${kind} "${href}"`); return; }
-  const url = URL.parse(href, LOCAL + route);
-  if (url?.origin !== LOCAL) { failures.push(`${route}: off-site ${kind} ${href}`); return; }
-  const path = decodeURIComponent(url.pathname).replace(/\/$/, "") || "/";
+  const url = URL.parse(href, LOCAL + base + route);
+  if (sitePath(url) === undefined) { failures.push(`${route}: off-site ${kind} ${href}`); return; }
+  const path = sitePath(url).replace(/\/$/, "") || "/";
   const page = pages.get(path);
   if (!page) {
     failures.push(`${route}: ${redirects.has(path) ? "outdated" : "missing"} ${kind} ${href}`);
@@ -64,9 +71,9 @@ for (const [route, { html }] of pages) {
 
   const noindex = attribute(meta("robots") ?? "", "content") === "noindex";
   const canonical = tags(html, "link").find((tag) => attribute(tag, "rel") === "canonical");
-  if (Boolean(canonical) !== Boolean(siteOrigin && !noindex)) failures.push(`${route}: unexpected canonical state`);
+  if (Boolean(canonical) !== Boolean(site && !noindex)) failures.push(`${route}: unexpected canonical state`);
   for (const url of [canonical && attribute(canonical, "href"), ...["og:url", "og:image"].map((name) => meta(name) && attribute(meta(name), "content"))])
-    if (url && (!siteOrigin || URL.parse(url)?.origin !== siteOrigin)) failures.push(`${route}: metadata points to ${url}`);
+    if (url && (!site || !url.startsWith(site.origin + base + "/"))) failures.push(`${route}: metadata points to ${url}`);
 
   const h1 = tags(html, "h1").length;
   if (h1 !== 1) failures.push(`${route}: expected one h1, got ${h1}`);
@@ -84,9 +91,9 @@ for (const [route, { html }] of pages) {
   for (const tag of tags(html, "iframe|script|img|source|link|video|audio")) {
     const src = attribute(tag, "src") ?? (attribute(tag, "rel") === "canonical" ? undefined : attribute(tag, "href"));
     if (src && !src.startsWith("data:")) {
-      const url = URL.parse(src, LOCAL + route);
-      if (url?.origin !== LOCAL) failures.push(`${route}: off-site resource ${src}`);
-      else if (!served.has(decodeURIComponent(url.pathname))) failures.push(`${route}: missing resource ${src}`);
+      const url = URL.parse(src, LOCAL + base + route);
+      if (sitePath(url) === undefined) failures.push(`${route}: off-site resource ${src}`);
+      else if (!served.has(sitePath(url))) failures.push(`${route}: missing resource ${src}`);
     }
     if (!tag.startsWith("<img")) continue;
     images++;
@@ -98,6 +105,11 @@ for (const [route, { html }] of pages) {
 for (const [route, target] of redirects) checkDestination(route, target, "redirect");
 
 const scripts = await Promise.all(files.filter((name) => name.endsWith(".js")).map(async (file) => ({ file, code: await readFile(join(dist, file), "utf8") })));
+for (const file of files.filter((name) => name.endsWith(".css"))) {
+  const css = await readFile(join(dist, file), "utf8");
+  for (const [, src] of css.matchAll(/url\(["']?([^"')]+)["']?\)/g))
+    if (!/^(?:data:|#)/.test(src) && !served.has(sitePath(URL.parse(src, LOCAL + base + file)))) failures.push(`${file}: missing resource ${src}`);
+}
 for (const { file, code } of scripts)
   for (const [, host] of code.matchAll(/\bhttps?:\/\/([a-z0-9.-]+)/gi))
     if (!SCRIPT_HOSTS.has(host)) failures.push(`${file}: unexpected host ${host}`);

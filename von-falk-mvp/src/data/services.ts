@@ -1,6 +1,7 @@
 import type { ImageMetadata } from "astro";
 import type { QuestionId } from "./questions";
 import type { StorySection } from "./story";
+import { url } from "@/lib/url";
 import s1 from "../assets/65e5becd0bc94a2385b5f6ef_services-image-1.webp";
 import s2 from "../assets/65e5becd3c69897885b67bc2_services-image-2-v2.webp";
 import s3 from "../assets/65b0f4adb16f3335ac8706f6_services-image-3.webp";
@@ -231,6 +232,6 @@ export const services: Service[] = [
   },
 ];
 
-export function serviceHref({ slug }: Service): `/${string}` {
-  return `/services/${slug}`;
+export function serviceHref({ slug }: Service): string {
+  return url(`/services/${slug}`);
 }

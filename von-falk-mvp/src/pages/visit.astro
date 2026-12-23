@@ -3,6 +3,7 @@ import TextLayout from "@/layouts/TextLayout.astro";
 import TextSection from "@/components/astro/TextSection.astro";
 import MapFacade from "@/components/react/MapFacade";
 import { studio, studioPhoneHref } from "@/data/studio";
+import { url } from "@/lib/url";
 ---
 <TextLayout
   title="Visit us"
@@ -16,7 +17,7 @@ import { studio, studioPhoneHref } from "@/data/studio";
   </TextSection>
   <TextSection heading="Before you come">
     <p>Please make an appointment first, so that a designer has time for you.</p>
-    <p>Send your message through the <a class="text-link focus-mark" href="/contact">contact page</a>, write to <a class="text-link focus-mark" href={"mailto:" + studio.email}>{studio.email}</a> or call <a class="text-link focus-mark whitespace-nowrap" href={studioPhoneHref}>{studio.phone}</a>.</p>
+    <p>Send your message through the <a class="text-link focus-mark" href={url("/contact")}>contact page</a>, write to <a class="text-link focus-mark" href={"mailto:" + studio.email}>{studio.email}</a> or call <a class="text-link focus-mark whitespace-nowrap" href={studioPhoneHref}>{studio.phone}</a>.</p>
   </TextSection>
   <TextSection heading="What to bring">
     <p>You do not need a finished brief. These things help us to understand your home quickly:</p>

@@ -1,8 +1,9 @@
 ---
 import { Menu, X } from "lucide-react";
 import mainLogoUrl from "../../assets/65e217e6568115217fe51b9e_main-logo.svg?url";
+import { url, type SitePath } from "@/lib/url";
 
-const links = [
+const links: { href: SitePath; label: string; section?: SitePath }[] = [
   { href: "/", label: "Home." },
   { href: "/about-us", label: "About Us." },
   { href: "/projects", label: "Projects.", section: "/project/" },
@@ -11,12 +12,11 @@ const links = [
   { href: "/blog", label: "Blog.", section: "/blog/" },
   { href: "/contact", label: "Contact.", section: "/contact/" },
 ];
-// Static builds emit directory URLs ("/about-us/"), links omit the slash.
-const pathname = Astro.url.pathname.replace(/\/$/, "") || "/";
+const pathname = Astro.url.pathname;
 /** "page" marks the page itself, "true" marks the section that a detail page belongs to. */
-function current(href: string, section?: string) {
-  if (pathname === href) return "page";
-  return section && pathname.startsWith(section) ? "true" : undefined;
+function current(href: SitePath, section?: SitePath) {
+  if (pathname === url(href)) return "page";
+  return section && pathname.startsWith(url(section)) ? "true" : undefined;
 }
 
 // The menu repeats this bar inside the dialog, so the logo and button stay in place.
@@ -28,7 +28,7 @@ const icon = "size-8 stroke-olive stroke-[1.55] max-sm:size-[1.7rem]";
 <header class="vf-header sticky top-0 z-90 bg-white">
   <div class={bar}>
     <span class="max-md:hidden" aria-hidden="true"></span>
-    <a class={logo} href="/" aria-label="Von Falk home">
+    <a class={logo} href={url("/")} aria-label="Von Falk home">
       <img class="w-full" src={mainLogoUrl} alt="Von Falk." width="260" height="76" />
     </a>
     <div class="flex items-center justify-end">
@@ -46,7 +46,7 @@ const icon = "size-8 stroke-olive stroke-[1.55] max-sm:size-[1.7rem]";
 >
   <div class:list={[bar, "pointer-events-none absolute inset-x-0 top-0 z-1"]}>
     <span class="max-md:hidden" aria-hidden="true"></span>
-    <a class:list={[logo, "pointer-events-auto"]} href="/" aria-label="Von Falk home">
+    <a class:list={[logo, "pointer-events-auto"]} href={url("/")} aria-label="Von Falk home">
       <img class="w-full" src={mainLogoUrl} alt="Von Falk." width="260" height="76" />
     </a>
     <div class="flex items-center justify-end">
@@ -66,7 +66,7 @@ const icon = "size-8 stroke-olive stroke-[1.55] max-sm:size-[1.7rem]";
             ></span>
             <a
               class="focus-mark mt-[1.35rem] mb-1 -ml-8 block bg-white pb-[1.1rem] pl-8 text-[6.5rem] leading-[.5] tracking-[-.5rem] whitespace-nowrap transition-[margin-left] duration-200 ease-in-out group-focus-within:ml-0 group-hover:ml-0 [&[aria-current]]:ml-0 motion-reduce:transition-none max-md:my-[.55rem] max-md:text-[4rem] max-md:tracking-[-.3rem]"
-              href={href}
+              href={url(href)}
               aria-current={current(href, section)}
               autofocus={index === 0}
             >{label}</a>

@@ -1,5 +1,5 @@
-# Read by Netlify and Cloudflare (Pages and Workers static assets). Other hosts ignore this
-# file, so copy the values into their own configuration. See "Deployment" in README.md.
+# Not used by GitHub Pages, the current host. Kept for a move to Netlify or Cloudflare (Pages and
+# Workers static assets), which read it. See "Deployment" in README.md.
 # Do not add default-src, script-src or style-src here: the build writes those into each page.
 /*
   Content-Security-Policy: frame-ancestors 'self'

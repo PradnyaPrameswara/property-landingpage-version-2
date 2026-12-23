@@ -5,6 +5,7 @@ import TextSection from "@/components/astro/TextSection.astro";
 import { imageWidths } from "@/lib/images";
 import pexelsComposite from "../assets/license/pexels-composite.webp";
 import unsplashComposite from "../assets/license/unsplash-composite.webp";
+import { url } from "@/lib/url";
 
 // Account names are plain text: the credits stay on this site and link nowhere.
 const libraries = [
@@ -52,6 +53,6 @@ const libraries = [
   ))}
   <TextSection heading="Reuse">
     <p>These photographs are not ours to pass on. If you would like to use one yourself, find it in the library named above and read its license first.</p>
-    <p>Do you see a mistake in these credits? <a class="text-link focus-mark" href="/contact">Let us know</a> and we will correct it.</p>
+    <p>Do you see a mistake in these credits? <a class="text-link focus-mark" href={url("/contact")}>Let us know</a> and we will correct it.</p>
   </TextSection>
 </TextLayout>

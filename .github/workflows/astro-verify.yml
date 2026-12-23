@@ -42,15 +42,24 @@ jobs:
         run: npm run build
       - name: Crawl built pages for off-site, dead and orphaned links
         run: node scripts/site-qa.mjs dist
-      - name: Repeat with a site URL and a contact endpoint
+      - name: Repeat with a contact endpoint
         env:
           SITE_URL: https://site-under-test.invalid
           PUBLIC_CONTACT_ENDPOINT: /api/contact
         run: |
-          npx astro build --outDir "$RUNNER_TEMP/configured"
-          node scripts/site-qa.mjs "$RUNNER_TEMP/configured"
-          grep -q "https://site-under-test.invalid/sitemap-index.xml" "$RUNNER_TEMP/configured/robots.txt"
-          test -s "$RUNNER_TEMP/configured/sitemap-index.xml"
+          npx astro build --outDir "$RUNNER_TEMP/endpoint"
+          node scripts/site-qa.mjs "$RUNNER_TEMP/endpoint"
+          grep -q "https://site-under-test.invalid/sitemap-index.xml" "$RUNNER_TEMP/endpoint/robots.txt"
+          test -s "$RUNNER_TEMP/endpoint/sitemap-index.xml"
+      - name: Repeat under a base path, as on GitHub Pages
+        env:
+          SITE_URL: http://127.0.0.1:4323/base-path
+        run: |
+          npx astro build --outDir "$RUNNER_TEMP/base-path"
+          node scripts/site-qa.mjs "$RUNNER_TEMP/base-path"
+          npx astro preview --outDir "$RUNNER_TEMP/base-path" --host 127.0.0.1 --port 4323 > preview-base.log 2>&1 &
+          curl --retry 20 --retry-connrefused --retry-delay 1 --silent --fail "$SITE_URL/" > /dev/null
+          CHROME_PATH="$(command -v google-chrome || command -v chromium)" node scripts/interaction-smoke.mjs
       - name: Restore historical Webflow reference
         run: |
           mkdir -p "$RUNNER_TEMP/vonfalk-original"

@@ -4,6 +4,7 @@ import ProjectCard from "@/components/astro/ProjectCard.astro";
 import Story from "@/components/astro/Story.astro";
 import { projects } from "@/data/projects";
 import { serviceHref, services, type Service } from "@/data/services";
+import { url } from "@/lib/url";
 
 export function getStaticPaths() {
   return services.map((service, index) => ({
@@ -23,8 +24,8 @@ const examples = projects.filter((project) => project.services.includes(service.
 >
   <Story intro={[service.description]} sections={service.story} />
   <p class="mt-6 flex flex-wrap gap-x-6 gap-y-3">
-    <a class="vf-link" href="/contact">Discuss your project</a>
-    <a class="vf-link" href={"/faq#" + service.question}>Related question</a>
+    <a class="vf-link" href={url("/contact")}>Discuss your project</a>
+    <a class="vf-link" href={url(`/faq#${service.question}`)}>Related question</a>
     <a class="vf-link" href={serviceHref(next)}>Next: {next.name}</a>
   </p>
   {examples.length > 0 && (

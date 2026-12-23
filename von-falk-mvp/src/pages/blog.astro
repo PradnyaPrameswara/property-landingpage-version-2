@@ -3,6 +3,7 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 import { Image } from "astro:assets";
 import { imageWidths } from "@/lib/images";
 import { posts } from "@/data/blog";
+import { url } from "@/lib/url";
 ---
 <BaseLayout title="Blog" description="Stories, materials and perspectives from Von Falk.">
   <div class="vf-container vf-blog-page">
@@ -10,13 +11,13 @@ import { posts } from "@/data/blog";
     <section class="vf-editorial" aria-label="Journal articles">
       {posts.map((post, index) => (
         <article class="vf-editorial-row reveal">
-          <a href={"/blog/" + post.slug} class="vf-editorial-media" aria-label={"Read " + post.title}>
+          <a href={url(`/blog/${post.slug}`)} class="vf-editorial-media" aria-label={"Read " + post.title}>
             <Image src={post.cover} alt={post.coverAlt} widths={imageWidths(post.cover)} sizes="(min-width: 901px) 66vw, 100vw" loading={index === 0 ? "eager" : "lazy"} fetchpriority={index === 0 ? "high" : "auto"} />
           </a>
           <div class="vf-editorial-text">
-            <h2><a href={"/blog/" + post.slug}>{post.title}.</a></h2>
+            <h2><a href={url(`/blog/${post.slug}`)}>{post.title}.</a></h2>
             <p>{post.excerpt}</p>
-            <a class="vf-link mt-6" href={"/blog/" + post.slug} aria-label={"Read post: " + post.title}>Read post</a>
+            <a class="vf-link mt-6" href={url(`/blog/${post.slug}`)} aria-label={"Read post: " + post.title}>Read post</a>
           </div>
         </article>
       ))}

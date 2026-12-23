@@ -22,46 +22,62 @@ The static build creates every page from local assets and typed data in `src/dat
 
 Visitors stay on this site. Every link, form and redirect must lead to a page that this project builds; only `mailto:` and `tel:` are exempt. After a build, `node scripts/site-qa.mjs dist` crawls the output and fails on off-site, dead, placeholder or outdated links, on pages that nothing links to, and on missing or repeated titles and descriptions. CI runs it with and without `SITE_URL`.
 
-- **Links are site-relative** (`/projects`), so they work on any domain.
-- **Renamed pages** get an entry in `redirects` in `astro.config.mjs`. The build writes a forwarding page for the old path. Hosts that support 301 redirects can use the same list.
+- **Links are written as site paths** with `url("/projects")`, so they work on any domain and under a base path.
+- **Renamed pages** get an entry in `redirects` in `astro.config.mjs`. The build writes a forwarding page for the old path. GitHub Pages has no server redirects, so this is how they work there.
 - **Google Maps** is the only outside service. It loads in a sandboxed frame after a visitor presses "Load map", and links inside the frame cannot open.
 
 ## Deployment
 
-Build with Node.js 22.12+ using `npm ci && npm run build`, and publish `dist/` at the root of a domain. A sub-path is not supported, because links start with `/`.
+The site is hosted on GitHub Pages: <https://pradnyaprameswara.github.io/property-landingpage-version-2/>.
+
+Every push to `main` that changes this directory runs `.github/workflows/deploy-pages.yml`. It checks the source, builds the site, crawls the result and deploys it. The repository setting is Settings > Pages > Source: **GitHub Actions**. To deploy by hand, open Actions > Deploy to GitHub Pages > Run workflow.
 
 | Build variable | Needed for | If unset |
 |---|---|---|
-| `SITE_URL` | Canonical link, `og:url`, `og:image`, the sitemap and its line in `robots.txt` | Those tags are left out |
+| `SITE_URL` | The public address. Sets the base path, canonical link, `og:url`, `og:image`, the sitemap and its line in `robots.txt` | The site is built for the root of a domain, without those tags |
 | `PUBLIC_CONTACT_ENDPOINT` | Sending the contact form | The form opens an e-mail draft |
 
-Both are checked during the build, and an invalid value stops it. They are public, so never put a secret in them. See `.env.example`. No domain, host or endpoint has been chosen yet.
+Both are checked during the build, and an invalid value stops it. They are public, so never put a secret in them. For local builds, see `.env.example`. The workflow reads `SITE_URL` from the Pages settings, and `PUBLIC_CONTACT_ENDPOINT` from the repository variable of that name.
+
+### Base path
+
+Without a custom domain, the site lives in `/property-landingpage-version-2/`. Write every internal link with `url("/contact")` from `src/lib/url.ts`, which adds the base path. `npm run verify:source` rejects links that start with `/` directly. To try it locally:
+
+```sh
+SITE_URL=http://localhost:4321/property-landingpage-version-2 npm run build
+SITE_URL=http://localhost:4321/property-landingpage-version-2 npm run preview
+```
+
+### Custom domain
+
+1. Add the domain under Settings > Pages and create the DNS records that GitHub shows.
+2. Turn on "Enforce HTTPS" when the certificate is ready. The build rejects an `http` address.
+3. Run the deploy workflow by hand. It picks up the new address and drops the base path. No code changes are needed.
 
 ### Headers
 
-The build writes the Content Security Policy into every page, with hashes for Astro's own scripts and styles. It works on any host. Two protections can only be sent as headers: `frame-ancestors` and `nosniff`.
+The build writes the Content Security Policy into every page, with hashes for Astro's own scripts and styles. It does not need response headers, so the menu, form, gallery and map work on GitHub Pages.
 
-| Host | `public/_headers` |
-|---|---|
-| Netlify, Cloudflare Pages, Cloudflare Workers static assets | Used as is |
-| Vercel | Ignored. Copy the values to `headers` in `vercel.json` |
-| Nginx, Apache, S3 with CloudFront | Ignored. Copy the values to the server or CDN configuration |
-| GitHub Pages | Ignored, and custom headers are not possible |
+GitHub Pages does not support custom headers and ignores `public/_headers`. This has three effects:
 
-Do not add `default-src`, `script-src` or `style-src` to a header. Browsers enforce both policies, so a header without the hashes stops the menu, form and gallery. Turn off host features that inject scripts into the HTML for the same reason. `npm run preview` does not apply `_headers`.
+- **`frame-ancestors` and `X-Frame-Options` are missing.** Other sites can show this site in a frame. A `<meta>` policy cannot prevent that. The risk is low, because the site has no accounts or payments.
+- **`nosniff` is missing.** GitHub Pages does send correct content types.
+- **Hashed files are cached for 10 minutes** instead of a year.
 
-After the first deploy, check that `curl -I` shows the headers and that an unknown URL returns status 404.
+If these matter later, put a CDN in front of the site or move it to Netlify or Cloudflare, which read `_headers`. Do not add `default-src`, `script-src` or `style-src` to a header. Browsers enforce both policies, so a header without the hashes blocks the scripts. Turn off CDN features that inject scripts into the HTML for the same reason.
+
+`robots.txt` only counts at the root of a domain, so search engines ignore it until there is a custom domain. Submit the sitemap in the search engine's own tools until then.
 
 ## Contact form
 
-Without an endpoint, the form opens the visitor's e-mail app with a prepared message and says that nothing has been sent yet. The button is enabled once the page's JavaScript is ready.
+GitHub Pages cannot receive forms. Without an endpoint, the form opens the visitor's e-mail app with a prepared message and says that nothing has been sent yet. The button is enabled once the page's JavaScript is ready.
 
 With `PUBLIC_CONTACT_ENDPOINT` set, the form posts `multipart/form-data` with `name`, `email`, `phone`, `subject` and `about`. The endpoint must:
 
 - Return a 2xx status only after it has accepted the message. The form then opens `/contact/thank-you`.
 - Report invalid fields as `{ "ok": false, "errors": { "phone": "Use digits only." } }` with a 2xx status. Any other status shows a general error, and the visitor's text is kept.
 - Redirect to `/contact/thank-you` with status 303 when the `Accept` header is not `application/json`. That is a visitor who submitted before the JavaScript loaded. This only happens with a same-origin endpoint; with any other, the button waits for the JavaScript, so the visitor never leaves the site.
-- Send CORS headers for the site if it is on another origin. The build adds that origin to the Content Security Policy.
+- Send CORS headers for the site if it is on another origin, which is always the case with GitHub Pages. The build adds that origin to the Content Security Policy.
 - Validate the input again, limit the request rate and filter spam.
 
 ## UI components
