@@ -102,7 +102,9 @@
 @utility numbered-row {
   counter-increment: form-row;
   &::before {
-    content: counter(form-row, decimal-leading-zero) ".";
+    /* Set through the variable, because every before:* utility resets content to it. */
+    --tw-content: counter(form-row, decimal-leading-zero) ".";
+    content: var(--tw-content);
   }
 }
 
