@@ -57,7 +57,7 @@ jobs:
         run: |
           npx astro build --outDir "$RUNNER_TEMP/base-path"
           node scripts/site-qa.mjs "$RUNNER_TEMP/base-path"
-          npx astro preview --outDir "$RUNNER_TEMP/base-path" --host 127.0.0.1 --port 4323 > preview-base.log 2>&1 &
+          npx astro preview --ignore-lock --outDir "$RUNNER_TEMP/base-path" --host 127.0.0.1 --port 4323 > preview-base.log 2>&1 &
           curl --retry 20 --retry-connrefused --retry-delay 1 --silent --fail "$SITE_URL/" > /dev/null
           CHROME_PATH="$(command -v google-chrome || command -v chromium)" node scripts/interaction-smoke.mjs
       - name: Restore historical Webflow reference
